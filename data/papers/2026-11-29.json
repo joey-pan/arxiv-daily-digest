@@ -1,0 +1,147 @@
+[
+  {
+    "id": "2611.34237",
+    "title": "VibeVideoAgent: Closing the Perceptual Loop for Code-Driven Video Generation",
+    "abstract": "Code-driven video generation asks a coding agent to write and run rendering programs. This gives exact control over typography, data visualizations, synchronized audio, and multi-shot scenes, and it leaves an editable project behind. A program that exits cleanly can still render overlapping labels, a camera aimed away from its subject, broken object interactions, or narration that drifts out of sync, and none of these raise a runtime error. Feeding rendered frames and audio back into the coding session bloats its long-horizon context, while critiquing only the finished full-resolution render turns early design mistakes into costly rewrites. We introduce VibeVideoAgent, a training-free framework that lets coding agents inspect their drafts throughout production. Multimodal perception runs in short-lived contexts kept apart from the coder and returns compact, grounded Findings. Seven primitives operate on a unified multi-clock representation of assets and drafts: they explore media from coarse to fine, verify quoted requirements with evidence from every required modality, compare a draft with a reference or an earlier revision on separate clocks, and measure stream signals locally. A lightweight staged protocol has the agent test its riskiest decision on a minimal preview first. On all 239 VibeVideoBench tasks, with matched agent runtimes and a fixed perception model, VibeVideoAgent improves holistic audiovisual quality (L3) for Claude Opus 5.5 (4.03 -> 4.43, while L2 rubric compliance rises from 98.87% to 99.35%), GPT-6 Astra (4.03 -> 4.27), and Claude Sonnet 5.5 (3.97 -> 4.10), with the largest gains in audio-visual synchronization (up to +0.56). Controlled ablations show that each component contributes, and trajectory audits show that the granularity of code edits governs the trade-off between rubric adherence and perceptual quality.",
+    "authors": [
+      "Xuanyu Zheng",
+      "Luoyuan Zhang",
+      "Yancheng Long",
+      "Haoyang Xu",
+      "Muxi Diao",
+      "Yuzhe Chen",
+      "Kaiyu Jiang",
+      "Bin Wen",
+      "Tingting Gao"
+    ],
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.34237.pdf",
+    "abs_url": "https://arxiv.org/abs/2611.34237",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "VibeVideoAgent：为代码驱动的视频生成闭合感知回路",
+      "core_contribution": "提出一个免训练框架，让编码智能体在视频制作全过程中通过多模态感知检查草稿，从而在不触发运行时错误的情况下发现并修正标签重叠、镜头偏离、交互错误、音画不同步等感知层面的缺陷。",
+      "method": "多模态感知在独立于编码器的短生命周期上下文中运行，返回紧凑且有依据的“发现”（Findings）。七个原语基于统一的“多时钟”表示对素材与草稿进行操作：从粗到细探索媒体、用各必需模态的证据核验引用需求、在不同时钟上比较草稿与参考或早期版本、局部测量流信号。此外采用轻量级分阶段协议，让智能体先在最小预览上测试风险最高的决策。",
+      "findings": "在全部239个VibeVideoBench任务上，在智能体运行时匹配且感知模型固定的条件下，VibeVideoAgent提升了整体视听质量（L3）：Claude Opus 5.5从4.03升至4.43（L2评分合规率从98.87%升至99.35%），GPT-6 Astra从4.03升至4.27，Claude Sonnet 5.5从3.97升至4.10，其中音画同步提升最大（最高+0.56）。消融实验表明各组件均有贡献，轨迹审计显示代码编辑的粒度决定了评分合规性与感知质量之间的权衡。"
+    }
+  },
+  {
+    "id": "2611.34056",
+    "title": "Understanding Diffusion Acceleration: Methods, Trade-Offs, and Open Questions",
+    "abstract": "Diffusion and flow-based generative models support high-quality image, audio, and video synthesis. Sampling can require dozens to hundreds of denoiser evaluations, with each pass becoming more expensive as resolution, video length, or model size increases. This cost affects latency and energy use in interactive and edge applications. We examine four approaches to accelerating inference: distillation, consistency training, sampling methods, and denoiser design. We express training objectives, transition maps, and numerical updates in a common notation to compare changes to the learning target, the sampling trajectory, and the work performed within each denoiser pass. Published image and video benchmarks illustrate the quality--cost trade-offs of one- and few-step generation, the interaction between solvers and timestep schedules, the effect of feature caching, and the difference between first-frame latency and sustained streaming throughput. We close with open problems in visual-native architectures and post-compression distillation, solver-aware few-step training, and semantic trajectory alignment with factorized distribution matching.",
+    "authors": [
+      "Xiaofeng Mao",
+      "Fu-yun Wang",
+      "Le Zhuo",
+      "Zhengkai Jiang",
+      "Shaohao Rui",
+      "Weijie Ma"
+    ],
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.34056.pdf",
+    "abs_url": "https://arxiv.org/abs/2611.34056",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "理解扩散加速：方法、权衡与开放问题",
+      "core_contribution": "系统梳理并统一比较了扩散与流式生成模型的四类推理加速方法（蒸馏、一致性训练、采样方法、去噪器设计），揭示了质量—成本权衡规律，并指出了若干开放问题。",
+      "method": "论文将蒸馏、一致性训练、采样方法和去噪器设计四类加速途径纳入统一符号体系，用共同记号表达训练目标、转移映射与数值更新，从而在“学习目标、采样轨迹、单次去噪计算量”三个维度上对比各类方法。随后结合已发表的图像与视频基准实验，分析一步/少步生成的质量—成本权衡、求解器与时间步调度的交互、特征缓存的效果，以及首帧延迟与持续流式吞吐之间的差异。",
+      "findings": "实验表明：一步与少步生成在质量—成本之间存在明显权衡；求解器与时间步调度相互影响显著；特征缓存可有效降低计算开销；首帧延迟与持续流式吞吐是两类不同性质的性能指标。论文最后提出视觉原生架构、压缩后蒸馏、求解器感知的少步训练以及与因子化分布匹配相结合的语义轨迹对齐等开放问题。"
+    }
+  },
+  {
+    "id": "2611.33957",
+    "title": "RefMix: Expanding Endpoint Proposals for Diversity-Preserving Reward Fine-Tuning",
+    "abstract": "Online forward matching aligns flow-based generative models by repeatedly generating, rewarding, and fitting model-produced endpoints. However, this behavior creates an on-policy feedback loop: as high-reward modes become increasingly favored, alternative modes become less likely to appear in subsequent training pools, progressively reducing visual diversity. We introduce RefMix, a reference-assisted endpoint proposal strategy that addresses this limitation by injecting alternative candidates into the training pool while retaining the original task reward and forward matching objective. In particular, RefMix uses a reference model during early high-noise steps to expose alternative visual modes, followed by the current reward-tuned model for endpoint completion. Across state-of-the-art online forward matching methods, RefMix consistently improves visual diversity while preserving task reward performance. Controlled inference experiments further demonstrate that training-time endpoint exposure is critical to improve reward--diversity trade-offs, beyond the impact of reference-assisted inference. By rethinking how training endpoints are proposed, RefMix achieves up to 44% higher diversity over forward matching baselines at comparable reward levels.",
+    "authors": [
+      "Jaemin Kim",
+      "Christian Simon",
+      "Dongseok Shim",
+      "Wei-Yao Wang",
+      "Qiyu Wu",
+      "Masato Ishii",
+      "Shusuke Takahashi",
+      "Jong Chul Ye",
+      "Yuki Mitsufuji"
+    ],
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.33957.pdf",
+    "abs_url": "https://arxiv.org/abs/2611.33957",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "RefMix：扩展端点提案以实现保持多样性的奖励微调",
+      "core_contribution": "论文提出RefMix，一种参考模型辅助的端点提案策略，通过向训练池中注入替代候选端点，在不改变原始任务奖励和前向匹配目标的前提下，解决在线前向匹配中因策略反馈循环导致的视觉多样性下降问题。",
+      "method": "RefMix在早期高噪声步骤中引入参考模型以暴露替代视觉模式，随后由当前奖励微调模型完成端点生成。该方法将替代候选注入训练池，同时保留原始任务奖励与前向匹配目标，可无缝集成到现有的在线前向匹配方法中。",
+      "findings": "在多种最先进的在线前向匹配方法上，RefMix在保持任务奖励性能的同时持续提升视觉多样性；受控推理实验表明，训练时的端点暴露对改善奖励-多样性权衡至关重要，其作用超越参考辅助推理的影响。在可比奖励水平下，RefMix相比前向匹配基线最高可将多样性提升44%。"
+    }
+  },
+  {
+    "id": "2611.33895",
+    "title": "TWIST: Teacher-Weighted Initial-Noise Spherical Transform for Quality-Preserving Diversity in Distilled Diffusion Models",
+    "abstract": "Timestep-distilled diffusion models generate high-quality images in one or a few steps, but often suffer from reduced mode coverage and limited diversity. Recent methods improve diversity by optimizing the initial noise at inference time, requiring costly backpropagation through the denoiser. Moreover, their diversity objectives typically repel generated samples without accounting for how the corresponding teacher model distributes its outputs. We introduce Teacher-Weighted Initial-noise Spherical Transform (TWIST), a lightweight network that transforms the low-frequency components of initial noise to improve diversity without inference-time optimization. TWIST uses a teacher-guided determinantal point process (DPP) objective to align the feature-space diversity of student samples with that of the teacher. By amortizing noise optimization into a single network, TWIST eliminates inference-time backpropagation while preserving the efficiency of few-step generation. On SDXL-Turbo, TWIST matches the diversity of MoNO at less than 25% of its inference cost, while achieving higher recall and better PickScore, ImageReward, and CLIPScore under matched compute budgets. On SDXL-Lightning, it achieves comparable recall at lower cost without the ImageReward degradation observed with MoNO.",
+    "authors": [
+      "Shayan Baghayi-Nejad",
+      "Jeongsol Kim",
+      "Jong Chul Ye"
+    ],
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.33895.pdf",
+    "abs_url": "https://arxiv.org/abs/2611.33895",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "TWIST：教师加权初始噪声球面变换——用于蒸馏扩散模型质量保持的多样性",
+      "core_contribution": "提出一种轻量级网络TWIST，通过变换初始噪声的低频分量来提升少步蒸馏扩散模型的生成多样性，无需推理时优化即可兼顾效率与质量。",
+      "method": "TWIST将初始噪声优化摊销为单一轻量网络，在推理时仅对初始噪声的低频分量进行球面变换。训练时采用教师引导的行列式点过程（DPP）目标，使学生样本在特征空间的多样性与教师模型对齐，从而避免推理阶段通过去噪器反向传播的高昂成本。",
+      "findings": "在SDXL-Turbo上，TWIST以不到MoNO 25%的推理成本达到与其相当的多样性，并在同等计算预算下取得更高的召回率及更好的PickScore、ImageReward和CLIPScore；在SDXL-Lightning上以更低成本实现可比召回率，且未出现MoNO中的ImageReward退化问题。"
+    }
+  },
+  {
+    "id": "2611.33894",
+    "title": "SIA: Selective Image Analogy",
+    "abstract": "Image analogy transfers a demonstrated transformation from a before/after pair (A, A') to a new query image B. Existing methods assume all changes in (A, A') should be fully transferred, limiting flexibility when users want only a subset of the demonstrated edits. We introduce Selective Image Analogy (SIA), a new setting where a single demonstration pair encodes multiple edits, and the user selects at inference time which edits to apply to B. To support this, we curate a multi-edit analogy dataset with full-edit and partial-edit targets. We then train a model that first learns to transfer the complete demonstrated transformation, and then gains selective control through a mask-aligned suppression mechanism: a token-gated LoRA that restricts adapter updates to suppressed edit tokens during denoising, paired with a concept suppression vector that weakens the selected tokens in the text embeddings before denoising. Together, these components allow SIA to suppress unwanted edits that remain visible in A', while preserving the user-selected ones, all without requiring a new demonstration pair for each edit combination. We perform extensive quantitative and qualitative evaluations along with user studies to demonstrate the efficacy of our approach.",
+    "authors": [
+      "Amirhossein Alimohammadi",
+      "Kian Izadpanah",
+      "Bardiya Kariminia",
+      "Yiorgos Chrysanthou",
+      "Ali Mahdavi-Amiri"
+    ],
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "categories": [
+      "cs.CV",
+      "cs.GR"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.33894.pdf",
+    "abs_url": "https://arxiv.org/abs/2611.33894",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "选择性图像类比",
+      "core_contribution": "论文提出选择性图像类比（SIA）新任务，允许用户从单个演示对中编码的多个编辑中，在推理时选择性地将部分编辑应用到新查询图像，无需为每种编辑组合提供新的演示对。",
+      "method": "构建了包含完整编辑和部分编辑目标的多编辑类比数据集；训练模型先学习迁移完整的演示变换，再通过掩码对齐抑制机制获得选择性控制：使用令牌门控LoRA在去噪过程中限制适配器更新到被抑制的编辑令牌，并配合概念抑制向量在去噪前削弱文本嵌入中的选定令牌。",
+      "findings": "该方法能够抑制A'中可见但用户未选择的不需要的编辑，同时保留用户选定的编辑；大量定量与定性评估及用户研究表明该方法有效。"
+    }
+  }
+]
