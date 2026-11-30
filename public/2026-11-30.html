@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-11-30</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.36216</span>
+        </div>
+        <span class="score-badge">相关性 92/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.36216" target="_blank">InfoSceneBench: Benchmarking Joint Constraint Satisfaction in Information-Rich Image Generation</a>
+      </h3>
+      <p class="paper-title-zh">InfoSceneBench：面向信息丰富图像生成的联合约束满足基准测试</p>
+      <p class="paper-authors">Li-Ang Xu, Xian-Ling Mao, Rong-Cheng Tu, Zi-Ao Ma, Zhijing Wu</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 该论文提出了InfoSceneBench，一个包含1,260个提示词的基准测试，用于评估文本到图像模型在信息丰富场景中同时满足文本渲染、属性绑定、布局控制和信息关系等多重约束的能力，并配套了四维评估框架InfoScene-Eval。</div>
+        <div class="summary-section"><strong>方法:</strong> InfoSceneBench涵盖六类场景、31个子类别和三个难度级别，每个提示词均组合了文本、视觉属性、布局和信息关系要求。作者设计了InfoScene-Eval评估框架，通过基于OCR的文本匹配、针对性视觉验证和独立整体评估，从文本渲染、属性绑定、布局控制和语义功能一致性四个维度进行评价。实验覆盖16种生成配置，并在385张人工标注图像上验证了评估框架与人类判断的一致性。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验揭示了不同生成配置在四个评估维度上呈现不同的能力特征，且随着难度级别提高，模型性能普遍下降。InfoScene-Eval与人类判断的Spearman相关系数达到0.856，表明该自动评估框架具有较高的人类一致性。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Generating information-rich images---such as posters, flowcharts, and technical diagrams---requires text-to-image models to render specified text accurately, bind visual attributes to the intended elements, follow prescribed layouts, and ensure that labels, values, and other scene elements preserve their intended associations and logical relationships. Existing benchmarks typically assess text rendering separately from attribute binding and layout, while more comprehensive assessments have largely focused on specific domains, such as commercial design. However, whether models can jointly satisfy these requirements across diverse information-rich scenes remains insufficiently evaluated. To address this gap, we introduce \textbf{InfoSceneBench}, a benchmark comprising 1,260 prompts across six scene families, 31 subcategories, and three difficulty levels, with each prompt combining requirements for text, visual attributes, layout, and information relationships. We further equip InfoSceneBench with \textbf{InfoScene-Eval}, a four-dimensional evaluation framework assessing text rendering, attribute binding, layout control, and semantic-functional consistency through OCR-based text matching, targeted visual verification, and independent holistic assessment. Experiments with 16 generation configurations reveal distinct capability profiles across the four dimensions and lower performance at higher difficulty levels. On 385 human-annotated images, InfoScene-Eval achieves a Spearman correlation of 0.856 with human judgments. The benchmark dataset and evaluation code are provided in the supplementary material.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.36216" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.36216.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.36503</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.36503" target="_blank">Niche vs. Cliché: Grounded Visual Discovery of Design Motifs at a Century Scale</a>
+      </h3>
+      <p class="paper-title-zh">小众与陈词：百年尺度下设计母题的接地视觉发现</p>
+      <p class="paper-authors">Ioannis Siglidis, Serge Belongie</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 本文提出了一种从跨越百年的设计数据集中提取视觉设计母题的接地检测器的方法，并在16万余张海报和467万余张专辑封面上验证了其有效性，生成了3037个命名检测器，覆盖91265张图像，在覆盖率和特异性上优于其他方法。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法将VLM接地策略与标准判别性挖掘相结合，基于强大的自监督特征。首先对DINOv3特征进行DBSCAN聚类，然后由VLM根据每个聚类中最典型的图像为聚类命名，保留符合名称的图像，并迭代训练线性SVM检测器，仅添加VLM验证通过的图像。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验生成了3037个命名检测器，覆盖91265张图像，在小型真实母题集上评估显示其覆盖率和特异性优于其他方法。这些接地母题检测器能够追踪设计趋势随时间、流派的变化，并发现设计异常值。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Large design collections use a repeated vocabulary of visual motifs that can appear in different contexts and styles. This paper introduces a methodology to extract grounded detectors of visual design motifs from century-long datasets of 160,742 posters from 1888 to 2027 and 4,671,234 album covers from 1860 to 2026. Our key idea is to pair a VLM-grounding strategy with standard discriminative mining [45], built on top of powerful self-supervised features. Given dense clusters provided by DBSCAN on DINOv3 [44] features, the VLM names each cluster from its most typical posters, keeps the posters that show the name, and iteratively grows a linear SVM detector, adding only posters the VLM validates. This yields 3,037 named detectors holding 91,265 posters, providing better coverage and more specificity than other methods, as also evaluated on a small set of ground truth motifs. Our grounded motif detectors allow the tracking of design trends through time, genre, as well as enable the discovery of design outliers. Data, code and interactive figures are available at https://niche-cliche.github.io.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.36503" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.36503.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.36426</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.36426" target="_blank">FoLA: Latent Forethought Guides Unified Image Generation</a>
+      </h3>
+      <p class="paper-title-zh">FoLA：潜在前瞻引导统一图像生成</p>
+      <p class="paper-authors">Fuxiang Zhai, Sixiang Chen, Tengjun Huang, Yingjin Li, Lei Zhu</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出FoLA方法，将提示衍生的检查清单效果内化为生成器的潜在引导，无需在推理时解码额外文本，即可提升统一多模态模型的图像生成质量。</div>
+        <div class="summary-section"><strong>方法:</strong> 在去噪轨迹的每个采样状态，用固定教师模型分别基于原始提示和附加检查清单的提示预测速度，利用两者差异放大检查清单效果作为训练目标，联合优化潜在策略和生成LoRA。推理时，策略在去噪前从提示一次性生成潜在令牌，生成器在单次生成过程中复用该潜在上下文。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在四个基准上，FoLA均优于BAGEL原始权重和FoLA-SFT初始化。相对BAGEL，GenEval提升8.96分，GenEval 2提升9.15分，DPG-Bench提升2.51分，T2I-CompBench++提升4.01分。在BAGEL理解分支可检测的失败案例中，FoLA修复39%，而显式检查清单仅修复26%。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Unified multimodal models can identify visual requirements in a prompt that their generators still miss. A prompt-derived checklist can help by making those requirements explicit before denoising. However, this guidance must be decoded as additional text for every prompt, and matching the checklist's text representation with latent tokens does not transfer its effect. We introduce FoLA (Forethought with Latent Actions) to internalize the checklist's effect on the generator as latent guidance. At each sampled state on the student's denoising trajectory, a fixed teacher predicts velocities from the prompt alone and from the same prompt with the checklist appended. We use the difference between these predictions to amplify the checklist's effect in a training target for jointly optimizing the latent policy and the student's generation LoRA. At inference, the policy writes latent tokens once from the prompt before denoising, and the generator uses the same latent context throughout a single generation pass. Under matched evaluation, joint FoLA improves over both the released BAGEL weights and the FoLA-SFT initialization on all four benchmarks. Relative to BAGEL, FoLA gains 8.96 points on GenEval, 9.15 on GenEval 2, 2.51 on DPG-Bench, and 4.01 on T2I-CompBench++. Among failures that BAGEL's own understanding branch can detect, FoLA fixes 39%, versus 26% for explicit checklists.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.36426" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.36426.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.36311</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.36311" target="_blank">GenDAG: Rivaling Proprietary Image Generators with Open Models and Agentic Planning</a>
+      </h3>
+      <p class="paper-title-zh">GenDAG：以开放模型与智能体规划比肩专有图像生成器</p>
+      <p class="paper-authors">Chenxu Bai, Yixin Yang, Beier Xiao, Chengxuan Zhu, Chun Chen 等 (14 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出GenDAG智能体框架，通过为每个查询联合合成自适应的有向无环图（DAG）来同时决定执行哪些操作以及每个操作接收何种信息，使开放模型无需微调即可在多个基准上超越强专有图像生成器。</div>
+        <div class="summary-section"><strong>方法:</strong> GenDAG将生成任务建模为算子组成的DAG，边携带带类型的中间结果；执行前由检查器对每条边做类型检查并返回诊断以修复工作流；生成后依据显式与推断出的需求进行视觉校验，指导重新生成，从而让生成与验证共享同一上下文。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在Qwen-Image-2.1上不做微调，GenDAG在WISE得88.70、T2I-CoReBench得89.32，超过GPT-Image-2与Nano Banana Pro的直接生成，仅在GenEval2上落后GPT-Image-2 1.51分；将该智能体应用于GPT-Image-2还能进一步提升这一强商业模型的生成质量。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Open text-to-image models struggle with requests that leave key content implicit or impose many explicit constraints. Multimodal agents can infer or retrieve this content and verify generated images, but for each request they must decide which operations to run and what information each one receives. We introduce GenDAG, an agentic framework that makes both decisions jointly by synthesizing a query-adaptive directed acyclic graph (DAG) whose edges carry typed intermediate results between operators. Before execution, a checker type-checks every edge and returns diagnostics for repair. After generation, visual checks against stated and inferred requirements guide regeneration. These mechanisms adapt each workflow reliably before execution and ground generation and verification in the same context to catch omissions and errors that detailed prompts miss. Using Qwen-Image-2.1 without fine-tuning, GenDAG scores 88.70 on WISE and 89.32 on T2I-CoReBench, exceeding direct generation with GPT-Image-2 and Nano Banana Pro, while trailing GPT-Image-2 by 1.51 points on GenEval2. Applied to GPT-Image-2, the same agent further improves the generation quality of this strong commercial model. Our project page is: https://a1henu.github.io/GenDAG</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.36311" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.36311.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.36075</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.36075" target="_blank">Underdraw: Curve-Space Completion for Amodal Image Vectorization</a>
+      </h3>
+      <p class="paper-title-zh">Underdraw：面向非模态图像矢量化的曲线空间补全</p>
+      <p class="paper-authors">Mengnan Jiang, Eva Heckert, Michele Franco Adesso, Antonio Haas, Grace Li Zhang</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Underdraw方法，直接在曲线空间补全被遮挡的矢量形状，而非在像素空间生成后再矢量化，从而在保持可见区域重建保真度的同时恢复被截断的隐藏轮廓。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先对已发布SVG进行大规模统计，分析真实遮挡中轮廓截断与片段分离的规律；然后构建基于小型语言模型的SVG命令预测器，以可见曲线为条件预测跨越缺口的分段或返回KEEP；通过单次前向传播预测全图锚点图提供全局几何线索，结合分层拟合器恢复紧凑可见路径与缺口端点，最后用约束组装将预测曲线整合到分层SVG中。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明Underdraw能恢复仅可见矢量化方法所截断的遮挡形状，同时保持可见重建的保真度，且整个流程为轻量级栅格到矢量管线，无需像素空间合成或后续矢量化转换。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Image vectorization converts raster images into editable vector graphics, yet conventional methods often reproduce only what is visible: shapes cut by a foreground layer stay cut, and the cut shows as soon as that layer is moved. Some recent approaches recover the hidden content by completing it in pixel space and converting the result back to vectors. We instead complete the occluded shapes in curve space. A large-scale census of published SVGs, whose layers retain what designers drew beneath foreground elements, shows that contour truncation and fragment separation dominate real occlusions, that the geometric heuristics we tested recover only a limited share of the hidden shapes, and that a sizable share of occlusion boundaries hide nothing, so forced completion does harm. We therefore build Underdraw around a small language model over SVG commands: conditioned on the visible curves, it predicts the curve segments that span each gap, or returns KEEP to leave the base reconstruction unchanged. To give the model geometric context of the kind it was trained on, a full-image anchor map, predicted in a single forward pass and supervised by designer-placed anchors and the junctions of the planarized visible geometry, provides global anchor cues; a layered fitter combines these cues with visible contours and estimated layer order to recover compact visible paths and the gap endpoints for completion; and constrained assembly integrates the predicted curves into the layered SVG. Generative inference is thus confined to the missing vector geometry, with no pixel-space synthesis and no subsequent raster-to-vector conversion. Experiments show that Underdraw recovers occluded shapes that visible-only vectorization leaves truncated while preserving the fidelity of the visible reconstruction, all within a lightweight raster-to-vector pipeline.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.36075" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.36075.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
