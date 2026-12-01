@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-01</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.41781</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.41781" target="_blank">Scaling Mixture-of-Experts Image Generators with Better Representations</a>
+      </h3>
+      <p class="paper-title-zh">用更好的表征扩展混合专家图像生成器</p>
+      <p class="paper-authors">Junchen Liu, Wei Xiong, Ruofan Liang, Xuanchi Ren, Zian Wang 等 (10 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了视觉生成器中增加专家数量时性能提升会趋于停滞的“稀疏性天花板”现象，并提出Repr-MoE方法，通过引入预训练视觉知识来增强表征质量，从而打破该瓶颈，使专家数量的增加能够持续带来性能提升。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者提出Repr-MoE，将生成器锚定在预训练视觉知识上，具体通过两种方式实现：一是将去噪器的中间特征与冻结的视觉编码器对齐，二是在语义潜在空间中生成，同时保留标准的top-K路由机制。此外还结合了多头潜在专家（multi-head latent experts）和MuonH优化器。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256×256上，专家数从256增至1024可使无引导FID最多降低23%；配合多头潜在专家和MuonH优化器，Repr-MoE以约一半的每图像FLOPs达到稠密模型的有引导FID水平，并以4.1倍更少的epoch达到PixelDiT和RAE的最终FID，80个epoch后实现无引导FID 1.32和有引导FID 0.98的最优结果。在文本到图像生成中，仅激活11.2B参数中10%的像素空间Repr-MoE在GenEval、DPG和QBench上（512和1024分辨率）均优于强像素空间基线，并与激活参数量多2-18倍的潜在空间模型在GenEval和QBench上相当。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3-10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling. The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantically weak representations learned from reconstruction or denoising alone, which leave the experts little to specialize on. We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser's intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-K routing. With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet 256x256, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%. Paired with multi-head latent experts and the MuonH optimizer, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs, reach the final FIDs of PixelDiT and RAE in 4.1x fewer epochs, and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance after 80 epochs. In text-to-image generation, a pixel-space Repr-MoE that activates only 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2-18x as many parameters.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.41781" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.41781.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.41506</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.41506" target="_blank">GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion</a>
+      </h3>
+      <p class="paper-title-zh">GuaVAE：面向潜在扩散的引导对齐端到端VAE训练</p>
+      <p class="paper-authors">Andrey Chugunov, Maksim Nakhodnov, Aibek Alanov</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出GuaVAE，一种端到端VAE微调方法，利用扩散变换器（DiT）自身的无分类器引导（CFG）增强特征作为监督信号来学习更适合生成的潜在空间，无需依赖外部表示模型。</div>
+        <div class="summary-section"><strong>方法:</strong> 将可训练DiT的特征与从冻结预训练DiT在低噪声水平下获得的CFG增强特征进行对齐，并将对齐损失通过可训练DiT反向传播至VAE编码器，从而端到端优化VAE。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 微调后的VAE在不同规模DiT骨干上均提升生成质量，性能与DINO监督的VAE相当；使用更大DiT微调的VAE生成质量更好，表明扩散表示可作为可扩展的监督来源。在ImageNet 256×256上，使用微调VAE和CFG增强特征对齐训练的DiT在无CFG时gFID为3.73，优于自包含表示对齐基线和DINO引导的REPA；有CFG时gFID为1.43。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Recent studies have demonstrated that pretrained visual encoders such as DINO can help to improve latent spaces for diffusion modeling. However, these approaches depend on an external representation model. We investigate whether diffusion transformers (DiTs) themselves can provide supervision for learning better latent spaces through VAE tuning. Prior work has shown that classifier-free guidance (CFG) can enhance internal DiT features, making them effective targets for representation alignment during training. We introduce GuaVAE, an end-to-end VAE tuning method that extends this objective to the VAE encoder. To encourage the VAE to learn a more generation-friendly latent space, we align a trainable DiT's features with CFG-enhanced features obtained at low noise levels from a frozen pretrained DiT. We backpropagate the alignment loss through the trainable DiT to the VAE encoder. Experiments show that the tuned VAE improves generation quality across DiT backbone sizes, achieving performance competitive with DINO-supervised VAEs. We also observe better generation quality when using VAEs tuned with larger DiTs, supporting diffusion representations as a scalable source of supervision. A DiT trained with the tuned VAE and CFG-enhanced feature alignment achieves a gFID of $3.73$ on ImageNet $256 \times 256$ without CFG, outperforming self-contained representation alignment baselines as well as DINO-guided REPA. With CFG, it achieves a competitive gFID of $1.43$.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.41506" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.41506.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.41319</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.41319" target="_blank">Masking by Design: Component-Conditioned Pretraining for User Interfaces</a>
+      </h3>
+      <p class="paper-title-zh">设计即掩码：面向用户界面的组件条件预训练</p>
+      <p class="paper-authors">Shon Otmazgin, Shahar Nahum, Adi Dick-Charnilas, Gershon Goland, Amit Israeli 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出组件条件掩码策略，利用UI结构化文档为图像编码器预训练生成掩码，使每个组件都成为预测目标，从而提升组件识别的线性探测性能。</div>
+        <div class="summary-section"><strong>方法:</strong> 从Wix.com收集136,277个渲染页面，每个页面包含截图和结构化文档（标注组件类别与边界框）。基于文档中12类组件的边界框生成掩码，确保每个组件无论大小、位置或频率都有部分区域被隐藏。在SigLIP2编码器上使用I-JEPA进行继续预训练，并通过线性探针预测组件类别进行评估。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 组件条件掩码使宏F1从61.5提升至66.0；与随机掩码相比，在三个随机种子下平均提升1.3宏F1，且提升集中在随机掩码覆盖不足的5个类别上（这些类别中本方法掩码面积超过50%）。本方法改善了全部12个评估类别，而随机掩码导致部分类别低于冻结的SigLIP2编码器。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Web user interfaces are composed rather than captured: a page is built from components, and recovering those components from pixels underlies design tooling, accessibility, UI testing and software agents. Once rendered, the page holds two representations: the screenshot an encoder sees, and the structured document it was drawn from, which names those components and fixes the box each one occupies. Prior work has read that document as context, or predicted it back as a target. We propose component-conditioned masking, which puts it to a different use: it authors the mask for pretraining the image encoder. The result is masking by design: part of every component in the twelve classes we target is hidden, regardless of its size, position, or frequency, so each one becomes a prediction target. Our corpus is 136,277 rendered pages from Wix.com, a website-building platform where a single vocabulary names every component. We continue pretraining a SigLIP2 encoder with I-JEPA under this policy, and measure it with a linear probe that predicts each component's class: macro F1 rises from 61.5 to 66.0. To isolate the mask we pretrain again with random masking, changing nothing else: the difference is 1.3 macro F1 across three seeds, and it is gained on the components a random draw under-covers -- five of the twelve classes -- where ours masks more than half of the area of every class. Our mask improves all twelve classes we evaluate, while the random draw leaves some below the frozen SigLIP2 encoder. We release the code, the pretrained encoders, and 9,000 pages -- the sealed test split and the split our probe trains on -- with every component's class and box.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.41319" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.41319.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.39838</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.39838" target="_blank">Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</a>
+      </h3>
+      <p class="paper-title-zh">重新思考扩散模型中的同策略蒸馏：现象学与洞见</p>
+      <p class="paper-authors">Wei Chow, XiuYu Zhang, Yuxiang Wei, Bo Chen, Yingshuo Wang 等 (19 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 本文系统研究了扩散模型中同策略蒸馏的迁移机制，揭示了迁移的选择性、轨迹动态对监督效果的影响以及强化学习正则化的重要性，并基于这些洞见提出了高效的同策略蒸馏方法PrefixOPD。</div>
+        <div class="summary-section"><strong>方法:</strong> 通过控制对比和轨迹干预，在文本到图像生成、图像编辑和多图像合成任务中分析同策略蒸馏的迁移机制。基于发现的机制，提出PrefixOPD方法，将低噪声生成查询与第一步前缀编辑展开配对，并采用初始化参考的目标外推，跳过大量编辑前向计算，同时保留完整展开的停止梯度更新。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 迁移具有选择性，教师分数或相似度不能稳定反映学生任务增益；稀疏方法在等训练时间下领先，而密集方法在等条件暴露下领先，每轨迹查询数解释了83.0%的等数据领先；图像编辑中早期高噪声步骤捕获80.2%的最终编辑方向，而生成任务中低噪声监督更有利；无跨路径正则的窄单路径强化学习提高教师目标分数达28.2%但降低学生留出编辑达42.5%，联合强化学习则保持更广的任务轮廓。PrefixOPD减少44.5%活跃训练时间，提升文本到图像生成3.7%、整体八路径编辑9.3%、三路径编辑诊断套件15.5%，在多种骨干和混合上优于等计算基线达17.4%，以近一半成本超越等数据外推。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>On-policy distillation combines diffusion specialists into one student by supervising the student's own denoising trajectories. Yet its transfer mechanisms remain unclear. We study on-policy distillation across text-to-image generation, image editing, and multi-image composition through controlled comparisons and trajectory interventions. Transfer is selective, and neither teacher scores nor teacher resemblance consistently tracks student task gains. Sparse methods lead at equal training time whereas dense methods lead at equal condition exposure, with query count per trajectory explaining 83.0% of the equal-data lead. Early high-noise steps capture 80.2% of the final edit direction in image editing, whereas 5.75x wider late solver steps favor low-noise supervision in generation. Narrow single-route reinforcement learning without cross-route regularization increases teacher target scores by up to 28.2% yet reduces student held-out editing by up to 42.5%, whereas joint reinforcement learning preserves a broader task profile with online rewards. Grounded in these mechanisms, we propose PrefixOPD, an efficient on-policy distillation method that aligns supervision with task-specific trajectory dynamics. PrefixOPD pairs low-noise generation queries with step-1 prefix editing rollouts and initialization-referenced target extrapolation, skipping 81.8% of editing forwards while preserving the full-rollout stop-gradient update. Over full-rollout distillation, PrefixOPD reduces active training time by 44.5% while improving text-to-image generation by 3.7%, overall eight-route editing by 9.3%, and the three-route editing diagnostic suite by 15.5%, and outperforms equal-compute baselines by up to 17.4% across backbones and mixtures, surpassing equal-data extrapolation at nearly half the cost.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.39838" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.39838.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2611.41864</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2611.41864" target="_blank">It's Not Too Late to Boost Your Latents: Semantic-Aware Decoding for Latent Generative Models</a>
+      </h3>
+      <p class="paper-title-zh">为时未晚：面向潜在生成模型的语义感知解码</p>
+      <p class="paper-authors">Giorgos Petsangourakis, Giorgos Sfikas, Ioannis Kakogeorgiou</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出语义感知解码方法，在解码阶段同时利用VAE潜在表示和语义表示来提升图像生成质量，并证明即使语义信息不是联合生成的，也能通过从潜在表示中预测语义来改进生成。</div>
+        <div class="summary-section"><strong>方法:</strong> 保持预训练生成器和潜在空间固定，让解码器同时以VAE潜在表示和语义表示为条件进行解码。进一步训练一个语义投影器，直接从潜在表示预测语义，从而将语义感知解码扩展到仅生成VAE潜在表示的模型，无需在推理时额外重建。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet上的实验表明，语义条件化解码在SiT、REPA、REG、ReDi、CoReDi和REGLUE等多种模型规模及条件/无条件设置下均能改善生成质量，相比强仅潜在Transformer基线，gFID最多降低16%。结果表明语义表示即使在采样完成后也能提升图像合成效果。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Latent diffusion models increasingly exploit semantic representations from vision foundation models to improve image generation. Yet models that jointly generate these representations alongside VAE latents discard them at decoding time, reconstructing images from the latents alone. We introduce semantic-aware decoding, which conditions the decoder on both representations while keeping the pretrained generator and latent space fixed. We further show that useful semantics need not be jointly generated: semantics extracted from a reconstruction and fed back to the semantic-aware decoder already improve generation, suggesting that conventional decoders do not fully exploit the information available in the latents. Building on this observation, we train a semantic projector that predicts semantics directly from the latents, extending semantic-aware decoding to models that generate only VAE latents without an additional reconstruction at inference. Experiments on ImageNet demonstrate improved generation across SiT, REPA, REG, ReDi, CoReDi, and REGLUE, spanning different model scales and both conditional and unconditional settings. Semantic conditioning reduces generation gFID by up to 16% over a strong latents-only transformer baseline. Our findings show that semantic representations can improve image synthesis even after sampling is complete. The code is available at https://github.com/giorgospets/semantic-aware-decoder.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2611.41864" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.41864.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>

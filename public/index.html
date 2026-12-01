@@ -225,7 +225,7 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-11-30</p>
+        <p class="date">📅 2026-12-01</p>
         <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
@@ -236,30 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.36216</span>
+          <span class="paper-id">2611.41781</span>
         </div>
-        <span class="score-badge">相关性 92/100</span>
+        <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.36216" target="_blank">InfoSceneBench: Benchmarking Joint Constraint Satisfaction in Information-Rich Image Generation</a>
+        <a href="https://arxiv.org/abs/2611.41781" target="_blank">Scaling Mixture-of-Experts Image Generators with Better Representations</a>
       </h3>
-      <p class="paper-title-zh">InfoSceneBench：面向信息丰富图像生成的联合约束满足基准测试</p>
-      <p class="paper-authors">Li-Ang Xu, Xian-Ling Mao, Rong-Cheng Tu, Zi-Ao Ma, Zhijing Wu</p>
+      <p class="paper-title-zh">用更好的表征扩展混合专家图像生成器</p>
+      <p class="paper-authors">Junchen Liu, Wei Xiong, Ruofan Liang, Xuanchi Ren, Zian Wang 等 (10 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 该论文提出了InfoSceneBench，一个包含1,260个提示词的基准测试，用于评估文本到图像模型在信息丰富场景中同时满足文本渲染、属性绑定、布局控制和信息关系等多重约束的能力，并配套了四维评估框架InfoScene-Eval。</div>
-        <div class="summary-section"><strong>方法:</strong> InfoSceneBench涵盖六类场景、31个子类别和三个难度级别，每个提示词均组合了文本、视觉属性、布局和信息关系要求。作者设计了InfoScene-Eval评估框架，通过基于OCR的文本匹配、针对性视觉验证和独立整体评估，从文本渲染、属性绑定、布局控制和语义功能一致性四个维度进行评价。实验覆盖16种生成配置，并在385张人工标注图像上验证了评估框架与人类判断的一致性。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 实验揭示了不同生成配置在四个评估维度上呈现不同的能力特征，且随着难度级别提高，模型性能普遍下降。InfoScene-Eval与人类判断的Spearman相关系数达到0.856，表明该自动评估框架具有较高的人类一致性。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了视觉生成器中增加专家数量时性能提升会趋于停滞的“稀疏性天花板”现象，并提出Repr-MoE方法，通过引入预训练视觉知识来增强表征质量，从而打破该瓶颈，使专家数量的增加能够持续带来性能提升。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者提出Repr-MoE，将生成器锚定在预训练视觉知识上，具体通过两种方式实现：一是将去噪器的中间特征与冻结的视觉编码器对齐，二是在语义潜在空间中生成，同时保留标准的top-K路由机制。此外还结合了多头潜在专家（multi-head latent experts）和MuonH优化器。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256×256上，专家数从256增至1024可使无引导FID最多降低23%；配合多头潜在专家和MuonH优化器，Repr-MoE以约一半的每图像FLOPs达到稠密模型的有引导FID水平，并以4.1倍更少的epoch达到PixelDiT和RAE的最终FID，80个epoch后实现无引导FID 1.32和有引导FID 0.98的最优结果。在文本到图像生成中，仅激活11.2B参数中10%的像素空间Repr-MoE在GenEval、DPG和QBench上（512和1024分辨率）均优于强像素空间基线，并与激活参数量多2-18倍的潜在空间模型在GenEval和QBench上相当。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Generating information-rich images---such as posters, flowcharts, and technical diagrams---requires text-to-image models to render specified text accurately, bind visual attributes to the intended elements, follow prescribed layouts, and ensure that labels, values, and other scene elements preserve their intended associations and logical relationships. Existing benchmarks typically assess text rendering separately from attribute binding and layout, while more comprehensive assessments have largely focused on specific domains, such as commercial design. However, whether models can jointly satisfy these requirements across diverse information-rich scenes remains insufficiently evaluated. To address this gap, we introduce \textbf{InfoSceneBench}, a benchmark comprising 1,260 prompts across six scene families, 31 subcategories, and three difficulty levels, with each prompt combining requirements for text, visual attributes, layout, and information relationships. We further equip InfoSceneBench with \textbf{InfoScene-Eval}, a four-dimensional evaluation framework assessing text rendering, attribute binding, layout control, and semantic-functional consistency through OCR-based text matching, targeted visual verification, and independent holistic assessment. Experiments with 16 generation configurations reveal distinct capability profiles across the four dimensions and lower performance at higher difficulty levels. On 385 human-annotated images, InfoScene-Eval achieves a Spearman correlation of 0.856 with human judgments. The benchmark dataset and evaluation code are provided in the supplementary material.</p>
+        <p>Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3-10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling. The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantically weak representations learned from reconstruction or denoising alone, which leave the experts little to specialize on. We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser's intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-K routing. With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet 256x256, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%. Paired with multi-head latent experts and the MuonH optimizer, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs, reach the final FIDs of PixelDiT and RAE in 4.1x fewer epochs, and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance after 80 epochs. In text-to-image generation, a pixel-space Repr-MoE that activates only 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2-18x as many parameters.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.36216" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.36216.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2611.41781" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.41781.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.36503</span>
+          <span class="paper-id">2611.41506</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.36503" target="_blank">Niche vs. Cliché: Grounded Visual Discovery of Design Motifs at a Century Scale</a>
+        <a href="https://arxiv.org/abs/2611.41506" target="_blank">GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion</a>
       </h3>
-      <p class="paper-title-zh">小众与陈词：百年尺度下设计母题的接地视觉发现</p>
-      <p class="paper-authors">Ioannis Siglidis, Serge Belongie</p>
+      <p class="paper-title-zh">GuaVAE：面向潜在扩散的引导对齐端到端VAE训练</p>
+      <p class="paper-authors">Andrey Chugunov, Maksim Nakhodnov, Aibek Alanov</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 本文提出了一种从跨越百年的设计数据集中提取视觉设计母题的接地检测器的方法，并在16万余张海报和467万余张专辑封面上验证了其有效性，生成了3037个命名检测器，覆盖91265张图像，在覆盖率和特异性上优于其他方法。</div>
-        <div class="summary-section"><strong>方法:</strong> 该方法将VLM接地策略与标准判别性挖掘相结合，基于强大的自监督特征。首先对DINOv3特征进行DBSCAN聚类，然后由VLM根据每个聚类中最典型的图像为聚类命名，保留符合名称的图像，并迭代训练线性SVM检测器，仅添加VLM验证通过的图像。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 实验生成了3037个命名检测器，覆盖91265张图像，在小型真实母题集上评估显示其覆盖率和特异性优于其他方法。这些接地母题检测器能够追踪设计趋势随时间、流派的变化，并发现设计异常值。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出GuaVAE，一种端到端VAE微调方法，利用扩散变换器（DiT）自身的无分类器引导（CFG）增强特征作为监督信号来学习更适合生成的潜在空间，无需依赖外部表示模型。</div>
+        <div class="summary-section"><strong>方法:</strong> 将可训练DiT的特征与从冻结预训练DiT在低噪声水平下获得的CFG增强特征进行对齐，并将对齐损失通过可训练DiT反向传播至VAE编码器，从而端到端优化VAE。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 微调后的VAE在不同规模DiT骨干上均提升生成质量，性能与DINO监督的VAE相当；使用更大DiT微调的VAE生成质量更好，表明扩散表示可作为可扩展的监督来源。在ImageNet 256×256上，使用微调VAE和CFG增强特征对齐训练的DiT在无CFG时gFID为3.73，优于自包含表示对齐基线和DINO引导的REPA；有CFG时gFID为1.43。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Large design collections use a repeated vocabulary of visual motifs that can appear in different contexts and styles. This paper introduces a methodology to extract grounded detectors of visual design motifs from century-long datasets of 160,742 posters from 1888 to 2027 and 4,671,234 album covers from 1860 to 2026. Our key idea is to pair a VLM-grounding strategy with standard discriminative mining [45], built on top of powerful self-supervised features. Given dense clusters provided by DBSCAN on DINOv3 [44] features, the VLM names each cluster from its most typical posters, keeps the posters that show the name, and iteratively grows a linear SVM detector, adding only posters the VLM validates. This yields 3,037 named detectors holding 91,265 posters, providing better coverage and more specificity than other methods, as also evaluated on a small set of ground truth motifs. Our grounded motif detectors allow the tracking of design trends through time, genre, as well as enable the discovery of design outliers. Data, code and interactive figures are available at https://niche-cliche.github.io.</p>
+        <p>Recent studies have demonstrated that pretrained visual encoders such as DINO can help to improve latent spaces for diffusion modeling. However, these approaches depend on an external representation model. We investigate whether diffusion transformers (DiTs) themselves can provide supervision for learning better latent spaces through VAE tuning. Prior work has shown that classifier-free guidance (CFG) can enhance internal DiT features, making them effective targets for representation alignment during training. We introduce GuaVAE, an end-to-end VAE tuning method that extends this objective to the VAE encoder. To encourage the VAE to learn a more generation-friendly latent space, we align a trainable DiT's features with CFG-enhanced features obtained at low noise levels from a frozen pretrained DiT. We backpropagate the alignment loss through the trainable DiT to the VAE encoder. Experiments show that the tuned VAE improves generation quality across DiT backbone sizes, achieving performance competitive with DINO-supervised VAEs. We also observe better generation quality when using VAEs tuned with larger DiTs, supporting diffusion representations as a scalable source of supervision. A DiT trained with the tuned VAE and CFG-enhanced feature alignment achieves a gFID of $3.73$ on ImageNet $256 \times 256$ without CFG, outperforming self-contained representation alignment baselines as well as DINO-guided REPA. With CFG, it achieves a competitive gFID of $1.43$.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.36503" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.36503.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2611.41506" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.41506.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -300,30 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.36426</span>
+          <span class="paper-id">2611.41319</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.36426" target="_blank">FoLA: Latent Forethought Guides Unified Image Generation</a>
+        <a href="https://arxiv.org/abs/2611.41319" target="_blank">Masking by Design: Component-Conditioned Pretraining for User Interfaces</a>
       </h3>
-      <p class="paper-title-zh">FoLA：潜在前瞻引导统一图像生成</p>
-      <p class="paper-authors">Fuxiang Zhai, Sixiang Chen, Tengjun Huang, Yingjin Li, Lei Zhu</p>
+      <p class="paper-title-zh">设计即掩码：面向用户界面的组件条件预训练</p>
+      <p class="paper-authors">Shon Otmazgin, Shahar Nahum, Adi Dick-Charnilas, Gershon Goland, Amit Israeli 等 (6 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出FoLA方法，将提示衍生的检查清单效果内化为生成器的潜在引导，无需在推理时解码额外文本，即可提升统一多模态模型的图像生成质量。</div>
-        <div class="summary-section"><strong>方法:</strong> 在去噪轨迹的每个采样状态，用固定教师模型分别基于原始提示和附加检查清单的提示预测速度，利用两者差异放大检查清单效果作为训练目标，联合优化潜在策略和生成LoRA。推理时，策略在去噪前从提示一次性生成潜在令牌，生成器在单次生成过程中复用该潜在上下文。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在四个基准上，FoLA均优于BAGEL原始权重和FoLA-SFT初始化。相对BAGEL，GenEval提升8.96分，GenEval 2提升9.15分，DPG-Bench提升2.51分，T2I-CompBench++提升4.01分。在BAGEL理解分支可检测的失败案例中，FoLA修复39%，而显式检查清单仅修复26%。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出组件条件掩码策略，利用UI结构化文档为图像编码器预训练生成掩码，使每个组件都成为预测目标，从而提升组件识别的线性探测性能。</div>
+        <div class="summary-section"><strong>方法:</strong> 从Wix.com收集136,277个渲染页面，每个页面包含截图和结构化文档（标注组件类别与边界框）。基于文档中12类组件的边界框生成掩码，确保每个组件无论大小、位置或频率都有部分区域被隐藏。在SigLIP2编码器上使用I-JEPA进行继续预训练，并通过线性探针预测组件类别进行评估。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 组件条件掩码使宏F1从61.5提升至66.0；与随机掩码相比，在三个随机种子下平均提升1.3宏F1，且提升集中在随机掩码覆盖不足的5个类别上（这些类别中本方法掩码面积超过50%）。本方法改善了全部12个评估类别，而随机掩码导致部分类别低于冻结的SigLIP2编码器。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Unified multimodal models can identify visual requirements in a prompt that their generators still miss. A prompt-derived checklist can help by making those requirements explicit before denoising. However, this guidance must be decoded as additional text for every prompt, and matching the checklist's text representation with latent tokens does not transfer its effect. We introduce FoLA (Forethought with Latent Actions) to internalize the checklist's effect on the generator as latent guidance. At each sampled state on the student's denoising trajectory, a fixed teacher predicts velocities from the prompt alone and from the same prompt with the checklist appended. We use the difference between these predictions to amplify the checklist's effect in a training target for jointly optimizing the latent policy and the student's generation LoRA. At inference, the policy writes latent tokens once from the prompt before denoising, and the generator uses the same latent context throughout a single generation pass. Under matched evaluation, joint FoLA improves over both the released BAGEL weights and the FoLA-SFT initialization on all four benchmarks. Relative to BAGEL, FoLA gains 8.96 points on GenEval, 9.15 on GenEval 2, 2.51 on DPG-Bench, and 4.01 on T2I-CompBench++. Among failures that BAGEL's own understanding branch can detect, FoLA fixes 39%, versus 26% for explicit checklists.</p>
+        <p>Web user interfaces are composed rather than captured: a page is built from components, and recovering those components from pixels underlies design tooling, accessibility, UI testing and software agents. Once rendered, the page holds two representations: the screenshot an encoder sees, and the structured document it was drawn from, which names those components and fixes the box each one occupies. Prior work has read that document as context, or predicted it back as a target. We propose component-conditioned masking, which puts it to a different use: it authors the mask for pretraining the image encoder. The result is masking by design: part of every component in the twelve classes we target is hidden, regardless of its size, position, or frequency, so each one becomes a prediction target. Our corpus is 136,277 rendered pages from Wix.com, a website-building platform where a single vocabulary names every component. We continue pretraining a SigLIP2 encoder with I-JEPA under this policy, and measure it with a linear probe that predicts each component's class: macro F1 rises from 61.5 to 66.0. To isolate the mask we pretrain again with random masking, changing nothing else: the difference is 1.3 macro F1 across three seeds, and it is gained on the components a random draw under-covers -- five of the twelve classes -- where ours masks more than half of the area of every class. Our mask improves all twelve classes we evaluate, while the random draw leaves some below the frozen SigLIP2 encoder. We release the code, the pretrained encoders, and 9,000 pages -- the sealed test split and the split our probe trains on -- with every component's class and box.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.36426" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.36426.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2611.41319" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.41319.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.36311</span>
+          <span class="paper-id">2611.39838</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.36311" target="_blank">GenDAG: Rivaling Proprietary Image Generators with Open Models and Agentic Planning</a>
+        <a href="https://arxiv.org/abs/2611.39838" target="_blank">Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</a>
       </h3>
-      <p class="paper-title-zh">GenDAG：以开放模型与智能体规划比肩专有图像生成器</p>
-      <p class="paper-authors">Chenxu Bai, Yixin Yang, Beier Xiao, Chengxuan Zhu, Chun Chen 等 (14 位作者)</p>
+      <p class="paper-title-zh">重新思考扩散模型中的同策略蒸馏：现象学与洞见</p>
+      <p class="paper-authors">Wei Chow, XiuYu Zhang, Yuxiang Wei, Bo Chen, Yingshuo Wang 等 (19 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出GenDAG智能体框架，通过为每个查询联合合成自适应的有向无环图（DAG）来同时决定执行哪些操作以及每个操作接收何种信息，使开放模型无需微调即可在多个基准上超越强专有图像生成器。</div>
-        <div class="summary-section"><strong>方法:</strong> GenDAG将生成任务建模为算子组成的DAG，边携带带类型的中间结果；执行前由检查器对每条边做类型检查并返回诊断以修复工作流；生成后依据显式与推断出的需求进行视觉校验，指导重新生成，从而让生成与验证共享同一上下文。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在Qwen-Image-2.1上不做微调，GenDAG在WISE得88.70、T2I-CoReBench得89.32，超过GPT-Image-2与Nano Banana Pro的直接生成，仅在GenEval2上落后GPT-Image-2 1.51分；将该智能体应用于GPT-Image-2还能进一步提升这一强商业模型的生成质量。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 本文系统研究了扩散模型中同策略蒸馏的迁移机制，揭示了迁移的选择性、轨迹动态对监督效果的影响以及强化学习正则化的重要性，并基于这些洞见提出了高效的同策略蒸馏方法PrefixOPD。</div>
+        <div class="summary-section"><strong>方法:</strong> 通过控制对比和轨迹干预，在文本到图像生成、图像编辑和多图像合成任务中分析同策略蒸馏的迁移机制。基于发现的机制，提出PrefixOPD方法，将低噪声生成查询与第一步前缀编辑展开配对，并采用初始化参考的目标外推，跳过大量编辑前向计算，同时保留完整展开的停止梯度更新。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 迁移具有选择性，教师分数或相似度不能稳定反映学生任务增益；稀疏方法在等训练时间下领先，而密集方法在等条件暴露下领先，每轨迹查询数解释了83.0%的等数据领先；图像编辑中早期高噪声步骤捕获80.2%的最终编辑方向，而生成任务中低噪声监督更有利；无跨路径正则的窄单路径强化学习提高教师目标分数达28.2%但降低学生留出编辑达42.5%，联合强化学习则保持更广的任务轮廓。PrefixOPD减少44.5%活跃训练时间，提升文本到图像生成3.7%、整体八路径编辑9.3%、三路径编辑诊断套件15.5%，在多种骨干和混合上优于等计算基线达17.4%，以近一半成本超越等数据外推。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Open text-to-image models struggle with requests that leave key content implicit or impose many explicit constraints. Multimodal agents can infer or retrieve this content and verify generated images, but for each request they must decide which operations to run and what information each one receives. We introduce GenDAG, an agentic framework that makes both decisions jointly by synthesizing a query-adaptive directed acyclic graph (DAG) whose edges carry typed intermediate results between operators. Before execution, a checker type-checks every edge and returns diagnostics for repair. After generation, visual checks against stated and inferred requirements guide regeneration. These mechanisms adapt each workflow reliably before execution and ground generation and verification in the same context to catch omissions and errors that detailed prompts miss. Using Qwen-Image-2.1 without fine-tuning, GenDAG scores 88.70 on WISE and 89.32 on T2I-CoReBench, exceeding direct generation with GPT-Image-2 and Nano Banana Pro, while trailing GPT-Image-2 by 1.51 points on GenEval2. Applied to GPT-Image-2, the same agent further improves the generation quality of this strong commercial model. Our project page is: https://a1henu.github.io/GenDAG</p>
+        <p>On-policy distillation combines diffusion specialists into one student by supervising the student's own denoising trajectories. Yet its transfer mechanisms remain unclear. We study on-policy distillation across text-to-image generation, image editing, and multi-image composition through controlled comparisons and trajectory interventions. Transfer is selective, and neither teacher scores nor teacher resemblance consistently tracks student task gains. Sparse methods lead at equal training time whereas dense methods lead at equal condition exposure, with query count per trajectory explaining 83.0% of the equal-data lead. Early high-noise steps capture 80.2% of the final edit direction in image editing, whereas 5.75x wider late solver steps favor low-noise supervision in generation. Narrow single-route reinforcement learning without cross-route regularization increases teacher target scores by up to 28.2% yet reduces student held-out editing by up to 42.5%, whereas joint reinforcement learning preserves a broader task profile with online rewards. Grounded in these mechanisms, we propose PrefixOPD, an efficient on-policy distillation method that aligns supervision with task-specific trajectory dynamics. PrefixOPD pairs low-noise generation queries with step-1 prefix editing rollouts and initialization-referenced target extrapolation, skipping 81.8% of editing forwards while preserving the full-rollout stop-gradient update. Over full-rollout distillation, PrefixOPD reduces active training time by 44.5% while improving text-to-image generation by 3.7%, overall eight-route editing by 9.3%, and the three-route editing diagnostic suite by 15.5%, and outperforms equal-compute baselines by up to 17.4% across backbones and mixtures, surpassing equal-data extrapolation at nearly half the cost.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.36311" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.36311.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2611.39838" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.39838.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.36075</span>
+          <span class="paper-id">2611.41864</span>
         </div>
-        <span class="score-badge">相关性 88/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.36075" target="_blank">Underdraw: Curve-Space Completion for Amodal Image Vectorization</a>
+        <a href="https://arxiv.org/abs/2611.41864" target="_blank">It's Not Too Late to Boost Your Latents: Semantic-Aware Decoding for Latent Generative Models</a>
       </h3>
-      <p class="paper-title-zh">Underdraw：面向非模态图像矢量化的曲线空间补全</p>
-      <p class="paper-authors">Mengnan Jiang, Eva Heckert, Michele Franco Adesso, Antonio Haas, Grace Li Zhang</p>
+      <p class="paper-title-zh">为时未晚：面向潜在生成模型的语义感知解码</p>
+      <p class="paper-authors">Giorgos Petsangourakis, Giorgos Sfikas, Ioannis Kakogeorgiou</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出Underdraw方法，直接在曲线空间补全被遮挡的矢量形状，而非在像素空间生成后再矢量化，从而在保持可见区域重建保真度的同时恢复被截断的隐藏轮廓。</div>
-        <div class="summary-section"><strong>方法:</strong> 首先对已发布SVG进行大规模统计，分析真实遮挡中轮廓截断与片段分离的规律；然后构建基于小型语言模型的SVG命令预测器，以可见曲线为条件预测跨越缺口的分段或返回KEEP；通过单次前向传播预测全图锚点图提供全局几何线索，结合分层拟合器恢复紧凑可见路径与缺口端点，最后用约束组装将预测曲线整合到分层SVG中。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 实验表明Underdraw能恢复仅可见矢量化方法所截断的遮挡形状，同时保持可见重建的保真度，且整个流程为轻量级栅格到矢量管线，无需像素空间合成或后续矢量化转换。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出语义感知解码方法，在解码阶段同时利用VAE潜在表示和语义表示来提升图像生成质量，并证明即使语义信息不是联合生成的，也能通过从潜在表示中预测语义来改进生成。</div>
+        <div class="summary-section"><strong>方法:</strong> 保持预训练生成器和潜在空间固定，让解码器同时以VAE潜在表示和语义表示为条件进行解码。进一步训练一个语义投影器，直接从潜在表示预测语义，从而将语义感知解码扩展到仅生成VAE潜在表示的模型，无需在推理时额外重建。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet上的实验表明，语义条件化解码在SiT、REPA、REG、ReDi、CoReDi和REGLUE等多种模型规模及条件/无条件设置下均能改善生成质量，相比强仅潜在Transformer基线，gFID最多降低16%。结果表明语义表示即使在采样完成后也能提升图像合成效果。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Image vectorization converts raster images into editable vector graphics, yet conventional methods often reproduce only what is visible: shapes cut by a foreground layer stay cut, and the cut shows as soon as that layer is moved. Some recent approaches recover the hidden content by completing it in pixel space and converting the result back to vectors. We instead complete the occluded shapes in curve space. A large-scale census of published SVGs, whose layers retain what designers drew beneath foreground elements, shows that contour truncation and fragment separation dominate real occlusions, that the geometric heuristics we tested recover only a limited share of the hidden shapes, and that a sizable share of occlusion boundaries hide nothing, so forced completion does harm. We therefore build Underdraw around a small language model over SVG commands: conditioned on the visible curves, it predicts the curve segments that span each gap, or returns KEEP to leave the base reconstruction unchanged. To give the model geometric context of the kind it was trained on, a full-image anchor map, predicted in a single forward pass and supervised by designer-placed anchors and the junctions of the planarized visible geometry, provides global anchor cues; a layered fitter combines these cues with visible contours and estimated layer order to recover compact visible paths and the gap endpoints for completion; and constrained assembly integrates the predicted curves into the layered SVG. Generative inference is thus confined to the missing vector geometry, with no pixel-space synthesis and no subsequent raster-to-vector conversion. Experiments show that Underdraw recovers occluded shapes that visible-only vectorization leaves truncated while preserving the fidelity of the visible reconstruction, all within a lightweight raster-to-vector pipeline.</p>
+        <p>Latent diffusion models increasingly exploit semantic representations from vision foundation models to improve image generation. Yet models that jointly generate these representations alongside VAE latents discard them at decoding time, reconstructing images from the latents alone. We introduce semantic-aware decoding, which conditions the decoder on both representations while keeping the pretrained generator and latent space fixed. We further show that useful semantics need not be jointly generated: semantics extracted from a reconstruction and fed back to the semantic-aware decoder already improve generation, suggesting that conventional decoders do not fully exploit the information available in the latents. Building on this observation, we train a semantic projector that predicts semantics directly from the latents, extending semantic-aware decoding to models that generate only VAE latents without an additional reconstruction at inference. Experiments on ImageNet demonstrate improved generation across SiT, REPA, REG, ReDi, CoReDi, and REGLUE, spanning different model scales and both conditional and unconditional settings. Semantic conditioning reduces generation gFID by up to 16% over a strong latents-only transformer baseline. Our findings show that semantic representations can improve image synthesis even after sampling is complete. The code is available at https://github.com/giorgospets/semantic-aware-decoder.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.36075" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.36075.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2611.41864" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2611.41864.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
