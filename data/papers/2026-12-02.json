@@ -1,0 +1,143 @@
+[
+  {
+    "id": "2612.02434",
+    "title": "Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards",
+    "abstract": "Recent improvements in the coding ability of language models have made code an emerging paradigm for image generation: the model writes a program, and a renderer turns it into an image. We benchmark frontier and open-weight LLMs on code-based image generation (CIG) and ask two further questions: 1) can open-source LLMs learn this capability from stronger models through post-training, and 2) does having a program enable a better reward for training? To answer them, we post-train open-source LLMs in two stages: distillation with supervised fine-tuning from a mixture of stronger teachers, then reinforcement learning with GRPO. We compare rewards that differ only by what the judge is shown: the image, the program, or both. We find that 1) after post-training, our model, Pictor-27B, matches or beats its teacher mix on GenEval2 and PRISM-Bench. 2) The program does enable a better reward: the model trained with the judge shown both image and program gains 18.0 GenEval2 GM points over its base model, against 15.5 for the program alone and 14.3 for the image alone. People also prefer its images to those of the image-only model. We analyse why. The image alone does not show what a shape is meant to be, and the program alone does not show whether it is visible in the render. Shown both, the judge can verify the intent of the program against the rendered image. Code, data and models are available at https://codeimagegen.github.io.",
+    "authors": [
+      "Nicole Wang",
+      "Zhanhao Liang",
+      "Xingjian Leng",
+      "Liang Zheng"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.02434.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.02434",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "基于代码的图像生成：基准测试、基线方法与改进的奖励机制",
+      "core_contribution": "该论文系统性地基准测试了基于代码的图像生成（CIG）能力，并证明开源大语言模型可通过后训练从更强模型习得该能力；同时揭示程序代码本身可作为更优的训练奖励信号，显著提升生成质量。",
+      "method": "作者对开源大语言模型进行两阶段后训练：首先从多个更强教师模型混合中进行监督微调蒸馏，然后使用GRPO进行强化学习。在强化学习阶段，对比了三种奖励设置——仅向评判器展示图像、仅展示程序、或同时展示两者。",
+      "findings": "后训练得到的Pictor-27B在GenEval2和PRISM-Bench上匹配或超越教师模型混合。同时展示图像和程序作为奖励时，模型在GenEval2 GM上比基座模型提升18.0分，优于仅程序（15.5）和仅图像（14.3）；人类评估也更偏好该模型的图像。分析表明，仅图像无法体现形状的意图，仅程序无法确认渲染可见性，两者结合使评判器能验证程序意图与渲染图像的一致性。"
+    }
+  },
+  {
+    "id": "2612.01873",
+    "title": "HouseBench: Would You Live in a Generated Floor Plan?",
+    "abstract": "Floor-plan generators have progressed from GANs to diffusion and language models, yet whether the generated plans are genuinely rational and usable remains unsettled. Two limitations hinder this: conventional metrics rely on ground-truth (GT) similarity and miss fatal rationality defects such as unreachable rooms, while inconsistent inputs and test sets preclude fair comparison. We therefore introduce HouseBench, a benchmark for generative residential floor plans. Its dataset extracts 300 dwellings unit by unit from award-winning projects not publicly available online and unifies their vector annotations into task books with hidden reference plans to prevent contamination. Its evaluation system combines deterministic geometric-topological metrics with defect-level review by a multimodal large language model (MLLM) to score plans across five dimensions: requirement satisfaction, room rationality, functional organization, circulation, and daylight and ventilation. Pairwise human experiments show 87.2% majority agreement, far exceeding GT similarity (67.7%). Aligning leaderboards with mainstream input conditions, we benchmark 32 models. On out-of-distribution tasks, the 26 specialized generators show no clear rationality trend over time, with only 16% connecting the entrance to every room. On high-complexity tasks, their mean score drops from 3.28 to 2.57, whereas general-purpose models are barely affected. Thus, the bottleneck lies not in changing generative architectures, but in shifting from layout-distribution fitting to rationality-oriented spatial-topological reasoning.",
+    "authors": [
+      "Yuxin Yang",
+      "Sizhong Qin",
+      "Wenjun Zhuang",
+      "Qing Cai",
+      "Wenjie Liao",
+      "Xinzheng Lu"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.01873.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.01873",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "HouseBench：你愿意住在生成的平面图中吗？",
+      "core_contribution": "论文提出了HouseBench，一个用于生成式住宅平面图的基准测试，旨在解决传统指标依赖真实参考、忽略致命合理性缺陷以及输入和测试集不一致导致无法公平比较的问题。",
+      "method": "该基准从获奖项目中逐单元提取300个住宅，统一矢量标注为任务书并隐藏参考平面图以防污染。评估系统结合确定性几何拓扑指标与多模态大语言模型（MLLM）的缺陷级审查，从需求满足、房间合理性、功能组织、动线和采光通风五个维度对平面图评分。通过成对人类实验验证评估有效性，并对32个模型进行基准测试。",
+      "findings": "成对人类实验显示87.2%的多数同意率，远超真实相似度（67.7%）。在分布外任务上，26个专用生成器随时间无明显合理性趋势，仅16%能将入口连接至每个房间；在高复杂度任务上，其平均分从3.28降至2.57，而通用模型几乎不受影响。瓶颈不在于改变生成架构，而在于从布局分布拟合转向面向合理性的空间拓扑推理。"
+    }
+  },
+  {
+    "id": "2612.01618",
+    "title": "WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation",
+    "abstract": "We present WeGen2, a native unified foundation model for multimodal creation with text, images, and their involving context. To address complex creation scenarios in practice, we systematically design WeGen2 with flexible model structure and concise training paradigm. First, we develop an Asymmetrical Mixture-of-Transformer (A-MoT), which unifies understanding and generation in a native pixel-space architecture. For the first time to our best knowledge, it tails attention residuals transformer into MoT, via asymmetrical attention and expert design for understanding and generation branches respectively. Such distinct adaptation integrate power from both model structures, allowing our WeGen2 to alleviate task conflict as well as lift model capacity for complex creation. Second, we introduce a Progressive Heterogeneous Training (PHT) paradigm, which optimizes A-MoT with heterogeneous task types and progressive visual resolutions via compositional training stages of alignment and creation. Such multi-granular optimization effectively boost our WeGen2 for diversified creation. With 61B total / 7B activated parameters, our WeGen2 achieves the top-tier performance on 11 generation/editing benchmarks, and shows elaborate creation capacity on various challenging commercial applications.",
+    "authors": [
+      "Shaobin Zhuang",
+      "Zhipeng Huang",
+      "Canmiao Fu",
+      "Xiaoqiang Zhou",
+      "Hao Lu",
+      "Ying Zhang",
+      "Chen Li",
+      "Jing Lyu",
+      "Yali Wang"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.01618.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.01618",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "WeGen2：面向统一多模态创作的原生像素空间建模",
+      "core_contribution": "提出WeGen2，一个原生统一的多模态创作基础模型，通过非对称Transformer混合架构和渐进异构训练范式，在像素空间中统一理解与生成，有效缓解任务冲突并提升复杂创作能力。",
+      "method": "设计非对称混合Transformer（A-MoT），将注意力残差Transformer融入MoE结构，通过非对称注意力和专家设计分别处理理解与生成分支；采用渐进异构训练（PHT）范式，以对齐和创作的组合训练阶段，利用异构任务类型和渐进视觉分辨率优化模型。",
+      "findings": "WeGen2总参数61B、激活参数7B，在11个生成/编辑基准上达到顶级性能，并在多种挑战性商业应用中展现出精细的创作能力。"
+    }
+  },
+  {
+    "id": "2612.01172",
+    "title": "One Change at a Time: Compositional Text-to-Image Generation via Counterfactual Interventions",
+    "abstract": "Modern flow matching models achieve remarkable visual fidelity in text-to-image (T2I) generation, yet compositional generation remains a persistent challenge. Comparative supervision has recently emerged as a promising direction, contrasting images across alternative captions or visual variants to enforce faithful factor binding. However, existing comparative supervision often remains confounded, as paired variants typically entangle target factors with unintended semantic or visual shifts. To bridge the gap, we propose OCAT, framing compositional learning as single-factor counterfactual interventions under invariant scene contexts. To curate such controlled interventions at scale, we build a 3D simulation pipeline with agent-guided repair, producing OCAT-Instruct-24K with isolated factor variations across canonical composition types. To exploit such variations, we design a counterfactual assignment objective for flow matching that discriminates target factors while maintaining flow regression and generation fidelity. Results on GenEval and T2I-CompBench++ across SD3.5 Medium and FLUX.1-Dev demonstrate consistent compositional gains, notably in spatial relations and attribute binding. Collectively, our findings highlight the value of scene context invariance, demonstrating the promise of controlled counterfactual supervision for T2I generation.",
+    "authors": [
+      "Mingkun Chang",
+      "Zhuofu Li",
+      "Chengzhuo Tong",
+      "Bohan Zeng",
+      "Yancheng Li",
+      "Jichang Li",
+      "Guanbin Li"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.01172.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.01172",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "一次一个变化：通过反事实干预实现组合式文本到图像生成",
+      "core_contribution": "论文提出OCAT框架，将组合式文本到图像生成建模为在不变场景上下文下的单因子反事实干预，并构建了大规模受控数据集OCAT-Instruct-24K及配套的反事实分配目标，以解决现有比较监督中目标因子与无关语义变化纠缠的问题。",
+      "method": "作者首先构建了一个3D仿真流水线，结合智能体引导修复，生成OCAT-Instruct-24K数据集，其中每个样本仅隔离一个组合因子的变化而保持场景上下文不变。然后，针对流匹配模型设计了反事实分配目标，在保持流回归和生成保真度的同时判别目标因子。最后在SD3.5 Medium和FLUX.1-Dev上基于GenEval和T2I-CompBench++进行评估。",
+      "findings": "实验结果表明，OCAT在组合式生成上取得一致提升，尤其在空间关系和属性绑定方面表现显著，验证了场景上下文不变性的价值以及受控反事实监督对文本到图像生成的有效性。"
+    }
+  },
+  {
+    "id": "2612.02451",
+    "title": "Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers",
+    "abstract": "Larger diffusion transformers (DiTs) generate higher-quality images at the cost of many more parameters. Looped DiTs avoid this by running a shared group of blocks several times per sampling step. However, their sampling remains slow, since every step runs the full network, including several passes of the shared blocks. Training-free caching methods typically reuse cached results after a warm-up of full steps fixed for all prompts, but on Looped-DiT, we find that different images need different numbers of warm-up steps, so a fixed warm-up wastes full steps on some images and is insufficient for others. We thus propose $LoopCache$, a training-free caching method that lets the loop decide when caching starts. Its adaptive warm-up monitors the loop update, i.e. the total change made by the loop passes, and ends once this update settles. Compared with the output change monitored by existing methods, the loop update better separates images that need a long warm-up from those that need a short one. After the warm-up, a drift-corrected velocity cache reuses the velocity on the skipped steps, which is more accurate than the commonly reused residual, and at each refresh applies a correction that adds back the displacement these steps missed. Neither component requires extra forward passes. At $3.5\\times$ and $4.8\\times$ speed-ups, LoopCache generates images closer to the full model's than existing caching methods and keeps over 99% of the original average score.",
+    "authors": [
+      "Shangye Song",
+      "Yun Sing Koh",
+      "Xinyu Zhang"
+    ],
+    "published": "2026-12-01",
+    "updated": "2026-12-01",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.02451.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.02451",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "让循环决定：面向循环扩散Transformer的无训练循环引导缓存",
+      "core_contribution": "提出LoopCache，一种无需训练的缓存方法，通过让循环更新自适应决定缓存启动时机，显著加速循环扩散Transformer的采样，同时保持生成质量。",
+      "method": "LoopCache包含两个组件：自适应预热阶段监控循环更新（即循环传递带来的总变化），当更新稳定时结束预热；预热后，采用漂移校正的速度缓存，在跳过步骤中复用速度而非残差，并在每次刷新时加入校正以补偿遗漏的位移。两个组件均无需额外前向传播。",
+      "findings": "在3.5倍和4.8倍加速下，LoopCache生成的图像比现有缓存方法更接近完整模型，并保持超过99%的原始平均得分。"
+    }
+  }
+]

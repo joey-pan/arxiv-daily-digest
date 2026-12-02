@@ -225,7 +225,7 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-01</p>
+        <p class="date">📅 2026-12-02</p>
         <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
@@ -236,30 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.41781</span>
+          <span class="paper-id">2612.02434</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.41781" target="_blank">Scaling Mixture-of-Experts Image Generators with Better Representations</a>
+        <a href="https://arxiv.org/abs/2612.02434" target="_blank">Code-based Image Generation: Benchmarking, Baselines, and Improved Rewards</a>
       </h3>
-      <p class="paper-title-zh">用更好的表征扩展混合专家图像生成器</p>
-      <p class="paper-authors">Junchen Liu, Wei Xiong, Ruofan Liang, Xuanchi Ren, Zian Wang 等 (10 位作者)</p>
+      <p class="paper-title-zh">基于代码的图像生成：基准测试、基线方法与改进的奖励机制</p>
+      <p class="paper-authors">Nicole Wang, Zhanhao Liang, Xingjian Leng, Liang Zheng</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了视觉生成器中增加专家数量时性能提升会趋于停滞的“稀疏性天花板”现象，并提出Repr-MoE方法，通过引入预训练视觉知识来增强表征质量，从而打破该瓶颈，使专家数量的增加能够持续带来性能提升。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者提出Repr-MoE，将生成器锚定在预训练视觉知识上，具体通过两种方式实现：一是将去噪器的中间特征与冻结的视觉编码器对齐，二是在语义潜在空间中生成，同时保留标准的top-K路由机制。此外还结合了多头潜在专家（multi-head latent experts）和MuonH优化器。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256×256上，专家数从256增至1024可使无引导FID最多降低23%；配合多头潜在专家和MuonH优化器，Repr-MoE以约一半的每图像FLOPs达到稠密模型的有引导FID水平，并以4.1倍更少的epoch达到PixelDiT和RAE的最终FID，80个epoch后实现无引导FID 1.32和有引导FID 0.98的最优结果。在文本到图像生成中，仅激活11.2B参数中10%的像素空间Repr-MoE在GenEval、DPG和QBench上（512和1024分辨率）均优于强像素空间基线，并与激活参数量多2-18倍的潜在空间模型在GenEval和QBench上相当。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 该论文系统性地基准测试了基于代码的图像生成（CIG）能力，并证明开源大语言模型可通过后训练从更强模型习得该能力；同时揭示程序代码本身可作为更优的训练奖励信号，显著提升生成质量。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者对开源大语言模型进行两阶段后训练：首先从多个更强教师模型混合中进行监督微调蒸馏，然后使用GRPO进行强化学习。在强化学习阶段，对比了三种奖励设置——仅向评判器展示图像、仅展示程序、或同时展示两者。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 后训练得到的Pictor-27B在GenEval2和PRISM-Bench上匹配或超越教师模型混合。同时展示图像和程序作为奖励时，模型在GenEval2 GM上比基座模型提升18.0分，优于仅程序（15.5）和仅图像（14.3）；人类评估也更偏好该模型的图像。分析表明，仅图像无法体现形状的意图，仅程序无法确认渲染可见性，两者结合使评判器能验证程序意图与渲染图像的一致性。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Sparse mixture-of-experts (MoE) architectures let language models grow to trillions of parameters while activating only 3-10% of them per token. Visual generators have not followed: most state-of-the-art models remain dense, and when experts are added while each token activates the same number of them, the gains eventually plateau. We call this the Sparsity Ceiling. The experts remain utilized, so routing collapse does not explain this plateau; instead, we argue that it stems from the semantically weak representations learned from reconstruction or denoising alone, which leave the experts little to specialize on. We introduce Repr-MoE, which grounds the generator in pretrained visual knowledge, either by aligning the denoiser's intermediate features with a frozen vision encoder or by generating in a semantic latent space, while retaining standard top-K routing. With stronger representations, Repr-MoE breaks the Sparsity Ceiling: on ImageNet 256x256, increasing the expert count from 256 to 1024 reduces unguided FID by up to 23%. Paired with multi-head latent experts and the MuonH optimizer, Repr-MoEs match the guided FID of dense models with about half the per-image FLOPs, reach the final FIDs of PixelDiT and RAE in 4.1x fewer epochs, and achieve state-of-the-art FIDs of 1.32 without guidance and 0.98 with guidance after 80 epochs. In text-to-image generation, a pixel-space Repr-MoE that activates only 10% of its 11.2B parameters outperforms strong pixel-space baselines on GenEval, DPG and Qwen-Image-Bench (QBench) at both 512 and 1024 resolution, and is comparable on GenEval and QBench to latent-space models that activate 2-18x as many parameters.</p>
+        <p>Recent improvements in the coding ability of language models have made code an emerging paradigm for image generation: the model writes a program, and a renderer turns it into an image. We benchmark frontier and open-weight LLMs on code-based image generation (CIG) and ask two further questions: 1) can open-source LLMs learn this capability from stronger models through post-training, and 2) does having a program enable a better reward for training? To answer them, we post-train open-source LLMs in two stages: distillation with supervised fine-tuning from a mixture of stronger teachers, then reinforcement learning with GRPO. We compare rewards that differ only by what the judge is shown: the image, the program, or both. We find that 1) after post-training, our model, Pictor-27B, matches or beats its teacher mix on GenEval2 and PRISM-Bench. 2) The program does enable a better reward: the model trained with the judge shown both image and program gains 18.0 GenEval2 GM points over its base model, against 15.5 for the program alone and 14.3 for the image alone. People also prefer its images to those of the image-only model. We analyse why. The image alone does not show what a shape is meant to be, and the program alone does not show whether it is visible in the render. Shown both, the judge can verify the intent of the program against the rendered image. Code, data and models are available at https://codeimagegen.github.io.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.41781" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.41781.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.02434" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.02434.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.41506</span>
+          <span class="paper-id">2612.01873</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.41506" target="_blank">GuaVAE: Guidance-Aligned End-to-End VAE Training for Latent Diffusion</a>
+        <a href="https://arxiv.org/abs/2612.01873" target="_blank">HouseBench: Would You Live in a Generated Floor Plan?</a>
       </h3>
-      <p class="paper-title-zh">GuaVAE：面向潜在扩散的引导对齐端到端VAE训练</p>
-      <p class="paper-authors">Andrey Chugunov, Maksim Nakhodnov, Aibek Alanov</p>
+      <p class="paper-title-zh">HouseBench：你愿意住在生成的平面图中吗？</p>
+      <p class="paper-authors">Yuxin Yang, Sizhong Qin, Wenjun Zhuang, Qing Cai, Wenjie Liao 等 (6 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出GuaVAE，一种端到端VAE微调方法，利用扩散变换器（DiT）自身的无分类器引导（CFG）增强特征作为监督信号来学习更适合生成的潜在空间，无需依赖外部表示模型。</div>
-        <div class="summary-section"><strong>方法:</strong> 将可训练DiT的特征与从冻结预训练DiT在低噪声水平下获得的CFG增强特征进行对齐，并将对齐损失通过可训练DiT反向传播至VAE编码器，从而端到端优化VAE。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 微调后的VAE在不同规模DiT骨干上均提升生成质量，性能与DINO监督的VAE相当；使用更大DiT微调的VAE生成质量更好，表明扩散表示可作为可扩展的监督来源。在ImageNet 256×256上，使用微调VAE和CFG增强特征对齐训练的DiT在无CFG时gFID为3.73，优于自包含表示对齐基线和DINO引导的REPA；有CFG时gFID为1.43。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了HouseBench，一个用于生成式住宅平面图的基准测试，旨在解决传统指标依赖真实参考、忽略致命合理性缺陷以及输入和测试集不一致导致无法公平比较的问题。</div>
+        <div class="summary-section"><strong>方法:</strong> 该基准从获奖项目中逐单元提取300个住宅，统一矢量标注为任务书并隐藏参考平面图以防污染。评估系统结合确定性几何拓扑指标与多模态大语言模型（MLLM）的缺陷级审查，从需求满足、房间合理性、功能组织、动线和采光通风五个维度对平面图评分。通过成对人类实验验证评估有效性，并对32个模型进行基准测试。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 成对人类实验显示87.2%的多数同意率，远超真实相似度（67.7%）。在分布外任务上，26个专用生成器随时间无明显合理性趋势，仅16%能将入口连接至每个房间；在高复杂度任务上，其平均分从3.28降至2.57，而通用模型几乎不受影响。瓶颈不在于改变生成架构，而在于从布局分布拟合转向面向合理性的空间拓扑推理。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Recent studies have demonstrated that pretrained visual encoders such as DINO can help to improve latent spaces for diffusion modeling. However, these approaches depend on an external representation model. We investigate whether diffusion transformers (DiTs) themselves can provide supervision for learning better latent spaces through VAE tuning. Prior work has shown that classifier-free guidance (CFG) can enhance internal DiT features, making them effective targets for representation alignment during training. We introduce GuaVAE, an end-to-end VAE tuning method that extends this objective to the VAE encoder. To encourage the VAE to learn a more generation-friendly latent space, we align a trainable DiT's features with CFG-enhanced features obtained at low noise levels from a frozen pretrained DiT. We backpropagate the alignment loss through the trainable DiT to the VAE encoder. Experiments show that the tuned VAE improves generation quality across DiT backbone sizes, achieving performance competitive with DINO-supervised VAEs. We also observe better generation quality when using VAEs tuned with larger DiTs, supporting diffusion representations as a scalable source of supervision. A DiT trained with the tuned VAE and CFG-enhanced feature alignment achieves a gFID of $3.73$ on ImageNet $256 \times 256$ without CFG, outperforming self-contained representation alignment baselines as well as DINO-guided REPA. With CFG, it achieves a competitive gFID of $1.43$.</p>
+        <p>Floor-plan generators have progressed from GANs to diffusion and language models, yet whether the generated plans are genuinely rational and usable remains unsettled. Two limitations hinder this: conventional metrics rely on ground-truth (GT) similarity and miss fatal rationality defects such as unreachable rooms, while inconsistent inputs and test sets preclude fair comparison. We therefore introduce HouseBench, a benchmark for generative residential floor plans. Its dataset extracts 300 dwellings unit by unit from award-winning projects not publicly available online and unifies their vector annotations into task books with hidden reference plans to prevent contamination. Its evaluation system combines deterministic geometric-topological metrics with defect-level review by a multimodal large language model (MLLM) to score plans across five dimensions: requirement satisfaction, room rationality, functional organization, circulation, and daylight and ventilation. Pairwise human experiments show 87.2% majority agreement, far exceeding GT similarity (67.7%). Aligning leaderboards with mainstream input conditions, we benchmark 32 models. On out-of-distribution tasks, the 26 specialized generators show no clear rationality trend over time, with only 16% connecting the entrance to every room. On high-complexity tasks, their mean score drops from 3.28 to 2.57, whereas general-purpose models are barely affected. Thus, the bottleneck lies not in changing generative architectures, but in shifting from layout-distribution fitting to rationality-oriented spatial-topological reasoning.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.41506" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.41506.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.01873" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.01873.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -300,30 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.41319</span>
+          <span class="paper-id">2612.01618</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.41319" target="_blank">Masking by Design: Component-Conditioned Pretraining for User Interfaces</a>
+        <a href="https://arxiv.org/abs/2612.01618" target="_blank">WeGen2: Native Pixel-Space Modeling for Unified Multimodal Creation</a>
       </h3>
-      <p class="paper-title-zh">设计即掩码：面向用户界面的组件条件预训练</p>
-      <p class="paper-authors">Shon Otmazgin, Shahar Nahum, Adi Dick-Charnilas, Gershon Goland, Amit Israeli 等 (6 位作者)</p>
+      <p class="paper-title-zh">WeGen2：面向统一多模态创作的原生像素空间建模</p>
+      <p class="paper-authors">Shaobin Zhuang, Zhipeng Huang, Canmiao Fu, Xiaoqiang Zhou, Hao Lu 等 (9 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出组件条件掩码策略，利用UI结构化文档为图像编码器预训练生成掩码，使每个组件都成为预测目标，从而提升组件识别的线性探测性能。</div>
-        <div class="summary-section"><strong>方法:</strong> 从Wix.com收集136,277个渲染页面，每个页面包含截图和结构化文档（标注组件类别与边界框）。基于文档中12类组件的边界框生成掩码，确保每个组件无论大小、位置或频率都有部分区域被隐藏。在SigLIP2编码器上使用I-JEPA进行继续预训练，并通过线性探针预测组件类别进行评估。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 组件条件掩码使宏F1从61.5提升至66.0；与随机掩码相比，在三个随机种子下平均提升1.3宏F1，且提升集中在随机掩码覆盖不足的5个类别上（这些类别中本方法掩码面积超过50%）。本方法改善了全部12个评估类别，而随机掩码导致部分类别低于冻结的SigLIP2编码器。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出WeGen2，一个原生统一的多模态创作基础模型，通过非对称Transformer混合架构和渐进异构训练范式，在像素空间中统一理解与生成，有效缓解任务冲突并提升复杂创作能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 设计非对称混合Transformer（A-MoT），将注意力残差Transformer融入MoE结构，通过非对称注意力和专家设计分别处理理解与生成分支；采用渐进异构训练（PHT）范式，以对齐和创作的组合训练阶段，利用异构任务类型和渐进视觉分辨率优化模型。</div>
+        <div class="summary-section"><strong>关键发现:</strong> WeGen2总参数61B、激活参数7B，在11个生成/编辑基准上达到顶级性能，并在多种挑战性商业应用中展现出精细的创作能力。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Web user interfaces are composed rather than captured: a page is built from components, and recovering those components from pixels underlies design tooling, accessibility, UI testing and software agents. Once rendered, the page holds two representations: the screenshot an encoder sees, and the structured document it was drawn from, which names those components and fixes the box each one occupies. Prior work has read that document as context, or predicted it back as a target. We propose component-conditioned masking, which puts it to a different use: it authors the mask for pretraining the image encoder. The result is masking by design: part of every component in the twelve classes we target is hidden, regardless of its size, position, or frequency, so each one becomes a prediction target. Our corpus is 136,277 rendered pages from Wix.com, a website-building platform where a single vocabulary names every component. We continue pretraining a SigLIP2 encoder with I-JEPA under this policy, and measure it with a linear probe that predicts each component's class: macro F1 rises from 61.5 to 66.0. To isolate the mask we pretrain again with random masking, changing nothing else: the difference is 1.3 macro F1 across three seeds, and it is gained on the components a random draw under-covers -- five of the twelve classes -- where ours masks more than half of the area of every class. Our mask improves all twelve classes we evaluate, while the random draw leaves some below the frozen SigLIP2 encoder. We release the code, the pretrained encoders, and 9,000 pages -- the sealed test split and the split our probe trains on -- with every component's class and box.</p>
+        <p>We present WeGen2, a native unified foundation model for multimodal creation with text, images, and their involving context. To address complex creation scenarios in practice, we systematically design WeGen2 with flexible model structure and concise training paradigm. First, we develop an Asymmetrical Mixture-of-Transformer (A-MoT), which unifies understanding and generation in a native pixel-space architecture. For the first time to our best knowledge, it tails attention residuals transformer into MoT, via asymmetrical attention and expert design for understanding and generation branches respectively. Such distinct adaptation integrate power from both model structures, allowing our WeGen2 to alleviate task conflict as well as lift model capacity for complex creation. Second, we introduce a Progressive Heterogeneous Training (PHT) paradigm, which optimizes A-MoT with heterogeneous task types and progressive visual resolutions via compositional training stages of alignment and creation. Such multi-granular optimization effectively boost our WeGen2 for diversified creation. With 61B total / 7B activated parameters, our WeGen2 achieves the top-tier performance on 11 generation/editing benchmarks, and shows elaborate creation capacity on various challenging commercial applications.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.41319" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.41319.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.01618" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.01618.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.39838</span>
+          <span class="paper-id">2612.01172</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.39838" target="_blank">Rethinking On-Policy Distillation in Diffusion Models: Phenomenology and Insights</a>
+        <a href="https://arxiv.org/abs/2612.01172" target="_blank">One Change at a Time: Compositional Text-to-Image Generation via Counterfactual Interventions</a>
       </h3>
-      <p class="paper-title-zh">重新思考扩散模型中的同策略蒸馏：现象学与洞见</p>
-      <p class="paper-authors">Wei Chow, XiuYu Zhang, Yuxiang Wei, Bo Chen, Yingshuo Wang 等 (19 位作者)</p>
+      <p class="paper-title-zh">一次一个变化：通过反事实干预实现组合式文本到图像生成</p>
+      <p class="paper-authors">Mingkun Chang, Zhuofu Li, Chengzhuo Tong, Bohan Zeng, Yancheng Li 等 (7 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 本文系统研究了扩散模型中同策略蒸馏的迁移机制，揭示了迁移的选择性、轨迹动态对监督效果的影响以及强化学习正则化的重要性，并基于这些洞见提出了高效的同策略蒸馏方法PrefixOPD。</div>
-        <div class="summary-section"><strong>方法:</strong> 通过控制对比和轨迹干预，在文本到图像生成、图像编辑和多图像合成任务中分析同策略蒸馏的迁移机制。基于发现的机制，提出PrefixOPD方法，将低噪声生成查询与第一步前缀编辑展开配对，并采用初始化参考的目标外推，跳过大量编辑前向计算，同时保留完整展开的停止梯度更新。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 迁移具有选择性，教师分数或相似度不能稳定反映学生任务增益；稀疏方法在等训练时间下领先，而密集方法在等条件暴露下领先，每轨迹查询数解释了83.0%的等数据领先；图像编辑中早期高噪声步骤捕获80.2%的最终编辑方向，而生成任务中低噪声监督更有利；无跨路径正则的窄单路径强化学习提高教师目标分数达28.2%但降低学生留出编辑达42.5%，联合强化学习则保持更广的任务轮廓。PrefixOPD减少44.5%活跃训练时间，提升文本到图像生成3.7%、整体八路径编辑9.3%、三路径编辑诊断套件15.5%，在多种骨干和混合上优于等计算基线达17.4%，以近一半成本超越等数据外推。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出OCAT框架，将组合式文本到图像生成建模为在不变场景上下文下的单因子反事实干预，并构建了大规模受控数据集OCAT-Instruct-24K及配套的反事实分配目标，以解决现有比较监督中目标因子与无关语义变化纠缠的问题。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者首先构建了一个3D仿真流水线，结合智能体引导修复，生成OCAT-Instruct-24K数据集，其中每个样本仅隔离一个组合因子的变化而保持场景上下文不变。然后，针对流匹配模型设计了反事实分配目标，在保持流回归和生成保真度的同时判别目标因子。最后在SD3.5 Medium和FLUX.1-Dev上基于GenEval和T2I-CompBench++进行评估。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验结果表明，OCAT在组合式生成上取得一致提升，尤其在空间关系和属性绑定方面表现显著，验证了场景上下文不变性的价值以及受控反事实监督对文本到图像生成的有效性。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>On-policy distillation combines diffusion specialists into one student by supervising the student's own denoising trajectories. Yet its transfer mechanisms remain unclear. We study on-policy distillation across text-to-image generation, image editing, and multi-image composition through controlled comparisons and trajectory interventions. Transfer is selective, and neither teacher scores nor teacher resemblance consistently tracks student task gains. Sparse methods lead at equal training time whereas dense methods lead at equal condition exposure, with query count per trajectory explaining 83.0% of the equal-data lead. Early high-noise steps capture 80.2% of the final edit direction in image editing, whereas 5.75x wider late solver steps favor low-noise supervision in generation. Narrow single-route reinforcement learning without cross-route regularization increases teacher target scores by up to 28.2% yet reduces student held-out editing by up to 42.5%, whereas joint reinforcement learning preserves a broader task profile with online rewards. Grounded in these mechanisms, we propose PrefixOPD, an efficient on-policy distillation method that aligns supervision with task-specific trajectory dynamics. PrefixOPD pairs low-noise generation queries with step-1 prefix editing rollouts and initialization-referenced target extrapolation, skipping 81.8% of editing forwards while preserving the full-rollout stop-gradient update. Over full-rollout distillation, PrefixOPD reduces active training time by 44.5% while improving text-to-image generation by 3.7%, overall eight-route editing by 9.3%, and the three-route editing diagnostic suite by 15.5%, and outperforms equal-compute baselines by up to 17.4% across backbones and mixtures, surpassing equal-data extrapolation at nearly half the cost.</p>
+        <p>Modern flow matching models achieve remarkable visual fidelity in text-to-image (T2I) generation, yet compositional generation remains a persistent challenge. Comparative supervision has recently emerged as a promising direction, contrasting images across alternative captions or visual variants to enforce faithful factor binding. However, existing comparative supervision often remains confounded, as paired variants typically entangle target factors with unintended semantic or visual shifts. To bridge the gap, we propose OCAT, framing compositional learning as single-factor counterfactual interventions under invariant scene contexts. To curate such controlled interventions at scale, we build a 3D simulation pipeline with agent-guided repair, producing OCAT-Instruct-24K with isolated factor variations across canonical composition types. To exploit such variations, we design a counterfactual assignment objective for flow matching that discriminates target factors while maintaining flow regression and generation fidelity. Results on GenEval and T2I-CompBench++ across SD3.5 Medium and FLUX.1-Dev demonstrate consistent compositional gains, notably in spatial relations and attribute binding. Collectively, our findings highlight the value of scene context invariance, demonstrating the promise of controlled counterfactual supervision for T2I generation.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.39838" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.39838.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.01172" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.01172.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2611.41864</span>
+          <span class="paper-id">2612.02451</span>
         </div>
         <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2611.41864" target="_blank">It's Not Too Late to Boost Your Latents: Semantic-Aware Decoding for Latent Generative Models</a>
+        <a href="https://arxiv.org/abs/2612.02451" target="_blank">Let the Loop Decide: Training-Free Loop-Guided Caching for Looped Diffusion Transformers</a>
       </h3>
-      <p class="paper-title-zh">为时未晚：面向潜在生成模型的语义感知解码</p>
-      <p class="paper-authors">Giorgos Petsangourakis, Giorgos Sfikas, Ioannis Kakogeorgiou</p>
+      <p class="paper-title-zh">让循环决定：面向循环扩散Transformer的无训练循环引导缓存</p>
+      <p class="paper-authors">Shangye Song, Yun Sing Koh, Xinyu Zhang</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出语义感知解码方法，在解码阶段同时利用VAE潜在表示和语义表示来提升图像生成质量，并证明即使语义信息不是联合生成的，也能通过从潜在表示中预测语义来改进生成。</div>
-        <div class="summary-section"><strong>方法:</strong> 保持预训练生成器和潜在空间固定，让解码器同时以VAE潜在表示和语义表示为条件进行解码。进一步训练一个语义投影器，直接从潜在表示预测语义，从而将语义感知解码扩展到仅生成VAE潜在表示的模型，无需在推理时额外重建。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet上的实验表明，语义条件化解码在SiT、REPA、REG、ReDi、CoReDi和REGLUE等多种模型规模及条件/无条件设置下均能改善生成质量，相比强仅潜在Transformer基线，gFID最多降低16%。结果表明语义表示即使在采样完成后也能提升图像合成效果。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出LoopCache，一种无需训练的缓存方法，通过让循环更新自适应决定缓存启动时机，显著加速循环扩散Transformer的采样，同时保持生成质量。</div>
+        <div class="summary-section"><strong>方法:</strong> LoopCache包含两个组件：自适应预热阶段监控循环更新（即循环传递带来的总变化），当更新稳定时结束预热；预热后，采用漂移校正的速度缓存，在跳过步骤中复用速度而非残差，并在每次刷新时加入校正以补偿遗漏的位移。两个组件均无需额外前向传播。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在3.5倍和4.8倍加速下，LoopCache生成的图像比现有缓存方法更接近完整模型，并保持超过99%的原始平均得分。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Latent diffusion models increasingly exploit semantic representations from vision foundation models to improve image generation. Yet models that jointly generate these representations alongside VAE latents discard them at decoding time, reconstructing images from the latents alone. We introduce semantic-aware decoding, which conditions the decoder on both representations while keeping the pretrained generator and latent space fixed. We further show that useful semantics need not be jointly generated: semantics extracted from a reconstruction and fed back to the semantic-aware decoder already improve generation, suggesting that conventional decoders do not fully exploit the information available in the latents. Building on this observation, we train a semantic projector that predicts semantics directly from the latents, extending semantic-aware decoding to models that generate only VAE latents without an additional reconstruction at inference. Experiments on ImageNet demonstrate improved generation across SiT, REPA, REG, ReDi, CoReDi, and REGLUE, spanning different model scales and both conditional and unconditional settings. Semantic conditioning reduces generation gFID by up to 16% over a strong latents-only transformer baseline. Our findings show that semantic representations can improve image synthesis even after sampling is complete. The code is available at https://github.com/giorgospets/semantic-aware-decoder.</p>
+        <p>Larger diffusion transformers (DiTs) generate higher-quality images at the cost of many more parameters. Looped DiTs avoid this by running a shared group of blocks several times per sampling step. However, their sampling remains slow, since every step runs the full network, including several passes of the shared blocks. Training-free caching methods typically reuse cached results after a warm-up of full steps fixed for all prompts, but on Looped-DiT, we find that different images need different numbers of warm-up steps, so a fixed warm-up wastes full steps on some images and is insufficient for others. We thus propose $LoopCache$, a training-free caching method that lets the loop decide when caching starts. Its adaptive warm-up monitors the loop update, i.e. the total change made by the loop passes, and ends once this update settles. Compared with the output change monitored by existing methods, the loop update better separates images that need a long warm-up from those that need a short one. After the warm-up, a drift-corrected velocity cache reuses the velocity on the skipped steps, which is more accurate than the commonly reused residual, and at each refresh applies a correction that adds back the displacement these steps missed. Neither component requires extra forward passes. At $3.5\times$ and $4.8\times$ speed-ups, LoopCache generates images closer to the full model's than existing caching methods and keeps over 99% of the original average score.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2611.41864" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2611.41864.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.02451" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.02451.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
