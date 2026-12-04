@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-04</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | 机器学习: 1</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.03511</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.03511" target="_blank">Mixtillation: Few-Step Pixel Generation from Many Teachers in Any Space</a>
+      </h3>
+      <p class="paper-title-zh">混合蒸馏：从任意空间的多位教师模型中进行少步像素生成</p>
+      <p class="paper-authors">Aditya Anantaraman, Nizar Benbouchta, Yuanzhi Zhu, Xi Wang</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Mixtillation方法，将多个异构教师模型（架构、分辨率、生成空间不同）蒸馏为单一像素空间少步生成器，无需学习空间映射或额外训练网络，实现了最先进的少步像素生成性能。</div>
+        <div class="summary-section"><strong>方法:</strong> 将异构教师蒸馏视为奖励倾斜（reward tilting）：一个教师作为先验定义学生学习的分布，其他教师作为评判者将分布向其偏好倾斜。该方法利用分布可能冲突但奖励可相加的特性，将多个异构教师（如3B像素模型作为先验，潜空间模型和512²像素模型作为评判者）蒸馏到一个像素学生模型中，无需学习空间之间的映射，也无需为额外评判者训练网络。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在三位教师的全部26种角色分配中，发现一个先验即可足够。以3B像素模型为先验、潜空间模型和512²像素模型为评判者，获得的少步像素生成器在偏好分数、图像质量和提示词遵循方面均超越了其100步先验模型，达到最先进水平。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Few-step image generators are distilled from a single teacher. Combining complementary teachers is desirable, but they often differ in architecture, resolution, and even generation space, latent or pixels. We view distillation from heterogeneous teachers as reward tilting: one teacher, the prior, defines the distribution the student learns, and every other teacher, as a judge, tilts it towards its preferences. We argue that this split is natural because distributions may conflict across teachers, whereas rewards simply add. Our method, Mixtillation, distills multiple heterogeneous teachers into one pixel student without needing a learned mapping between spaces or extra trained networks for additional judges. Over all 26 role assignments of three teachers, we find that one prior suffices. With a 3B pixel model as the prior, and a latent model and a $512^2$ pixel model as judges, we obtain a state-of-the-art few-step pixel generator that surpasses its 100-step prior in preference score, image quality, and prompt following.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.03511" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.03511.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">机器学习</span>
+          <span class="paper-id">2612.03900</span>
+        </div>
+        <span class="score-badge">相关性 78/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.03900" target="_blank">DiffusionPOND: Scalable and Online Reinforcement Learning for Few-step Diffusion Models</a>
+      </h3>
+      <p class="paper-title-zh">DiffusionPOND：面向少步扩散模型的可扩展在线强化学习</p>
+      <p class="paper-authors">Zhenglin Cheng, Peng Sun, Jun Xie, Jiacheng Liu, Jiaming Liu 等 (7 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出DiffusionPOND，一种仅基于分布匹配的在线强化学习框架，无需预训练教师、复合训练目标、奖励梯度或显式策略似然，即可直接对少步生成器进行强化学习，显著降低 rollout 成本并避免多步 RL 后蒸馏带来的奖励退化。</div>
+        <div class="summary-section"><strong>方法:</strong> 利用黑盒奖励将在线策略的 rollout 排序为正、负分布，并将在线分布与负分布的混合分布匹配到正目标分布，从而拉近生成器与高奖励输出的距离、推离低奖励输出。该方法仅依赖分布匹配，不依赖教师模型、奖励梯度或策略似然估计。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在 SD3.5-M-Turbo 的文本到图像 RL（NFE=4）中，DiffusionPOND 在七项指标中的六项上领先少步基线，并在五项指标上跻身与 40 步 RL 基线相比的前两名；在 Wan2.1 的文本到视频 RL（NFE=4）中，1.3B 模型 VBench 得分 84.25，优于多步和少步基线，扩展至 14B 时 Gemini 评判的测试集视频质量比四步初始化提升 20.1%、比 50 步基础模型提升 10.9%；进一步扩展至 33B MiniMax-H3 进行联合音视频 RL（NFE=6）也取得有竞争力的表现，并可直接强化自回归视频模型。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Reinforcement learning (RL) directly on few-step generators reduces rollout cost and avoids the reward degradation incurred when multi-step RL is followed by distillation. However, existing few-step RL methods still rely on pretrained teachers, composite training objectives, reward gradients or learned proxies, or explicit policy likelihoods. To eliminate these dependencies, we introduce DiffusionPOND, an online RL framework for few-step generators based solely on distribution matching over rollouts from the evolving policy. Using black-box rewards, DiffusionPOND ranks rollouts into positive and negative distributions and matches a mixture of the online and negative distributions to the positive target, pulling the generator toward high-reward outputs while pushing it away from low-reward ones. In text-to-image RL at four function evaluations (NFE = 4) on SD3.5-M-Turbo, DiffusionPOND leads few-step baselines on six of seven metrics and ranks among the top two methods on five of seven metrics against 40-step RL baselines. In text-to-video RL at NFE = 4 on Wan2.1, DiffusionPOND outperforms both multi-step and few-step baselines at 1.3B with a VBench score of 84.25, and scales to 14B to improve Gemini-judged test-set video quality by 20.1% over the four-step initialization and 10.9% over the 50-step base model. Scaling further to 33B MiniMax-H3 for joint audio-video RL at NFE = 6, DiffusionPOND effectively reinforces the Pika initialization and achieves competitive performance among open-source few-step H3 models. Beyond bidirectional generators, DiffusionPOND also directly reinforces autoregressive video models, providing a simple and scalable RL framework across few-step generative paradigms. Project page: https://zhenglin-cheng.com/diffusion_pond</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.03900" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.03900.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.03856</span>
+        </div>
+        <span class="score-badge">相关性 78/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.03856" target="_blank">AutoCache: Agent-Designed Caching for Image and Video Generation</a>
+      </h3>
+      <p class="paper-title-zh">AutoCache：面向图像与视频生成的智能体设计缓存方法</p>
+      <p class="paper-authors">Canyu Shen, Yang Chen, Gezhi Zhu, Xuemei Zhou, Teng Long 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出AutoCache——一个无需训练的框架，利用大语言模型搜索智能体自动发现图像和视频扩散生成中的缓存策略，取代依赖专家经验的手工设计信号与决策规则。</div>
+        <div class="summary-section"><strong>方法:</strong> AutoCache将缓存策略定义为从采样状态中提取信号并决定是执行完整主干计算还是复用缓存残差的规则。框架通过反复提出候选策略并进行评估来搜索策略空间，选出的策略在采样时直接运行，无需额外的LLM调用。该方法在Qwen-Image-2.1、FLUX3-Image-Klein-Base和Wan2.1-T2V-1.3B三个主干模型上进行了验证。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在每个主干模型上选出的单一策略相比无缓存推理实现了1.99–3.14倍的加速，同时在参考保真度上优于所评估的缓存基线方法。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Diffusion sampling is expensive because it repeatedly evaluates a large backbone. Caching accelerates it by reusing computations across steps. Existing methods use hand-designed signals and decision rules to determine when reuse is appropriate. These choices require expertise to develop. We introduce AutoCache, a training-free framework that uses a large language model (LLM) search agent to automatically discover caching policies for image and video generation. Each policy extracts signals from the sampling state and decides whether to compute the full backbone or reuse its cached residual. AutoCache searches these policies through repeated proposal and evaluation. The selected policies run directly during sampling without additional LLM calls. Across Qwen-Image-2.1, FLUX3-Image-Klein-Base, and Wan2.1-T2V-1.3B, one selected policy per backbone achieves 1.99--3.14$\times$ speedups over uncached inference while improving reference fidelity over the evaluated caching baselines. Our code will be released.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.03856" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.03856.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.03758</span>
+        </div>
+        <span class="score-badge">相关性 78/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.03758" target="_blank">What Survives the Noise? Latent Diagnostics and Target-Aware Noising</a>
+      </h3>
+      <p class="paper-title-zh">噪声中什么得以幸存？潜在诊断与目标感知加噪</p>
+      <p class="paper-authors">David Chikovani, Kirill Malakhov, Ilya Vasiliev, Valeria Kobenko, Denis Parkhomenko</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文分析了VAE潜在空间结构、谱功率和语义鲁棒性与生成质量的关系，并提出TAN-VAE（目标感知加噪）方法，通过对语义对齐和细节保持两个目标施加不同强度的噪声扰动，在共享潜在表示上同时提升重建质量和生成质量。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者首先诊断潜在空间的空间结构、谱功率和语义鲁棒性与生成质量的关系，发现最强tokenizer具有特征性的相关性和谱轮廓。基于REPA-E的重新分析，保留带噪语义对齐但移除完整生成分支可提升下游质量。据此提出TAN-VAE，对语义对齐分支施加更强损坏、对细节保持分支施加更温和损坏，使两个目标对共享潜在表示提出不同鲁棒性要求，并给细节分支分配更干净输入。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在DiffusionBench下训练100K生成器步数时，TAN-VAE在GenEval2上达到62.35 AM，优于11个公开VAE基线，并在CLIP和DINOv2 Fréchet距离上均表现更优；在两个评估数据集的所有重建指标上排名第一或第二。分配控制实验显示，相比共享噪声和仅语义训练，该方法在提示跟随和FD-CLIP上均有提升。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Learning a variational autoencoder (VAE) for latent diffusion requires balancing faithful reconstruction with representations that are easy to generate. We analyze how latent spatial structure, spectral power, and semantic robustness relate to generation quality. The strongest tokenizers in our study share characteristic correlation and spectral profiles, and revisiting REPA-E shows that retaining noisy semantic alignment while removing its full generative branch improves downstream quality. These insights motivate TAN-VAE (Target-Aware Noising), which assigns stronger corruption to semantic alignment and milder corruption to detail preservation. The two targets thus impose different robustness requirements on a shared latent representation. Assigning cleaner inputs to the detail branch improves reconstruction while retaining noise robustness; allocation controls show gains in prompt following and FD-CLIP over shared-noise and semantic-only training. At 100K generator training steps under DiffusionBench, TAN-VAE outperforms 11 public VAE baselines on GenEval2 (62.35 AM) and both CLIP and DINOv2 Fréchet distances. It also ranks first or second on all reconstruction metrics across two evaluation datasets.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.03758" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.03758.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.04654</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.04654" target="_blank">LoRAception: Predicting and Composing LoRAs for Content-Preserving Style Transfer</a>
+      </h3>
+      <p class="paper-title-zh">LoRAception：预测与组合LoRA以实现内容保持的风格迁移</p>
+      <p class="paper-authors">Oğuz Kağan Hitit, Hakan Çapuk, İdil Görgülü, Damla Görgülü, Erkut Erdem 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出LoRAception框架，扩展预训练风格LoRA超网络以同时预测内容和风格适配，并在权重空间直接组合，实现无需逐参考优化的前馈式内容保持风格迁移。</div>
+        <div class="summary-section"><strong>方法:</strong> 基于轻量可切换适配器，通过自重建学习预测内容LoRA并保留原风格预测器；利用布局保持的风格化图像重建原图，使内容通路补充原生图像-参考条件；提出残差组合规则，去除风格预测中与参考无关的主导成分，以缓解内容保持与风格化之间的干扰。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 内容LoRA编码了超越文本提示的图像特定空间信息，显著提升内容保持效果；在匹配参考条件下，残差组合比原始风格预测器实现更强的风格对齐；预测的适配可缓存并跨内容-风格对灵活重组，支持可控风格迁移。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Content-preserving style transfer aims to transfer the appearance of a reference image while retaining the subject and spatial structure of a content image. Recent image-to-LoRA hypernetworks enable feed-forward style adaptation, but their predictions primarily capture appearance rather than image-specific content. We introduce LoRAception, a framework that extends a pretrained style-LoRA hypernetwork to predict both content and style adaptations, enabling their composition directly in weight space. Using lightweight, switchable adapters, we learn to predict content LoRAs through self-reconstruction while preserving the original style predictor. We then adapt the content pathway to complement native image-reference conditioning by reconstructing original images from layout-preserving stylizations. To combine the predicted adaptations, we propose a residual composition rule that removes a dominant reference-independent component of style predictions, mitigating interference between content preservation and stylization. The resulting LoRA supports controllable style transfer without per-reference optimization, with independently predicted adaptations that can be cached and recombined across content-style pairs. Experiments demonstrate that content LoRAs encode image-specific spatial information beyond text prompts and substantially improve content preservation over style-only predictions. Under matched reference conditioning, residual composition also achieves stronger style alignment than the original style predictor. LoRAception thus enables feed-forward prediction and flexible composition of content and style adaptations from arbitrary reference images.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.04654" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.04654.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
