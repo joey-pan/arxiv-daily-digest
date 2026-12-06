@@ -225,7 +225,7 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-05</p>
+        <p class="date">📅 2026-12-06</p>
         <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
@@ -236,30 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.06004</span>
+          <span class="paper-id">2612.05042</span>
         </div>
-        <span class="score-badge">相关性 92/100</span>
+        <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.06004" target="_blank">LayersAsFrames: Image Layer Decomposition as Video Generation</a>
+        <a href="https://arxiv.org/abs/2612.05042" target="_blank">Objects Have Consequences: Effect-Aware Image Layered Decomposition for Object Removal and Insertion</a>
       </h3>
-      <p class="paper-title-zh">层即帧：将图像图层分解作为视频生成</p>
-      <p class="paper-authors">Raghudeep Gadde, Manushree Vasu, Varun Jampani, Deepti Ghadiyaram</p>
+      <p class="paper-title-zh">物体具有影响：面向物体移除与插入的效果感知图像分层分解</p>
+      <p class="paper-authors">Shivam Singh, Srujana Gattupalli, Samarth Gupta, YZ Yang, Vidya Narayanan</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出将图像图层分解重新表述为图像到视频（I2V）生成任务，利用预训练I2V扩散模型固有的遮挡、非模态补全和变长序列生成先验，无需专用RGBA自编码器或大规模私有数据集即可实现高质量图层分解。</div>
-        <div class="summary-section"><strong>方法:</strong> 将输入合成图视为视频第一帧，按深度排序的各图层视为后续帧，从而把图层分解转化为I2V生成问题。为保持冻结的RGB视频自编码器不变，将每个RGBA图层分别渲染在黑色和白色背景上，解析地恢复颜色与透明度，无需训练专用RGBA自编码器。仅在19.3K公开Crello设计数据上使用LoRA对Wan2.2和LTX-2.5进行微调训练。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在Crello上取得最佳IoU@5和最低L1（IoU@0仅次于专有方法LiWi），在LICA和PrismLayersPro零样本IoU@0上超越所有基线，运行速度比Qwen-Image-Layered快4.2-7.8倍；在纺织品色分离任务上仅用150幅作品微调即在L1和PSNR上优于先前方法。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一种效果感知的图像分层分解方法，将图像分解为前景物体层与干净补全的背景层，在单次前向传播中联合生成，从而同时解决物体移除/插入时的内容漂移和阴影、反射等效果残留问题。</div>
+        <div class="summary-section"><strong>方法:</strong> 基于可变层潜在扩散骨干网络，为每个层在学习到的层轴上分配显式位置，使被引用物体与重建背景在单次生成中联合完成，各层相互关注但限制在自身层内。使用相机拍摄图像与合成3D环境生成的配对分层真值进行监督，降低数据集构建成本并实现忠实的效果感知分离。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在物体移除与插入任务上，模型与强商业系统（GPT Image 2、Nano Banana）及专业开源模型（OmniPaint）具有竞争力，同时额外输出可编辑图层，这是上述系统在单次前向传播中均无法提供的，支持下游编辑任务。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Image layer decomposition unlocks fine-grained editability from flattened visuals by recovering an ordered stack of editable RGBA layers. Existing generative methods achieve this by heavily retrofitting image diffusion models with dedicated RGBA autoencoders, custom layer-axis modifications, and large proprietary datasets. Instead, we uncover a simpler, more natural foundation in pretrained image-to-video (I2V) diffusion models, whose innate priors for occlusion, amodal completion, and variable-length sequence generation align directly with layer decomposition. LayersAsFrames reformulates layer decomposition as I2V generation, treating the input composite as the first frame and its depth-ordered layers as subsequent frames. To preserve frozen RGB video autoencoders without modification, we render each RGBA layer over black and white backgrounds, recovering color and transparency analytically without training a dedicated RGBA autoencoder. We train using LoRA on only 19.3K public Crello designs across Wan2.2 and LTX-2.5 and achieve the best IoU@5 and lowest L1 on Crello (second only to proprietary LiWi at IoU@0), outperform all baselines in zero-shot IoU@0 on LICA and PrismLayersPro, and run 4.2-7.8x faster than Qwen-Image-Layered. On textile color separation, fine-tuning on only 150 artworks outperforms prior methods in L1 and PSNR.</p>
+        <p>Modern creative workflows are inherently layered: editors expect to isolate, replace, insert, or remove a single object while leaving the rest of the scene untouched. Yet generative models treat every edit as a flat, single-layer regeneration, and prior mask-conditioned removal or inpainting models recover only an object's directly visible pixels: they strand cast shadows and reflections in the background, and still drift content beyond the masked region. This leads to problems in production workflows where we need to reuse a scene or object. In this work, we study how to instead decompose an image into effect-aware foreground layers over a clean, completed background. Built on a variable-layer latent-diffusion backbone, we assign each layer an explicit position on a learned layer axis so that referred objects and the reconstructed background are generated jointly in a single pass, each attending to the other while remaining confined to its own layer. This allows us to address two challenges at once, we are able to localize every object to its own layer, enabling minimal drift while editing and also making sure the effects are removed from the background. We supervise this decomposition with paired layered ground truth from camera-captured images and synthetically rendered 3D environments, which reduces dataset-creation cost while inducing faithful effect-aware separation. Our model is competitive with strong commercial systems (GPT Image 2, Nano Banana) and specialist open-source models (OmniPaint) on object removal and insertion tasks, while additionally producing editable layers that none of those systems expose in a single forward pass, supporting downstream editing tasks. We plan to release the code, dataset and checkpoints soon.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.06004" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.06004.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.05042" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.05042.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.06311</span>
+          <span class="paper-id">2612.06318</span>
         </div>
-        <span class="score-badge">相关性 88/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.06311" target="_blank">Sphere Encoders for One-Step Text-to-Image Generation</a>
+        <a href="https://arxiv.org/abs/2612.06318" target="_blank">LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration</a>
       </h3>
-      <p class="paper-title-zh">用于单步文本到图像生成的球面编码器</p>
-      <p class="paper-authors">Ruchit Rawal, Menglin Jia, Kaiyu Yue, Tom Goldstein</p>
+      <p class="paper-title-zh">LiteCa：面向扩散加速的内存高效特征缓存</p>
+      <p class="paper-authors">Mian-Heng Shan, Cheng-De Fan, Cheng-Yu Yang, Cheng-Kuan Lin, Yu-Chee Tseng 等 (6 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出球面编码器用于单步文本到图像生成，无需从多步扩散模型蒸馏，并引入自压缩损失使单次前向生成达到多步管线质量。</div>
-        <div class="summary-section"><strong>方法:</strong> 基于球面编码器替代扩散模型，利用冻结视觉编码器的潜空间；引入自压缩损失训练单步预测匹配模型当前少步生成；从零开始训练，无需引导。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 单次前向在GenEval上达0.82；支持零样本图像编辑（删除、移动、缩放、重映射、属性方向偏移）及插值生成中间图像；微调后支持单步修复、外绘、空间控制和指令编辑。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出LiteCa，一个无需训练、即插即用的内存高效特征缓存框架，通过利用AdaLN调制参数的低秩结构构建紧凑缓存表示，在显著降低缓存内存的同时提升扩散Transformer的推理速度和生成质量。</div>
+        <div class="summary-section"><strong>方法:</strong> LiteCa观察到自适应层归一化（AdaLN）的调制参数具有低秩结构，据此用可调秩的紧凑表示替代模块级特征及其历史状态的存储，从而适配不同内存预算。框架还引入测试时校正（Test-Time Correction），在不改变原有预测方法的前提下提升生成质量。整个方法无需训练、即插即用，可与现有基于预测的特征缓存方法结合使用。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在近期DiT模型上的实验表明，LiteCa相比模块级缓存将特征缓存内存降低90-99%，同时提升推理速度和生成质量，达到当前最优性能。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>One-step text-to-image generators are typically distilled or fine-tuned from pretrained multi-step diffusion models, as training them from scratch remains challenging. Sphere encoders are an emerging alternative to diffusion that natively support fast, single-step generation. We extend the sphere approach to text-to-image generation while leveraging the latent space of a standard frozen visual encoder. To achieve strong single-pass performance, we introduce a new self-compression loss that trains the one-step prediction to match the model's current few-step generation from the same starting point, resulting in single-pass images that match the quality of a more expensive multi-step pipeline. Trained from scratch, our model achieves 0.82 on GenEval in a single forward pass without guidance. Operating on dense visual latents, the model also performs zero-shot edits on images by deleting, moving, rescaling a subject's tokens, remapping tokens to follow a painted layout, or shifting their latents along attribute directions--each in one forward pass without inversion. Interpolating captions or latents on the sphere produces coherent intermediate images. With brief fine-tuning, the same model handles one-step inpainting, outpainting, spatial control, and instruction-based editing in a single forward pass.</p>
+        <p>Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting. However, storing module-level features and their historical states introduces substantial cache memory overhead. To solve this problem, we propose LiteCa, a training-free and plug-and-play memory-efficient feature caching framework. We observe that the Adaptive Layer Normalization (AdaLN) modulation parameters exhibit a low-rank structure, enabling LiteCa to build a more compact cache representation with an adjustable rank for different memory budgets. We further introduce Test-Time Correction to improve generation quality without changing the original forecasting method. Experiments on recent DiT models show that LiteCa reduces feature-cache memory by 90-99% compared with module-level caching, while improving both inference speed and generation quality and achieving state-of-the-art performance. Project page: https://samynhn.github.io/LiteCa/</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.06311" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.06311.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.06318" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.06318.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -300,30 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.05807</span>
+          <span class="paper-id">2612.06314</span>
         </div>
-        <span class="score-badge">相关性 88/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.05807" target="_blank">Lens-MoRE: Unified Image Generation and Editing with Sparse-to-Dense Post-Training</a>
+        <a href="https://arxiv.org/abs/2612.06314" target="_blank">ScaleTok: How Should Latent Token Budgets Scale for Diffusion Transformers?</a>
       </h3>
-      <p class="paper-title-zh">Lens-MoRE：基于稀疏到稠密后训练的统一图像生成与编辑</p>
-      <p class="paper-authors">Qinhong Yang, Yanchen Dong, Xiuyu Wu, Sirui Zhang, Yunuo Chen 等 (16 位作者)</p>
+      <p class="paper-title-zh">ScaleTok：扩散Transformer的潜在Token预算应如何缩放？</p>
+      <p class="paper-authors">Yusuf Dalva, Arpit Bansal, Ashwini Pokle, Peyman Milanfar, Mauricio Delbracio</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出Lens-MoRE，一个4B参数的单模型统一实现文本到图像生成和基于指令的图像编辑，并设计了一种结合专家混合负感知微调（MoE-NFT）与MoE引导的在线策略蒸馏（MoRE-OPD）的统一后训练框架，有效解决了共享参数下多任务优化目标冲突的问题。</div>
-        <div class="summary-section"><strong>方法:</strong> 在预训练Lens T2I模型基础上，构建包含2.03亿编辑对的Lens-Edit-200M数据集，通过持续预训练和监督微调得到Lens-1.5-Base。后训练阶段，MoE-NFT联合优化一个始终激活的共享专家和稀疏激活的私有专家，在统一多维奖励下学习条件感知门控以组合专家更新，提供输入相关的速度监督；MoRE-OPD则在学生生成的样本上查询冻结的路由教师，通过速度匹配将能力整合到单一稠密模型中，并利用基参考外推精炼目标。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在六个T2I和编辑基准上的实验表明，该完整框架在保持单模型推理（无需专家路由）的同时，有效提升了生成与编辑性能，验证了所提统一后训练方法的有效性。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出ScaleTok——一种将潜在序列长度与patch网格解耦的连续视觉tokenizer，并系统比较了固定、平方根和线性三种token预算分配策略，证明视觉预算可按图像面积的平方根增长，在保持重建保真度和生成质量的同时将视觉token数量减半。</div>
+        <div class="summary-section"><strong>方法:</strong> ScaleTok采用连续视觉tokenizer，通过连续宽高比感知位置嵌入（CAPE）在插值前对共享坐标网格按各宽高比进行裁剪，从而支持在四种ImageNet-1K几何配置下联合训练单一tokenizer。作者在ViT-B/16骨干上对比固定、平方根和线性三种token分配方式，并通过改变填充文本位置数量（保持类别名和视觉预算固定）来区分tokenizer内部容量与传给生成器的视觉预算。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明，在较大图像尺寸下，额外文本位置在固定和平方根分配下能改善重建FID，但在线性分配下反而使其变差，提示视觉预算受限时文本位置起类似register的作用。视觉预算可按图像面积的平方根增长，同时保持重建保真度和生成质量：在512×512、256个文本token位置下，平方根分配以一半的视觉token达到接近线性分配的重建保真度，并在约一半的DiT-XL单步去噪成本下获得可比的生成FID。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>We present Lens-MoRE, a 4B model for unified text-to-image (T2I) generation and instruction-based editing within a single model. Building upon the pretrained Lens T2I model, we construct Lens-Edit-200M with 203M editing pairs and develop Lens-1.5-Base through continual pretraining and supervised fine-tuning. To further enhance both generation and editing, we investigate unified post-training, which remains challenging due to conflicting optimization objectives within shared parameters. Existing post-training approaches struggle to balance these relationships: joint multi-task reinforcement learning (RL) may suffer from optimization interference, whereas independently trained experts followed by on-policy distillation (OPD) overlook cross-task synergies during specialization and may introduce conflicting supervision during consolidation. To address these limitations, we propose a unified post-training framework combining mixture-of-experts negative-aware fine-tuning (MoE-NFT) and MoE-guided on-policy distillation (MoRE-OPD). MoE-NFT jointly optimizes an always-active shared expert and sparsely activated private experts under unified multi-dimensional rewards. Its learned condition-aware gates compose expert updates within one teacher, providing input-dependent velocity supervision. MoRE-OPD queries this frozen routed teacher on student-generated states and consolidates its capabilities into a single dense model through velocity matching, with base-referenced extrapolation refining the target. Experiments across six T2I and editing benchmarks demonstrate the effectiveness of the complete framework while retaining single-model inference without expert routing.</p>
+        <p>Training generative vision models natively across multiple resolutions and aspect ratios is costly with standard patch-based tokenizers. The visual token count grows linearly with image area, while the cost of computing self-attention scores in a diffusion transformer (DiT) grows quadratically with token count. We introduce ScaleTok, a continuous visual tokenizer that decouples latent sequence length from the patch grid. Its Continuous Aspect-Aware Positional Embeddings (CAPE) crop a shared coordinate grid to each aspect ratio before interpolation, enabling us to compare fixed, square-root, and linear allocation while training a single tokenizer per configuration jointly across four ImageNet-1K geometries. To distinguish the capacity available inside the tokenizer from the visual budget passed to the generator, we vary the number of padded text positions while holding the class name and visual budget fixed. With a ViT-B/16 backbone, these additional positions improve reconstruction FID under fixed and square-root allocation at larger image sizes but worsen it under linear allocation, suggesting a register-like role when the visual budget is constrained. We show that the visual budget can grow with the square root of image area while retaining both reconstruction fidelity and generation quality. At 512x512 with 256 text-token positions, square-root allocation approaches linear reconstruction fidelity with half as many visual tokens and yields comparable generation FID at roughly half the estimated DiT-XL cost per denoising step.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.05807" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.05807.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.06314" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.06314.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.05783</span>
+          <span class="paper-id">2612.06302</span>
         </div>
-        <span class="score-badge">相关性 88/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.05783" target="_blank">The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions</a>
+        <a href="https://arxiv.org/abs/2612.06302" target="_blank">Self-Reinforcing Creativity in Diffusion Generative Models</a>
       </h3>
-      <p class="paper-title-zh">真正的老师是数据：将扩散采样轨迹匹配到数据分布</p>
-      <p class="paper-authors">Zeyu Jiang, Lai Man Po, Yuying Hao, Xinlong Sun, Xuyuan Xu 等 (8 位作者)</p>
+      <p class="paper-title-zh">扩散生成模型中的自我强化创造力</p>
+      <p class="paper-authors">Maya Vishnevsky, Shelly Golan, Guy Ohayon, Daniel Cohen-Or, Or Patashnik</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出DaRo方法，仅利用目标图像作为监督信号对扩散模型进行后训练，摆脱了对教师模型分数或中间预测的依赖，使输出分布向目标数据对齐并保持样本多样性。</div>
-        <div class="summary-section"><strong>方法:</strong> DaRo通过将每一步的采样轨迹状态分布与加噪到相同程度的目标图像分布进行匹配，构建一个分布走廊。它使用冻结视觉编码器提取token特征分布，并计算能量距离以鼓励模式覆盖。每个损失只更新产生对应状态的那一步，避免通过完整采样轨迹进行反向传播。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在Qwen-Image、Z-Image和HunyuanImage-3.0上，DaRo在图像质量上稳定优于基于教师和基于奖励的后训练基线，使输出分布向目标数据偏移，并且比现有少步模型保留了显著更多的样本多样性。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一种无需外部监督的扩散模型微调方法，通过模型自身定义的新颖性信号奖励生成远离原始输出的图像，同时用KL惩罚保持分布接近预训练模型，从而自我强化地提升创造力。</div>
+        <div class="summary-section"><strong>方法:</strong> 利用从模型自身导出的距离函数衡量生成图像与原始输出的感知距离作为奖励，结合KL正则化惩罚约束分布偏移；该方法与现有扩散模型强化学习后训练方法形式一致，可直接使用现成RL方法优化KL正则化奖励目标，实现自我强化。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在二维分布、无条件MNIST生成和大规模文本到图像模型上，微调后的模型通过标准采样即可生成偏离预训练典型输出但结构连贯的高新颖性图像，无需逐样本优化或推理时引导，同时保持预训练模型的图像质量。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher's distribution. Direct fine-tuning supervises forward-noised data, leaving the model's sampling states unsupervised. We propose Data-aligned Rollout Distribution Matching (DaRo), with supervision signals derived solely from target images. DaRo constructs a distribution corridor by matching rollout-state distributions at each step to those of target images noised to the same level. It measures energy distance between token feature distributions from a frozen visual encoder to encourage mode coverage. Each loss updates only the step that produced the corresponding state, avoiding backpropagation through the full rollout. Across Qwen-Image, Z-Image and HunyuanImage-3.0, DaRo consistently improves image quality over teacher-based and reward-based post-training baselines, shifts the output distribution toward the target data, and preserves substantially more sample diversity than existing few-step models. The code and project page are available at: https://baojudezeze.github.io/DaRo/</p>
+        <p>Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no external supervision or reward functions, our model preserves the pre-trained model's image quality while producing highly novel samples. We further show that existing reinforcement-learning methods for diffusion-model post-training can fine-tune such models directly, as they optimize KL-regularized reward objectives of the same form. These off-the-shelf methods can therefore use the model's own novelty signal to amplify its creative capacity, making the process self-reinforcing. We demonstrate our method across settings ranging from a simple two-dimensional distribution and unconditional MNIST generation to a large-scale text-to-image model. Across these domains, the fine-tuned models produce outputs that depart from the typical generations of their pretrained counterparts while preserving coherent structure. The resulting models generate such outputs through standard sampling, eliminating the need for per-sample optimization or specialized inference-time steering.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.05783" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.05783.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.06302" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.06302.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.05170</span>
+          <span class="paper-id">2612.05897</span>
         </div>
-        <span class="score-badge">相关性 88/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.05170" target="_blank">A Geometric Analysis of Density and Amplitude Coupling in Classifier-Free Guidance</a>
+        <a href="https://arxiv.org/abs/2612.05897" target="_blank">Counterfactual First-Success Injection for Text-to-Image Diffusion RL</a>
       </h3>
-      <p class="paper-title-zh">无分类器引导中密度与幅度耦合的几何分析</p>
-      <p class="paper-authors">Nicolas Zilberstetin, Kuldeep Purohit, Mojtaba Sahraee-Ardakan, Yuyang Hu, Hossein Talebi 等 (7 位作者)</p>
+      <p class="paper-title-zh">反事实首次成功注入：面向文本到图像扩散强化学习</p>
+      <p class="paper-authors">Hayeon Jeong, Jong-Seok Lee, Cho-Jui Hsieh</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了无分类器引导（CFG）通过条件分数方向改变样本密度、通过干净图像估计方向增加幅度导致过饱和的两种副作用，并提出密度解耦CFG（D²-CFG），通过同时正交投影更新以解耦引导强度与样本密度，实现独立控制提示对齐和细节密度。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者从几何角度分析CFG的更新方向，将其分解为沿条件分数和干净图像估计的两个分量，分别对应密度变化和幅度增长。由于这两个方向非正交，现有方法依次校正会部分抵消效果。为此，他们将更新同时正交投影到这两个方向，得到D²-CFG，其中引导尺度控制提示对齐而不直接改变密度，分位数参数单独控制样本密度。在高斯数据上证明解耦精确，并在ImageNet线性扩散模型中用精确似然验证。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在SDXL和SD3.5的高引导尺度下，D²-CFG减少过饱和，同时匹配或略微提升提示对齐，并在最高尺度上改善FID，且无需额外网络评估。在SD3.5上，投影需配合球面回缩控制范数增长，回缩贡献大部分改进，投影带来额外较小增益。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出反事实首次成功注入（CoFI）方法，通过利用反事实负提示引导生成满足失败要求的图像并注入训练组，解决了组相对强化学习中当无图像满足某要求时缺乏学习信号的问题，显著提升了文本-图像对齐性能。</div>
+        <div class="summary-section"><strong>方法:</strong> CoFI在组相对强化学习采样后，若某要求无图像满足，则构造仅在该要求上与原始提示不同的反事实伙伴作为负提示，引导模型生成额外图像；仅将满足该要求的图像注入训练组，并用DiffusionNFT训练；当相同失败重现时回放这些图像，并对满足所有要求的图像给予全额奖励。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 训练后模型在无引导下对未见过的此类要求有43.9%的图像满足（DiffusionNFT为39.8%）；图像满足更多提示要求且质量相近；在GenEval、DPG-Bench和Arena-T2I Hard上得分超过DiffusionNFT，且这些基准的提示未参与训练。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Classifier-Free Guidance (CFG) is an essential tool for conditional generation with diffusion and flow-matching models, but at the high guidance scales where prompt alignment is strongest, it has two side effects. First, it changes the density of the samples, i.e., their likelihood under the model, and with it their level of detail, so that density controls can no longer set the detail independently of guidance. Second, it oversaturates the image. We show that guidance directly changes the density only through its component along the conditional score and, as previously observed, oversaturates the image through its component along the clean-image estimate, which increases the amplitude of that estimate. Existing methods correct at most one of these components, and since the two directions are not orthogonal, correcting one after the other partly undoes the first. We therefore project the update orthogonally to both at once, which yields Density-Decoupled CFG ($\text{D}^2$-CFG), in which the guidance scale controls prompt alignment without directly changing the density, and a separate quantile parameter controls the sample density. We prove that the decoupling is exact for Gaussian data and verify it with exact likelihoods in linear diffusion models of ImageNet. At high guidance scales on SDXL and SD3.5, $\text{D}^2$-CFG reduces oversaturation while matching or slightly improving prompt alignment, and improves FID at the highest scales, with no additional network evaluations. On SD3.5, the projection must be paired with a spherical retraction that controls norm growth; the retraction accounts for most of the improvement, and the projection adds a smaller gain on top.</p>
+        <p>Group-relative reinforcement learning (RL) has been widely used to post-train text-to-image models. These methods sample multiple images for one prompt and learn from differences in their rewards. For text-image alignment, the reward often comes from a vision-language model (VLM) judge that checks each requirement of the prompt. However, when no image satisfies a requirement, that requirement provides no learning signal, and the model rarely produces a first satisfying image on its own. We observe that the model itself can satisfy many such requirements when it samples with guidance whose negative prompt is a counterfactual partner that differs from the prompt only in the failed requirement. We therefore propose Counterfactual First-Success Injection (CoFI). When no image satisfies a requirement, CoFI generates additional images using the partner as the negative prompt and injects only those that satisfy the requirement into the group. CoFI trains on these images with DiffusionNFT, replaying them when the same failure recurs and giving full credit to images that satisfy every requirement. From the prompt alone and without guidance, the trained model satisfies held-out requirements of this kind on 43.9% of images, compared with 39.8% for DiffusionNFT. Its images also satisfy more of the prompt's requirements, with similar image quality. It outscores DiffusionNFT on GenEval, DPG-Bench and Arena-T2I Hard, whose prompts it never trained on.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.05170" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.05170.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.05897" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.05897.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     

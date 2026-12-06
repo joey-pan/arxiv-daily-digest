@@ -1,0 +1,141 @@
+[
+  {
+    "id": "2612.05042",
+    "title": "Objects Have Consequences: Effect-Aware Image Layered Decomposition for Object Removal and Insertion",
+    "abstract": "Modern creative workflows are inherently layered: editors expect to isolate, replace, insert, or remove a single object while leaving the rest of the scene untouched. Yet generative models treat every edit as a flat, single-layer regeneration, and prior mask-conditioned removal or inpainting models recover only an object's directly visible pixels: they strand cast shadows and reflections in the background, and still drift content beyond the masked region. This leads to problems in production workflows where we need to reuse a scene or object. In this work, we study how to instead decompose an image into effect-aware foreground layers over a clean, completed background. Built on a variable-layer latent-diffusion backbone, we assign each layer an explicit position on a learned layer axis so that referred objects and the reconstructed background are generated jointly in a single pass, each attending to the other while remaining confined to its own layer. This allows us to address two challenges at once, we are able to localize every object to its own layer, enabling minimal drift while editing and also making sure the effects are removed from the background. We supervise this decomposition with paired layered ground truth from camera-captured images and synthetically rendered 3D environments, which reduces dataset-creation cost while inducing faithful effect-aware separation. Our model is competitive with strong commercial systems (GPT Image 2, Nano Banana) and specialist open-source models (OmniPaint) on object removal and insertion tasks, while additionally producing editable layers that none of those systems expose in a single forward pass, supporting downstream editing tasks. We plan to release the code, dataset and checkpoints soon.",
+    "authors": [
+      "Shivam Singh",
+      "Srujana Gattupalli",
+      "Samarth Gupta",
+      "YZ Yang",
+      "Vidya Narayanan"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.05042.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.05042",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "物体具有影响：面向物体移除与插入的效果感知图像分层分解",
+      "core_contribution": "提出一种效果感知的图像分层分解方法，将图像分解为前景物体层与干净补全的背景层，在单次前向传播中联合生成，从而同时解决物体移除/插入时的内容漂移和阴影、反射等效果残留问题。",
+      "method": "基于可变层潜在扩散骨干网络，为每个层在学习到的层轴上分配显式位置，使被引用物体与重建背景在单次生成中联合完成，各层相互关注但限制在自身层内。使用相机拍摄图像与合成3D环境生成的配对分层真值进行监督，降低数据集构建成本并实现忠实的效果感知分离。",
+      "findings": "在物体移除与插入任务上，模型与强商业系统（GPT Image 2、Nano Banana）及专业开源模型（OmniPaint）具有竞争力，同时额外输出可编辑图层，这是上述系统在单次前向传播中均无法提供的，支持下游编辑任务。"
+    }
+  },
+  {
+    "id": "2612.06318",
+    "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+    "abstract": "Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting. However, storing module-level features and their historical states introduces substantial cache memory overhead. To solve this problem, we propose LiteCa, a training-free and plug-and-play memory-efficient feature caching framework. We observe that the Adaptive Layer Normalization (AdaLN) modulation parameters exhibit a low-rank structure, enabling LiteCa to build a more compact cache representation with an adjustable rank for different memory budgets. We further introduce Test-Time Correction to improve generation quality without changing the original forecasting method. Experiments on recent DiT models show that LiteCa reduces feature-cache memory by 90-99% compared with module-level caching, while improving both inference speed and generation quality and achieving state-of-the-art performance. Project page: https://samynhn.github.io/LiteCa/",
+    "authors": [
+      "Mian-Heng Shan",
+      "Cheng-De Fan",
+      "Cheng-Yu Yang",
+      "Cheng-Kuan Lin",
+      "Yu-Chee Tseng",
+      "Yu-Lun Liu"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.06318.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.06318",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "LiteCa：面向扩散加速的内存高效特征缓存",
+      "core_contribution": "提出LiteCa，一个无需训练、即插即用的内存高效特征缓存框架，通过利用AdaLN调制参数的低秩结构构建紧凑缓存表示，在显著降低缓存内存的同时提升扩散Transformer的推理速度和生成质量。",
+      "method": "LiteCa观察到自适应层归一化（AdaLN）的调制参数具有低秩结构，据此用可调秩的紧凑表示替代模块级特征及其历史状态的存储，从而适配不同内存预算。框架还引入测试时校正（Test-Time Correction），在不改变原有预测方法的前提下提升生成质量。整个方法无需训练、即插即用，可与现有基于预测的特征缓存方法结合使用。",
+      "findings": "在近期DiT模型上的实验表明，LiteCa相比模块级缓存将特征缓存内存降低90-99%，同时提升推理速度和生成质量，达到当前最优性能。"
+    }
+  },
+  {
+    "id": "2612.06314",
+    "title": "ScaleTok: How Should Latent Token Budgets Scale for Diffusion Transformers?",
+    "abstract": "Training generative vision models natively across multiple resolutions and aspect ratios is costly with standard patch-based tokenizers. The visual token count grows linearly with image area, while the cost of computing self-attention scores in a diffusion transformer (DiT) grows quadratically with token count. We introduce ScaleTok, a continuous visual tokenizer that decouples latent sequence length from the patch grid. Its Continuous Aspect-Aware Positional Embeddings (CAPE) crop a shared coordinate grid to each aspect ratio before interpolation, enabling us to compare fixed, square-root, and linear allocation while training a single tokenizer per configuration jointly across four ImageNet-1K geometries. To distinguish the capacity available inside the tokenizer from the visual budget passed to the generator, we vary the number of padded text positions while holding the class name and visual budget fixed. With a ViT-B/16 backbone, these additional positions improve reconstruction FID under fixed and square-root allocation at larger image sizes but worsen it under linear allocation, suggesting a register-like role when the visual budget is constrained. We show that the visual budget can grow with the square root of image area while retaining both reconstruction fidelity and generation quality. At 512x512 with 256 text-token positions, square-root allocation approaches linear reconstruction fidelity with half as many visual tokens and yields comparable generation FID at roughly half the estimated DiT-XL cost per denoising step.",
+    "authors": [
+      "Yusuf Dalva",
+      "Arpit Bansal",
+      "Ashwini Pokle",
+      "Peyman Milanfar",
+      "Mauricio Delbracio"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.06314.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.06314",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "ScaleTok：扩散Transformer的潜在Token预算应如何缩放？",
+      "core_contribution": "提出ScaleTok——一种将潜在序列长度与patch网格解耦的连续视觉tokenizer，并系统比较了固定、平方根和线性三种token预算分配策略，证明视觉预算可按图像面积的平方根增长，在保持重建保真度和生成质量的同时将视觉token数量减半。",
+      "method": "ScaleTok采用连续视觉tokenizer，通过连续宽高比感知位置嵌入（CAPE）在插值前对共享坐标网格按各宽高比进行裁剪，从而支持在四种ImageNet-1K几何配置下联合训练单一tokenizer。作者在ViT-B/16骨干上对比固定、平方根和线性三种token分配方式，并通过改变填充文本位置数量（保持类别名和视觉预算固定）来区分tokenizer内部容量与传给生成器的视觉预算。",
+      "findings": "实验表明，在较大图像尺寸下，额外文本位置在固定和平方根分配下能改善重建FID，但在线性分配下反而使其变差，提示视觉预算受限时文本位置起类似register的作用。视觉预算可按图像面积的平方根增长，同时保持重建保真度和生成质量：在512×512、256个文本token位置下，平方根分配以一半的视觉token达到接近线性分配的重建保真度，并在约一半的DiT-XL单步去噪成本下获得可比的生成FID。"
+    }
+  },
+  {
+    "id": "2612.06302",
+    "title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+    "abstract": "Creativity is commonly understood as the production of content that is both novel and meaningful. While existing diffusion models can synthesize images that appear to generalize beyond the training data, their creative capacity remains limited. In this paper, we present a method for fine-tuning a diffusion model to generate highly creative image samples that extend beyond its initial output distribution. This is achieved by rewarding the model for generating images that are perceptually distant from its original outputs, using a distance function derived from the model itself. At the same time, we keep its distribution close to the pre-trained one through a KL penalty. Despite using no external supervision or reward functions, our model preserves the pre-trained model's image quality while producing highly novel samples. We further show that existing reinforcement-learning methods for diffusion-model post-training can fine-tune such models directly, as they optimize KL-regularized reward objectives of the same form. These off-the-shelf methods can therefore use the model's own novelty signal to amplify its creative capacity, making the process self-reinforcing. We demonstrate our method across settings ranging from a simple two-dimensional distribution and unconditional MNIST generation to a large-scale text-to-image model. Across these domains, the fine-tuned models produce outputs that depart from the typical generations of their pretrained counterparts while preserving coherent structure. The resulting models generate such outputs through standard sampling, eliminating the need for per-sample optimization or specialized inference-time steering.",
+    "authors": [
+      "Maya Vishnevsky",
+      "Shelly Golan",
+      "Guy Ohayon",
+      "Daniel Cohen-Or",
+      "Or Patashnik"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.GR",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.06302.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.06302",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "扩散生成模型中的自我强化创造力",
+      "core_contribution": "提出一种无需外部监督的扩散模型微调方法，通过模型自身定义的新颖性信号奖励生成远离原始输出的图像，同时用KL惩罚保持分布接近预训练模型，从而自我强化地提升创造力。",
+      "method": "利用从模型自身导出的距离函数衡量生成图像与原始输出的感知距离作为奖励，结合KL正则化惩罚约束分布偏移；该方法与现有扩散模型强化学习后训练方法形式一致，可直接使用现成RL方法优化KL正则化奖励目标，实现自我强化。",
+      "findings": "在二维分布、无条件MNIST生成和大规模文本到图像模型上，微调后的模型通过标准采样即可生成偏离预训练典型输出但结构连贯的高新颖性图像，无需逐样本优化或推理时引导，同时保持预训练模型的图像质量。"
+    }
+  },
+  {
+    "id": "2612.05897",
+    "title": "Counterfactual First-Success Injection for Text-to-Image Diffusion RL",
+    "abstract": "Group-relative reinforcement learning (RL) has been widely used to post-train text-to-image models. These methods sample multiple images for one prompt and learn from differences in their rewards. For text-image alignment, the reward often comes from a vision-language model (VLM) judge that checks each requirement of the prompt. However, when no image satisfies a requirement, that requirement provides no learning signal, and the model rarely produces a first satisfying image on its own. We observe that the model itself can satisfy many such requirements when it samples with guidance whose negative prompt is a counterfactual partner that differs from the prompt only in the failed requirement. We therefore propose Counterfactual First-Success Injection (CoFI). When no image satisfies a requirement, CoFI generates additional images using the partner as the negative prompt and injects only those that satisfy the requirement into the group. CoFI trains on these images with DiffusionNFT, replaying them when the same failure recurs and giving full credit to images that satisfy every requirement. From the prompt alone and without guidance, the trained model satisfies held-out requirements of this kind on 43.9% of images, compared with 39.8% for DiffusionNFT. Its images also satisfy more of the prompt's requirements, with similar image quality. It outscores DiffusionNFT on GenEval, DPG-Bench and Arena-T2I Hard, whose prompts it never trained on.",
+    "authors": [
+      "Hayeon Jeong",
+      "Jong-Seok Lee",
+      "Cho-Jui Hsieh"
+    ],
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.05897.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.05897",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "反事实首次成功注入：面向文本到图像扩散强化学习",
+      "core_contribution": "提出反事实首次成功注入（CoFI）方法，通过利用反事实负提示引导生成满足失败要求的图像并注入训练组，解决了组相对强化学习中当无图像满足某要求时缺乏学习信号的问题，显著提升了文本-图像对齐性能。",
+      "method": "CoFI在组相对强化学习采样后，若某要求无图像满足，则构造仅在该要求上与原始提示不同的反事实伙伴作为负提示，引导模型生成额外图像；仅将满足该要求的图像注入训练组，并用DiffusionNFT训练；当相同失败重现时回放这些图像，并对满足所有要求的图像给予全额奖励。",
+      "findings": "训练后模型在无引导下对未见过的此类要求有43.9%的图像满足（DiffusionNFT为39.8%）；图像满足更多提示要求且质量相近；在GenEval、DPG-Bench和Arena-T2I Hard上得分超过DiffusionNFT，且这些基准的提示未参与训练。"
+    }
+  }
+]
