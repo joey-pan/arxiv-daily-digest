@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-07</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.06998</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.06998" target="_blank">TIDE: Time-Decoupled Iterative On-Policy Distillation for Aesthetics and Realism in Text-to-Image Generation</a>
+      </h3>
+      <p class="paper-title-zh">TIDE：用于文本到图像生成中美学与真实性的时间解耦迭代在线策略蒸馏</p>
+      <p class="paper-authors">Yushuai Song, Weining Wang, Weize Quan, Pengbin Yu, Zhentao Chen 等 (10 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出TIDE框架，通过时间步解耦的在线策略蒸馏联合提升文本到图像流模型的美学质量和真实性，避免梯度冲突和奖励失衡。</div>
+        <div class="summary-section"><strong>方法:</strong> 观察到美学和真实性在不同去噪阶段受益于强化学习，TIDE在错开的时间步窗口上分别训练美学和真实性教师模型，并通过时间步调度的在线策略蒸馏整合二者——早期强调美学监督，后期强调真实性监督。为增强能力整合，TIDE在教师强化学习与学生蒸馏之间交替进行，每轮教师和学生均从上一轮蒸馏后的学生初始化。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在理想化假设下证明该迭代过程能提升组合奖励；在FLUX.1-dev和FLUX.2-klein上的实验表明TIDE联合增强了美学质量和真实性，优于现有基线。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Text-to-image models should generate images that are both aesthetically pleasing and realistic. However, optimizing either attribute alone can compromise the other, while jointly optimizing both through reinforcement learning (RL) can introduce gradient conflicts and reward imbalance. Training separate attribute-specific teachers decouples reward optimization, but integrating their capabilities into a single model remains challenging. Task-based teacher routing does not explicitly enforce both attributes on the same prompts, while fixed-weight distillation often leads to a compromise between them. In this work, we propose TIDE, a framework for jointly improving aesthetics and realism in text-to-image flow models. Motivated by the observation that the two attributes benefit from RL at different denoising stages, TIDE trains aesthetic and realism teachers over staggered timestep windows and integrates them through timestep-scheduled on-policy distillation, emphasizing aesthetic supervision early in denoising and realism supervision later. To improve capability integration beyond a single distillation round, TIDE alternates between teacher RL and student distillation, initializing both the teachers and the student of each round from the previously distilled student. Under idealized assumptions, we prove that this iterative procedure improves the combined reward. Experiments on FLUX.1-dev and FLUX.2-klein demonstrate that TIDE jointly enhances aesthetic quality and realism, outperforming existing baselines. The code and model weights will be released upon paper acceptance.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.06998" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.06998.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.06764</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.06764" target="_blank">GroundedPPT: From Slide Images to Editable PowerPoint via Relation-Aware Reconstruction and Render-Guided Local Refinement</a>
+      </h3>
+      <p class="paper-title-zh">GroundedPPT：通过关系感知重建与渲染引导的局部精修将幻灯片图像转换为可编辑PowerPoint</p>
+      <p class="paper-authors">Kun Zhou, Xinran Jin, Wenmian Yang, Zhensheng Wang, Weijia Jia</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一个两阶段框架GroundedPPT，能够从栅格幻灯片图像中恢复可编辑的PowerPoint文件，在保持视觉保真度的同时恢复原生文本、形状、连接符等可编辑元素，避免依赖整页图像替换。</div>
+        <div class="summary-section"><strong>方法:</strong> GroundedPPT首先恢复文本、原生形状、连接符和必要的局部图像，并利用包含层级、连接符附着关系和图层顺序约束组织这些元素以构建初始PPTX。随后在Microsoft PowerPoint中渲染幻灯片，通过隐藏对象后的渲染结果作为影响证据来定位候选修复对象，并在目标区域改善且非目标区域保持不变的约束下进行局部修复。此外还构建了GroundedPPT-Bench基准，包含来自154个演示文稿的300张幻灯片，统一评估渲染保真度、原生内容恢复和不必要图像替换。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在GroundedPPT-Bench上，GroundedPPT在渲染保真度和原生内容恢复方面均优于所评估的重建系统，达到LPIPS 0.1452，同时将多余图像覆盖率限制在2.59%，表明视觉忠实的重建可以与部分原生PowerPoint图元的恢复相结合，而无需依赖页面级图像替换。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Recovering an editable PowerPoint slide from a raster image is not merely a problem of pixel-level reproduction. A page-sized image can closely match the reference but provides no editable structure, whereas reconstructing every visual region as an independent primitive can disrupt the original layout and object relationships. The central challenge is therefore to determine an appropriate representation for each region and refine the reconstruction without damaging content that is already accurate. To address this challenge, we introduce GroundedPPT, a two-stage framework for relation-aware reconstruction and render-guided local refinement. GroundedPPT first recovers text, native shapes, connectors, and necessary local images, and organizes them using a containment hierarchy, connector attachments, and layer-order constraints to construct an initial PPTX. It then renders the slide in Microsoft PowerPoint, uses object-hidden renderings as influence evidence to restrict repairs to candidate slide objects, and applies localized repairs subject to target-region improvement and non-target preservation. We further introduce GroundedPPT-Bench, a benchmark of 300 slides from 154 presentations that evaluates rendered fidelity, native-content recovery, and unnecessary image substitution within a unified protocol. On GroundedPPT-Bench, GroundedPPT outperforms the evaluated reconstruction systems in both rendered fidelity and native-content recovery, attaining an LPIPS of 0.1452 while limiting excess image coverage to 2.59%. These results indicate that visually faithful reconstruction can be combined with partial recovery of supported native PowerPoint primitives without relying on page-level image substitution.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.06764" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.06764.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.06508</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.06508" target="_blank">CanvasDrift: Ultra-High-Resolution Generation with Few-Step Diffusion Models via Cross-Scale Self-Verification</a>
+      </h3>
+      <p class="paper-title-zh">CanvasDrift：基于跨尺度自验证的少步扩散模型超高分辨率生成</p>
+      <p class="paper-authors">Yuyao Zhang, Junwei Zhou, Yu-Wing Tai</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一种无需训练的框架CanvasDrift，使少步扩散模型能够在每个采样步骤内解决全局结构与局部细节之间的冲突，从而实现超高分辨率图像和视频生成。</div>
+        <div class="summary-section"><strong>方法:</strong> CanvasDrift在冻结生成器的每个采样步骤中，先生成捕捉整体场景的粗粒度预测，再在更细网格上生成局部预测以恢复细节。随后利用生成器的中间特征识别不一致的局部内容，并用粗粒度引导的预测进行替换。最后通过跨尺度一致性漂移（cross-scale consistency drift）用经过验证的预测更新共享画布，而非简单平均。所有操作均在潜空间中进行，使细节既能遵循全局语义又不被粗粒度预测所限制。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在相同骨干网络上，CanvasDrift生成的细节比竞争性缩放方法更真实，取得最佳FID和patch FID，频谱斜率最接近真实图像，生成4K图像仅需约20秒。仅用四步且无需训练，即可与原生4K和微调系统相媲美，并可扩展到视频和参考引导生成。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Few-step diffusion models generate images and videos quickly, but their resolution is often limited. High-resolution generation is challenging because the model must preserve the overall scene while producing fine details across a much larger canvas. Existing training-free methods combine predictions at different scales, but often rely on repeated refinement across denoising steps, which few-step models cannot afford. We present \textbf{CanvasDrift}, a training-free framework that resolves conflicts between global structure and local details within each sampling step of a frozen generator. It generates a coarse prediction to capture the overall scene and local predictions on finer grids to recover details. The generator's intermediate features are then used to identify inconsistent local content, which is replaced with coarse-guided predictions. Finally, cross-scale consistency drift updates a shared canvas using the verified predictions rather than simply averaging them. All operations take place in latent space, allowing fine details to follow global semantics without being restricted to the coarse prediction. On the same backbone, CanvasDrift produces more realistic details than competing scaling methods, with the best FID and patch FID and the spectral slope closest to that of real images, while generating a 4K image in about 20 seconds. With only four steps and no training, it is also comparable to native 4K and fine-tuned systems. It also extends to video and reference-guided generation.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.06508" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.06508.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.07412</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.07412" target="_blank">REVE: Region-Aware Velocity Extrapolation for Accelerated Image Editing</a>
+      </h3>
+      <p class="paper-title-zh">REVE：面向区域感知的速度外推用于加速图像编辑</p>
+      <p class="paper-authors">Jingxuan He, Siyu Xu, Yunke Wang, Chang Xu</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种无需训练的加速框架REVE，通过区域感知和时间自适应的速度外推策略，在跳过的时间步上对编辑区域外推速度、对非编辑区域复用速度，从而在保持编辑细节的同时显著降低推理延迟。</div>
+        <div class="summary-section"><strong>方法:</strong> REVE通过衡量预测速度与重建参考图像所需参考速度之间的一致性来区分编辑区域与非编辑区域。在跳过的时间步上，非编辑区域直接复用缓存速度，编辑区域则进行速度外推，并采用随时间变化的权重，随着去噪从结构形成推进到细节精修逐步增强外推强度。整个框架无需额外训练，可直接应用于现有的基于指令的图像编辑扩散Transformer模型。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在GEdit-Bench和GIE-Bench上使用Step1X-Edit、Boogu-Image-0.1-Edit和LongCat-Image-Edit进行实验，REVE实现了2.54–2.73倍的加速，且在与对比的无训练加速方法中取得了最佳的语义一致性、感知质量和细节保真度，同时与未加速结果的像素级和感知相似度最高。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Instruction-based image editing models produce high-quality edits but often incur substantial inference latency due to repeated evaluations of diffusion transformers. Existing training-free acceleration methods reduce this inference cost by reusing cached velocities or rescaling their magnitudes at skipped timesteps, but these approximations often compromise fine detail. We observe that velocity extrapolation improves fine detail in edit regions but introduces artifacts in non-edit regions, while velocity reuse helps preserve non-edit content. Building on this insight, we propose REgion-aware Velocity Extrapolation (REVE), a training-free framework that approximates velocities at skipped timesteps in a region-aware and temporally adaptive manner. REVE distinguishes edit from non-edit regions by measuring agreement between predicted velocities and reference velocities that reconstruct the reference image. At skipped timesteps, REVE reuses velocities in non-edit regions and extrapolates velocities in edit regions, with a time-dependent weight that progressively strengthens extrapolation as denoising advances from structure formation to detail refinement. Experiments with Step1X-Edit, Boogu-Image-0.1-Edit, and LongCat-Image-Edit on GEdit-Bench and GIE-Bench show that REVE achieves $2.54$--$2.73\times$ speedups, matching or exceeding those of the compared training-free acceleration methods. Among these methods, REVE achieves the best semantic consistency, perceptual quality, and detail fidelity, together with the highest pixel-level and perceptual similarity to the unaccelerated results.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.07412" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.07412.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.07483</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.07483" target="_blank">GroundTeX: From Tagged PDF Compilation to Faithful Training Data for Document Parsing</a>
+      </h3>
+      <p class="paper-title-zh">GroundTeX：从带标签PDF编译到面向文档解析的忠实训练数据</p>
+      <p class="paper-authors">Pius Horn, Janis Keuper</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文指出已有文档解析训练数据（由LaTeX源码派生）本身存在内容丢失、阅读顺序错乱、公式表格失真等标注错误，并提出利用LaTeX原生PDF标签技术构建全自动流水线GroundTeX，生成高质量、忠实的页面级标注数据。</div>
+        <div class="summary-section"><strong>方法:</strong> GroundTeX基于LaTeX新引入的原生PDF标签（最初用于无障碍访问和文档复用），将LaTeX源码编译为带标签PDF，并从中提取页面级标注：按阅读顺序排列的带边界框内容块，公式以LaTeX表示、表格以HTML表示。作者将该流水线应用于CC许可的arXiv论文，构建了超过120万页的标注训练数据，并提出标注忠实度基准GroundTeX-Bench进行评估。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在GroundTeX-Bench上，GroundTeX产生的标注错误比DocGenome、NVIDIA NVpdftex等四个已有流水线少约7至26倍；在olmOCR-Bench和OmniDocBench的科学测试页上，各规模下用GroundTeX数据微调的视觉语言模型均优于使用同等规模旧流水线数据的模型；仅用5万页GroundTeX数据微调即优于使用其他流水线25万页数据训练的效果。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Many document parsing models are trained on vast amounts of arXiv papers, yet they still tend to drop content, scramble the reading order, and garble formulas and tables when parsing scientific documents. We show that many of these errors are already present in the annotations that prior pipelines derive from the LaTeX sources, and that models fine-tuned on these annotations reproduce them. We therefore propose a more reliable way to obtain such training data, based on LaTeX's recently introduced native PDF tagging. Originally developed for accessibility and document reuse, PDF tagging records which content on each page belongs to which paragraph, formula, or table in a structure tree. We introduce GroundTeX, a fully automated pipeline that compiles LaTeX sources into tagged PDFs and extracts page-level annotations from them: content blocks with bounding boxes in reading order, with formulas in LaTeX and tables in HTML. Applying it to CC-licensed arXiv papers, we provide over 1.2 million annotated pages of training data. On GroundTeX-Bench, a new benchmark of annotation faithfulness, GroundTeX produces about 7 to 26 times fewer errors than four prior pipelines, including DocGenome and NVIDIA's NVpdftex. At every tested scale, a vision-language model performs better on the scientific test pages of olmOCR-Bench and OmniDocBench when fine-tuned on GroundTeX than on equally sized datasets from prior pipelines. Tuning on just 50,000 GroundTeX pages already yields better results than training on 250,000 pages from any other pipeline. The code, dataset, and benchmark are available at https://github.com/phorn1/groundtex.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.07483" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.07483.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
