@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-08</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | 图形学: 1</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">图形学</span>
+          <span class="paper-id">2612.10989</span>
+        </div>
+        <span class="score-badge">相关性 92/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.10989" target="_blank">Prior-informed Design: Text-to-Design Generation with Multimodal Priors</a>
+      </h3>
+      <p class="paper-title-zh">先验引导设计：基于多模态先验的文本到设计生成</p>
+      <p class="paper-authors">Shirong Yang, Ying Cao</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种数据高效的图形设计生成框架PriDe，通过利用预训练大语言模型和文本到图像模型中的多模态先验知识，减少对高质量分层设计数据的依赖，仅用1万条分层设计数据训练即超越现有开源方法和专有模型。</div>
+        <div class="summary-section"><strong>方法:</strong> 该框架不从头学习所有设计知识，而是利用两个冻结的预训练模型（大语言模型和文本到图像模型）获取设计相关知识。具体地，在设计的潜在空间中训练一个残差生成模型，残差定义为相对于直接使用预训练模型构建的编码先验设计的偏差。通过将多模态设计知识从先验设计中解耦，并用最相关的知识增强特定类型的模型token，从而以先验设计为条件进行生成。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明，该方法在仅使用1万条分层设计数据训练的情况下，优于现有的开源方法和专有模型；即使在低数据场景下也能表现良好，展现出优越的数据效率。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Graphic design generation from text has recently achieved remarkable progress, with various generative models being developed to synthesize visually appealing and editable designs. Existing models rely heavily on design data during training to acquire all the knowledge required for design generation and, therefore, suffer from the scarcity of high-quality layered data in the graphic design domain. In this paper, we present a data-efficient framework for graphic design generation, Prior-informed Design (PriDe), which effectively capitalizes on readily available design-related knowledge from two frozen pre-trained models: a large language model and a text-to-image model, instead of learning all design knowledge from scratch. To fully leverage multimodal priors from the pre-trained models, the proposed framework trains a generative model of residuals in a design latent space, where the residual is defined relative to an encoded prior design directly constructed using the pre-trained models. We condition the model on prior designs by decoupling multimodal design knowledge from them and augmenting the model tokens of a specific type with the most relevant knowledge.Through the effective use of pre-trained multimodal knowledge, our framework reduces the burden on the generator to learn rich design knowledge, thus achieving data efficiency: it allows us to train a strong design generative model using limited data. Our experiments show that our method outperforms existing open approaches and is better than proprietary models, despite being trained on only 10K layered designs. Furthermore, we show that our method can work reasonably well even in low-data regimes, demonstrating its superior data efficiency.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.10989" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.10989.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.11710</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.11710" target="_blank">How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies</a>
+      </h3>
+      <p class="paper-title-zh">如何在测试时扩展视觉生成？深度、广度与混合策略</p>
+      <p class="paper-authors">Shantanu Jaiswal, Mihir Prabhudesai, Nikash Bhardwaj, Zheyang Qin, Amir Zadeh 等 (8 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 系统评估了视觉生成中多种测试时扩展策略（采样深度、并行广度、逐步构建、迭代精炼及混合策略）的权衡，并提出混合策略在固定预算下实现更优的精度-成本平衡，甚至以更小模型超越更大模型。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者针对组合式文本到图像生成任务，系统比较了采样器深度扩展、面向广度的并行采样、逐步构建、迭代精炼以及广度-深度混合策略。通过在不同提示复杂度和成本假设下评估各策略在准确率、延迟、吞吐量、计算成本和视觉质量上的表现，并进一步分析验证器与编辑器可靠性对精炼策略的瓶颈影响，最后探索自适应路由的可行性。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 首选策略取决于提示复杂度与成本假设：并行采样在简单提示和高吞吐场景下仍有竞争力，而迭代精炼在需要更多对象、空间、数值和关系绑定的复杂提示中愈发有用；逐步生成并不总能继承语言模型中逐步推理的优势，因为早期视觉决策会约束后续编辑。在固定预算下，混合策略通常提供最佳的精度-成本权衡；仅用8步的Qwen-Image-2.1-Turbo和Inkling 2 Mini，最佳混合策略在GenEval2和T2I-CoReBench的提示遵循度上超越GPT-Image-2.6（flare），并在后者上匹配Nano Banana 2和Pro，且单提示成本更低。此外，基于精炼的扩展受限于验证器和编辑器的可靠性，而自适应路由可在更低平均成本下恢复固定混合策略的大部分收益。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically evaluating test-time strategies including sampler-depth scaling, breadth-oriented parallel sampling, step-by-step construction, iterative refinement, and hybrid breadth-depth policies for compositional text-to-image generation. Our results show that the preferred strategy depends on prompt complexity and cost assumptions: parallel sampling remains competitive for simpler prompts and high-throughput settings, while iterative refinement becomes increasingly useful as prompts require more object, spatial, numeric, and relational bindings. Surprisingly, step-by-step generation does not consistently inherit the benefits of step-by-step reasoning in language models, since early visual decisions about field of view, layout, scale, and resolution can constrain later edits. Across fixed budgets, our proposed hybrid policies often provide the strongest accuracy-cost tradeoff through combinations of exploration, construction, and refinement. With only an 8-step Qwen-Image-2.1-Turbo and Inkling 2 Mini, our best hybrid policy beats GPT-Image-2.6 (flare) in prompt adherence on GenEval2 and T2I-CoReBench, and matches Nano Banana 2 and Pro on the latter, at lower cost per prompt. Finally, we show that refinement-based scaling is bottlenecked by verifier and editor reliability, and that adaptive routing can recover much of the benefit of fixed hybrid policies at lower average cost in a proof-of-concept study on Qwen-Image. Together, our findings provide practical guidance for scaling test-time compute in visual generative models.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.11710" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.11710.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.11251</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.11251" target="_blank">Cross-Token Linear Adapter Modules for Efficient Text-to-Image Finetuning of Diffusion Transformers</a>
+      </h3>
+      <p class="paper-title-zh">面向扩散Transformer高效文本到图像微调的跨Token线性适配器模块</p>
+      <p class="paper-authors">Aryan Das, Rini Smita Thakur, Vinod K. Kurmi, Vinay Kumar Verma</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出跨Token线性适配器模块（CLAM），一种即插即用、与任意DiT骨干兼容的高效微调框架，仅训练0.77%的骨干参数即可在图像质量和文本对齐上超越全量微调及九种参数高效基线方法。</div>
+        <div class="summary-section"><strong>方法:</strong> CLAM借鉴线性注意力原理，引入一个跨Token记忆模块，并采用门控Delta规则进行更新——每次写入时利用自身预测误差对记忆进行校正。作者进一步提出渐进校正引导（PCG），通过模型固定的输出头读取每个后期模块的噪声估计，在深度维度上施加相同的误差校正，且不引入额外参数。该框架可与任意DiT骨干即插即用集成，实现参数与计算高效的文本到图像微调。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在五个数据集上（每个数据集三次训练运行），CLAM在FID和CLIP Score上均优于九种参数高效基线及全量微调，且仅训练骨干参数的0.77%。借助PCG，CLAM在12步采样下的FID即超过全量微调20步的结果，去噪步数减少40%，验证了其用于DiT高效适配的有效性。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Text-to-Image generation has evolved from GAN-based approaches to diffusion models, with Diffusion Transformers (DiTs) emerging as efficient alternatives to U-Net architectures. Despite their promise, parameter and computation efficient adaptation methods for DiTs remain underexplored, with LoRA-based adapters trailing full finetuning in our experiments. We address these limitations by introducing Cross-Token Linear Adapter Modules (CLAM), a plug-and-play framework compatible with any DiT backbone that enables efficient finetuning while preserving image quality. Building on principles from Linear Attention, CLAM adds a cross-token memory updated with the Gated Delta Rule, where each write corrects the memory by its own prediction error. We further propose Progressive Correction Guidance (PCG), which applies the same error correction across depth by reading the noise estimate of each late block through the model's fixed output head, adding no parameters. With it, CLAM at 12 sampling steps outperforms full finetuning at 20 steps in FID on all five datasets, a 40% reduction in denoising steps. Across five datasets, with three training runs each, CLAM achieves the best FID and CLIP Score against nine parameter-efficient baselines and full finetuning while training only 0.77% of the backbone's parameters, validating its efficacy for efficient DiT adaptation.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.11251" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.11251.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.10823</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.10823" target="_blank">TinyLoop: Selective Block Looping Makes Parameter-Efficient DiTs</a>
+      </h3>
+      <p class="paper-title-zh">TinyLoop：选择性块循环实现参数高效的DiT</p>
+      <p class="paper-authors">Bochong Zhang, Peng-Tao Jiang, Chengcheng Liu, Bo Li, Bin Li 等 (8 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出TinyLoop框架，将结构化深度剪枝与保留块的选择性权重共享复用相结合，在显著减少参数量的同时恢复计算深度，从而在参数效率和生成质量之间取得更好平衡。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先对Diffusion Transformer进行结构化深度剪枝，移除冗余的Transformer块；然后观察到保留下来的块对重复执行的敏感度不同，据此通过计算感知的循环分配学习每个块的执行次数，实现选择性的权重共享循环复用；最后利用预训练教师模型的中间特征蒸馏对循环后的学生模型进行微调，以恢复生成质量。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在DiT和JiT的类条件图像生成以及Qwen-Image的文本到图像生成任务上进行评估，TinyLoop将DiT-XL/2的参数量减少49.6%，在ImageNet 256×256上FID-50K仅从2.27上升至2.76，表明该方法在大幅压缩参数的同时较好地保持了生成质量。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Diffusion Transformers (DiTs) have strong generative capabilities, but their large parameter counts limit deployment efficiency. Existing depth-pruning approaches reduce model size by removing redundant Transformer blocks directly, often at the cost of degraded generation quality. We propose TinyLoop, a parameter-efficient framework that combines structured depth pruning with selective, weight-shared reuse of retained blocks to recover computational depth. Our key observation is that retained blocks exhibit different sensitivities to repeated execution. To exploit this heterogeneity, TinyLoop learns per-block execution counts through compute-aware loop allocation. We then fine-tune the looped student with intermediate feature distillation from the pretrained teacher to recover generation quality. We evaluate TinyLoop on DiT and JiT for class-conditional image generation and on Qwen-Image for text-to-image generation. Experiments show that TinyLoop reduces the parameter count of DiT-XL/2 by 49.6%, with FID-50K increasing from 2.27 to 2.76 on ImageNet $256\times256$.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.10823" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.10823.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.10446</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.10446" target="_blank">Coarse-to-Sparse Diffusion for Efficient Image and Video Generation</a>
+      </h3>
+      <p class="paper-title-zh">从粗到稀疏的扩散模型：面向高效图像与视频生成</p>
+      <p class="paper-authors">Howard Xiao, Weiwei Wu, Gordon Wetzstein</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Coarse-to-Sparse（C2S）Diffusion框架，利用图像和视频的幂律频谱特性，在去噪过程中逐步提升分辨率并局部化注意力，从而在不需重新训练的情况下大幅加速预训练扩散模型。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法基于扩散模型在去噪早期先解析低频粗结构、随后高频细节逐渐出现且注意力日益局部化的观察，利用模型的功率谱确定时空上的粗粒度与稀疏调度，且仅需两个超参数。C2S以免训练方式加速预训练扩散模型，并可结合少步蒸馏进一步提升效率。</div>
+        <div class="summary-section"><strong>关键发现:</strong> C2S在图像生成上实现最高12.8倍加速、视频生成上7.6倍加速，结合少步蒸馏可达86.6倍加速，生成速度快于基座模型的单步去噪且保持高质量；同时可加速世界动作模型并保持成功率，通过后训练提升质量与效率，并支持以低一个数量级的计算量进行预训练。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Diffusion models have been widely used for visual content generation, but self-attention in diffusion transformers scales quadratically with the number of generated tokens, making it substantially more costly to scale to higher resolutions and longer videos. The power-law spectra of images and videos suggest that diffusion models resolve coarse low-frequency structure early in denoising, with attention increasingly localized as high-frequency details emerge. We propose Coarse-to-Sparse (C2S) Diffusion, a principled framework that accelerates diffusion models by progressively increasing resolution and localizing attention during denoising. To this end, we use the model's power spectrum to determine spatiotemporal coarse and sparse schedules with only two hyperparameters. C2S accelerates pre-trained diffusion models training-free by up to 12.8x on images, 7.6x on videos, and 86.6x with few-step distillation, generating faster than one base-model denoising step while maintaining high generation quality. It also accelerates world-action models while maintaining success rate, improves quality and efficiency with post-training, and supports pre-training with an order of magnitude less compute.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.10446" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.10446.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
