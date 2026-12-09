@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-09</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.13678</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.13678" target="_blank">Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation</a>
+      </h3>
+      <p class="paper-title-zh">Program2Video：将视觉程序作为可控视频生成的统一词汇表</p>
+      <p class="paper-authors">Niladri Shekhar Dutt, Hyeonho Jeong, Niloy J. Mitra, Jakub Fiser</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出用紧凑的视觉程序（基于领域特定语言DSL编写）作为视频生成的统一控制表示，将身份、位置、运动、时序、堆叠顺序和相机运动等多种因素编码到同一控制空间中，兼顾可监督性与可编辑性。</div>
+        <div class="summary-section"><strong>方法:</strong> 用户以DSL编写视觉程序，编译器据此计算运动并栅格化为可预览、可编辑的控制视频，再输入视频模型；异构控制被编译为共享词汇表并可组合，用户可通过文本或交互式UI直接编辑程序。训练方面，从增强的专业动态图形模板中提取关键帧（其确定性执行提供每个实体的精确几何与时序），并用低秩适配器微调预训练视频扩散Transformer。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 仅在动态图形上训练的模型对程序的遵循程度优于现有控制方式，并可泛化到真实视频与编辑任务；在具有精确时空参考的真实视频和动态图形基准上，其几何与时序精度优于多个基线和常用输入表示，用户研究与VLM评判亦予以证实；在Physics-IQ Verified上较基座模型Wan 2.2提升12分。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together. We argue that a control representation should (i) encode multiple factors (such as identity, location, motion, timing, stacking order, and camera movement) in a unified control space that can be used to supervise a video generator, and (ii) be easy for users and LLM agents to author and revise predictably. We introduce Program2Video, which controls video with compact visual programs written in our domain-specific language (DSL), from which a compiler computes the motion. The compiled program is rasterized into a control video that can be previewed and edited before a video model is invoked. Heterogeneous controls compile into one shared vocabulary and can be combined, and users edit the programs directly, either as text or through an interactive control UI. For training, we extract keyframes from augmented professional motion-graphics templates, whose deterministic execution gives the exact geometry and timing of every entity, and fine-tune a pretrained video diffusion transformer with low-rank adapters. Trained solely on motion graphics, the model follows these programs more closely than existing controls, including on realistic videos and editing. On realistic and motion-graphics benchmarks with exact spatiotemporal references, Program2Video achieves better geometric and temporal accuracy than multiple baselines and commonly used input representations, which a user study and a VLM judge additionally confirm. On Physics-IQ Verified, it lifts the base model Wan 2.2 by +12 pts. Code and benchmarks will be released upon acceptance. Project webpage at https://program2video.github.io/</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.13678" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.13678.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.12225</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.12225" target="_blank">DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer</a>
+      </h3>
+      <p class="paper-title-zh">DreamLite2：基于混合扩散Transformer的高效端侧图像生成与编辑</p>
+      <p class="paper-authors">Haoxiang Rao, Kailai Feng, Yuxiang Wei, Bo Chen, Yang Pan 等 (13 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出DreamLite2，一个0.39B参数的紧凑型扩散Transformer模型，在移动设备上统一实现文本到图像生成以及指令引导的单图和多图编辑，兼顾高质量与高效率。</div>
+        <div class="summary-section"><strong>方法:</strong> 模型采用线性注意力与全注意力相结合的混合DiT骨干，并引入轻量模块对VAE潜变量进一步下采样，使整体空间下采样达32倍以降低每步计算量。训练上先进行渐进式全任务预训练，再经监督微调建立生成与编辑的互补能力；随后通过在线策略蒸馏（OPD）从服务端强教师模型精炼生成专家、通过强化学习精炼编辑专家，并利用任务路由的多教师OPD将二者能力整合进统一紧凑模型。最后采用两阶段步数蒸馏实现四步生成与编辑。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在iPhone 17 Pro上可在3秒内完成1024×1024图像的四步生成与编辑，实验表明DreamLite2在移动资源约束下优于现有端侧模型，能够提供高质量、多功能的图像生成与编辑能力。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Despite recent progress in on-device image generation, supporting diverse generation and editing tasks while maintaining high visual quality remains challenging. We introduce DreamLite2, a compact Diffusion Transformer (DiT) that unifies text-to-image generation with instruction-guided single- and multi-image editing on mobile devices. DreamLite2 features a 0.39B-parameter hybrid DiT backbone that combines linear and full attention to balance computational efficiency and visual modeling capacity. A lightweight module further downsamples VAE latents to reduce per-step computation, yielding an overall spatial downsampling factor of $32\times$ relative to the input image. For training, we first adopt progressive omni pretraining followed by supervised fine-tuning to establish complementary generation and editing capabilities. Task-specific post-training then refines a generation expert through on-policy distillation (OPD) from a strong server-side teacher and an editing expert through reinforcement learning. Their complementary capabilities are consolidated into a unified compact model through task-routed multi-teacher OPD. Finally, a two-stage step-distillation pipeline enables four-step, $1024 \times 1024$ image generation and editing in under 3 seconds on an iPhone 17 Pro. Experiments show that DreamLite2 outperforms existing on-device models, delivering high-quality, versatile image generation and editing under mobile resource constraints.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.12225" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.12225.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.12113</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.12113" target="_blank">Spectral Tracing for Fast Diffusion</a>
+      </h3>
+      <p class="paper-title-zh">面向快速扩散的频谱追踪</p>
+      <p class="paper-authors">Ting-Hsun Chi, Brian Chao, Lior Yariv, Howard Xiao, Gordon Wetzstein</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一种无需训练的采样器 Spectral Tracing，根据每个样本自身频谱前沿（从噪声中浮现的最高频率）自适应地增长潜变量分辨率，从而取代人工设定的多阶段分辨率与上采样时机超参数。</div>
+        <div class="summary-section"><strong>方法:</strong> 利用扩散模型由粗到细、按频率生成图像的特性，在每一步从当前潜变量中已干净的低频分量推断其奈奎斯特频率处的功率，即该潜变量所能表示的最高频率。一旦该频率从噪声中浮现，就立即提升潜变量分辨率。阶段数量与各阶段尺寸不再是超参数，而是以在线、逐样本的方式自适应估计。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在 FLUX.2 [klein] 上以 2048² 分辨率采样时，Spectral Tracing 比全分辨率采样快 4.7 倍且图像质量相当，并在相同速度下优于其他免训练加速方法。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Progressive-resolution samplers speed up diffusion models by denoising early steps at low resolution. They work because diffusion generates images from coarse to fine in frequency, and high frequencies stay hidden in noise until later denoising steps. However, existing samplers hand-pick a small range of stages, such as 1/4, 1/2, and full resolution, and determine when to upsample the image based on carefully-tuned hyperparameters or statistics derived from a large dataset that are shared across all samples. Here, we introduce Spectral Tracing, a training-free sampler that grows the latent resolution with each sample's spectral frontier, the highest frequency that has emerged from noise. At each step, Spectral Tracing infers the power at the Nyquist frequency of the current latent, the highest frequency that the latent can represent. It infers this power from lower frequencies that are already clean, and grows the latent as soon as this frequency emerges from noise. The number of stages and their sizes are therefore no longer hyperparameters, instead adaptively estimated in an online, per-sample fashion. On FLUX.2 [klein] at $2048^2$, Spectral Tracing samples natural images $4.7\times$ faster than full-resolution sampling with comparable image quality, and outperforms other training-free acceleration approaches in image quality at the same speed.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.12113" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.12113.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.11922</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.11922" target="_blank">Harmony without Uniformity: Towards Weight-Free Multi-Reward Reinforcement Learning</a>
+      </h3>
+      <p class="paper-title-zh">和谐而不统一：面向无权重多奖励强化学习</p>
+      <p class="paper-authors">Xu Ma, Yitian Zhang, Xiaohang Zhan, Yilin Wang, Ding Liu 等 (11 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文挑战了多奖励强化学习中通过加权求和将多奖励转化为单奖励的常见假设，提出了一种无需权重的多奖励强化学习方法Harmony，通过扩大策略在奖励空间中的支配体积来实现多奖励的和谐优化。</div>
+        <div class="summary-section"><strong>方法:</strong> Harmony不将多个奖励组合成标量，而是根据每个样本在奖励空间中所支配的区域来评判样本，并训练策略扩大该支配体积。该方法无需权重，受最弱奖励约束，在每次迭代中动态强调每个样本在同类中排名最低的奖励。此外，引入无手动设置权重的拉格朗日约束，以满足具有详细奖励要求的实际场景（如图像生成中的OCR）。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在多种文本到图像任务和强化学习算法上的实验表明，Harmony优于强基线，并能在需要时将某个奖励引导至指定目标。在语言模型上的实验进一步展示了其泛化能力。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Rewards can harmonize without uniformity. Multi-reward Reinforcement Learning (RL) has become an essential post-training stage for frontier models. A common assumption behind current methods is that rewards can be exchanged through weights, converting a multi-reward learning problem into a single-reward one by a weighted summation of (normalized) rewards. While simple, we challenge such an assumption behind. First, rewards resist uniformity, as their entanglement complicates optimal weighting. Second, harmony is not a trade, demanding simultaneous improvement across all rewards. Third, uniformity breaks harmony, as it allows easily optimized rewards to dominate. In this work, we propose a weight-free multi-reward RL method, Harmony. Rather than combining rewards into scalar, Harmony judges each sample by the region of reward space it dominates, and trains the policy to enlarge this dominance volume. The rewards are never made uniform, yet they move in harmony. Requiring no weights, Harmony is bounded by the weakest reward, dynamically emphasizing the rewards on which each sample ranks lowest among its peers in each iteration. Furthermore, we empower Harmony with a Lagrangian constraint without hand-set weights to meet real-world scenarios that have detailed reward requirements, such as OCR in image generation. Experiments across various text-to-image tasks and RL algorithms demonstrate that Harmony outperforms strong baselines and can steer a reward toward a specified target when required. Experiments on language models further show its generalization ability. Code is available at https://github.com/ma-xu/Harmony.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.11922" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.11922.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.11698</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.11698" target="_blank">Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps</a>
+      </h3>
+      <p class="paper-title-zh">神奇Token及其编辑位置：基于稀疏编辑图的快速、忠实编辑</p>
+      <p class="paper-authors">Chih-Hao Lin, Jin Huang, Haoxiang Li, Shenlong Wang</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出Revelio方法，通过仅编辑少量应变化的潜在token来实现局部图像/视频编辑，避免未编辑内容漂移并大幅降低计算成本。</div>
+        <div class="summary-section"><strong>方法:</strong> 利用从编辑扩散Transformer改造的图预测器，单步前向预测稀疏编辑图；再用同一模型微调的稀疏编辑器仅对标记token去噪，其余token从输入直接复制。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在少步和多步图像编辑器及视频编辑器上，实现高质量编辑，扩散Transformer计算量减少2.8至3.9倍，优于先前区域跳过方法且内容保持更好；还支持图引导编辑和无漂移多轮编辑。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leaves everything else intact. Inspired by this, we present Revelio, which edits only the tokens that should change. A map predictor, repurposed from the editing diffusion transformer, predicts a sparse edit map in a single forward step, and a sparse editor, fine-tuned from the same model, denoises only the marked tokens and copies the rest from the input. Unedited tokens are thus kept exactly, and compute follows the edit. Experiments on few-step and many-step image editors and a video editor show high-quality edits with 2.8 to 3.9$\times$ less diffusion transformer compute, more than prior region-skipping methods and superior content preservation. The method further enables map-guided editing and drift-free multi-turn editing.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.11698" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.11698.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
