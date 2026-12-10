@@ -1,0 +1,147 @@
+[
+  {
+    "id": "2612.14925",
+    "title": "DIFFSCHED: Closed-Loop Semantic Computation Scheduling for Efficient Compositional Text-to-Image Generation",
+    "abstract": "Text-to-image diffusion models still struggle with prompts that combine multiple objects, attributes, counts, and relations. Regional control can improve compositional accuracy, but fixed schedules may waste computation on resolved requirements while providing insufficient intervention for difficult ones. We propose , a closed-loop scheduling framework that adapts regional computation and semantic review during generation. Before sampling, role-specialized agents decompose the prompt into objects, relations, spatial regions, and an initial generation plan. During sampling, a lightweight trigger tracks the magnitude and recent trend of disagreement between regional and global denoising predictions. At eligible checkpoints, a low trigger score stops the current regional interventions without invoking semantic review; otherwise, a Review Agent diagnoses unresolved requirements and the Scheduler updates the next intervention interval. The residual guides execution rather than certifying semantic correctness, while high-risk requirements retain mandatory checks. On GenEval~2 and T2I-CompBench++, achieves a better quality--computation trade-off than fixed scheduling heuristics, using approximately 42--56% fewer denoiser evaluations while improving compositional scores. These results show that selectively allocating regional computation and semantic feedback can improve compositional generation without uniformly increasing inference cost.",
+    "authors": [
+      "Hongze Liu",
+      "Zhiyuan Zhang",
+      "Yan Wu",
+      "Mengru Wang",
+      "Jiong Lou",
+      "Chentao Wu",
+      "Jie Li"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.14925.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.14925",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "DIFFSCHED：面向高效组合式文本到图像生成的闭环语义计算调度",
+      "core_contribution": "提出了一种闭环调度框架DiffSched，在生成过程中自适应地分配区域计算和语义审查，以解决组合式文本到图像生成中固定调度策略计算浪费与干预不足的问题。",
+      "method": "采样前，由角色专业化智能体将提示词分解为对象、关系、空间区域和初始生成计划。采样过程中，轻量级触发器跟踪区域与全局去噪预测之间分歧的幅度和近期趋势。在符合条件的检查点，若触发分数低则停止当前区域干预而不调用语义审查；否则由审查智能体诊断未满足的需求，调度器更新下一干预区间。残差信号用于指导执行而非认证语义正确性，高风险需求保留强制检查。",
+      "findings": "在GenEval 2和T2I-CompBench++上，DiffSched相比固定调度启发式方法实现了更优的质量-计算权衡，去噪器评估次数减少约42%–56%，同时组合式评分有所提升，表明选择性分配区域计算和语义反馈可在不统一增加推理成本的情况下改善组合式生成。"
+    }
+  },
+  {
+    "id": "2612.14481",
+    "title": "Text-to-Image Diffusion Distillation with Conditional Attraction and Marginal Repulsion",
+    "abstract": "Few-step text-to-image generation can be achieved by distilling a pretrained diffusion model with Distribution Matching Distillation (DMD), or by training a generator directly on data with drifting models. These methods impose distinct training requirements: DMD incurs substantial overhead from training an auxiliary diffusion model, whereas drifting models require large sets of generated samples for each condition to estimate the drifting field. Both limitations arise from estimating the evolving conditional generator distribution. To address this issue, we propose Conditional Attraction and Marginal Repulsion (CAMR), a framework that preserves conditional attraction while defining repulsion against the marginal reference. CAMR combines a teacher-derived field formed from the conditional-unconditional score difference with a sample-derived field that repels from the evolving generator marginal, approximated using a queue shared across conditions. This formulation removes the need for auxiliary score estimation and large sample sets for each condition. Experiments on three Stable Diffusion 3 backbones demonstrate that CAMR achieves superior generation quality while reducing training time by approximately 80% compared to DMD2. Project page: https://zju-pi.github.io/diff-distiller/camr/.",
+    "authors": [
+      "Lu Wang",
+      "Zhenyu Zhou",
+      "Can Wang",
+      "Chun Chen",
+      "Zeyu Zheng",
+      "Defang Chen"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.14481.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.14481",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "基于条件吸引与边缘排斥的文本到图像扩散蒸馏",
+      "core_contribution": "提出条件吸引与边缘排斥（CAMR）框架，通过保留条件吸引并定义对边缘参考的排斥，解决了现有蒸馏方法中辅助模型训练开销大或需大量条件样本的问题，实现了高效少步文本到图像生成。",
+      "method": "CAMR结合了由条件-无条件分数差形成的教师场和从演化生成器边缘排斥的样本场，后者通过跨条件共享的队列近似。该公式消除了辅助分数估计和每个条件大量样本集的需求，在三个Stable Diffusion 3骨干网络上进行实验验证。",
+      "findings": "实验表明，CAMR在三个Stable Diffusion 3骨干上实现了优越的生成质量，同时相比DMD2将训练时间减少约80%。"
+    }
+  },
+  {
+    "id": "2612.14441",
+    "title": "Decoupling Preconditioning from Prioritization: Covariance-Aligned Flow Matching for Representation Autoencoders",
+    "abstract": "Representation autoencoders (RAEs) expose diffusion models to semantically rich but strongly anisotropic latents. We show that the linear shaping transforms applied to such latents act twice: they set the coordinate preconditioning the network trains under, and they set the metric that prioritizes its prediction errors. Every constant positive-definite metric preserves the population-optimal velocity field; finite models learn its metric-weighted projection, at rates set by learnability times metric weight. This yields a feature-priority criterion: weight the directions that are learnable, still wrong, and valuable after decoding. A coordinate-metric factorial on a DINOv2 RAE pipeline confirms the account--restoring only the metric inside ZCA coordinates recovers 93% of the whitening FID gap--and decoder-band probes locate decoded value almost entirely in the covariance head. These measurements motivate the latent covariance as a zero-parameter instance of the criterion--covariance-aligned flow matching (CovAlign)--which on ImageNet 256x256 with DiT-B reduces FID-50k from 42.53 to 20.22 without guidance and from 17.15 to 9.73 under per-model guidance tuning, and reaches the equal-MSE 400k quality within the first quarter of the budget.",
+    "authors": [
+      "Yifei Zhu",
+      "Mingyi Shi",
+      "Yangyang Cai",
+      "Miao Cheng",
+      "Taku Komura",
+      "Yoshifumi Kitamura"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.14441.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.14441",
+    "primary_category": "cs.LG",
+    "score": 88,
+    "summary": {
+      "title_zh": "解耦预处理与优先级：面向表示自编码器的协方差对齐流匹配",
+      "core_contribution": "论文揭示了应用于表示自编码器潜变量的线性整形变换具有双重作用——既设定网络训练的坐标预处理，又设定预测误差优先级的度量，并据此提出一种零参数的协方差对齐流匹配方法（CovAlign），显著提升扩散模型生成质量。",
+      "method": "作者首先从理论上分析常数正定度量对速度场学习的影响，指出有限模型学习的是度量加权投影，其速率由可学习性与度量权重的乘积决定，从而导出特征优先级准则（优先加权可学习、仍错误且解码后有价值的维度）。随后在DINOv2 RAE流水线上进行坐标-度量因子实验加以验证，并据此提出以潜变量协方差作为该准则的零参数实例，即协方差对齐流匹配（CovAlign），在ImageNet 256×256上配合DiT-B进行实验。",
+      "findings": "实验表明，仅在ZCA坐标内恢复度量即可弥补93%的白化FID差距，解码器频带探测显示解码价值几乎全部集中于协方差头部。CovAlign在ImageNet 256×256上使用DiT-B将无引导FID-50k从42.53降至20.22，在逐模型引导调优下从17.15降至9.73，并在预算的前四分之一内即达到等MSE 400k的质量水平。"
+    }
+  },
+  {
+    "id": "2612.14244",
+    "title": "Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward",
+    "abstract": "Recently, test-time scaling (TTS) has emerged as a promising paradigm for enhancing pretrained diffusion models at inference time. However, diffusion TTS methods face two key limitations. First, existing methods often rely on standard Gaussian sampling, which uses the same prompt-agnostic proposal for all inputs. Since high-reward noises are sparse and prompt-dependent, such a proposal inefficiently covers promising regions under a limited inference budget. Second, the reward feedback used by existing methods is often dominated by global visual factors, reducing its sensitivity to fine-grained image details. To address these limitations, we propose Memory-Induced Scaling with Detail-Sensitive Feedback (MIDS), a diffusion TTS framework with two core innovations: Retrieval-Augmented Noise Proposal (RANP) and Detail-Sensitive Reward Evaluation (DSRE). RANP builds a prompt-conditioned Gaussian mixture model (GMM) from retrieved historical noises to improve the efficiency of high-reward noise search, while DSRE emphasizes detail-sensitive regions for more reliable candidate evaluation. Experiments on GenEval and T2I-CompBench with FLUX-1.dev and Stable Diffusion v3 show that MIDS consistently outperforms strong diffusion TTS baselines under matched inference budgets, improving GenEval over vanilla sampling by 17.2%/22.0% and over the strongest TTS baseline by 6.0%/5.5% on FLUX/SDv3 respectively.",
+    "authors": [
+      "Yining Huang",
+      "Jinglin Liang",
+      "Chao Yin",
+      "Shuangping Huang"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.14244.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.14244",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "通过记忆诱导采样和细节敏感奖励的扩散测试时缩放",
+      "core_contribution": "论文提出了一种名为MIDS的扩散测试时缩放框架，通过检索增强噪声提议和细节敏感奖励评估，解决了现有方法中噪声提议与提示无关以及奖励反馈对细节不敏感的问题，在有限推理预算下显著提升了生成质量。",
+      "method": "MIDS包含两个核心创新：检索增强噪声提议（RANP）从检索到的历史噪声中构建提示条件的高斯混合模型，以提高高奖励噪声搜索效率；细节敏感奖励评估（DSRE）强调细节敏感区域，以更可靠地评估候选样本。在GenEval和T2I-CompBench数据集上，使用FLUX-1.dev和Stable Diffusion v3模型进行实验。",
+      "findings": "实验表明，在匹配的推理预算下，MIDS始终优于强扩散TTS基线。在FLUX和SDv3上，GenEval指标分别比原始采样提升17.2%和22.0%，比最强TTS基线提升6.0%和5.5%。"
+    }
+  },
+  {
+    "id": "2612.14085",
+    "title": "ReCAST: Long-Horizon Multi-Turn Image Editing via Sequential Resampling",
+    "abstract": "Multi-turn image editing requires each new edit to follow its instruction while preserving earlier modifications and unrelated image content. However, unintended changes can accumulate as models repeatedly edit their own outputs, leading to progressive visual drift over long editing sequences. We introduce ReCAST, which combines high-fidelity multi-turn editing trajectories with sequential resampling to address this challenge. We construct a dataset of up to 10-turn editing trajectories from real-world images, combining pixel-preserving local edits with quality-verified global transformations across general-purpose and goal-oriented tasks to provide reliable reference supervision. We then propose a supervised training strategy that sequentially resamples reference latents, conditioned on the original image, previously resampled state, and the corresponding editing instruction, exposing the model to accumulated generation imperfections while keeping training states anchored to verified references. On EdiVal-Bench, ReCAST achieves an Overall score of 76.8%, outperforming leading closed-source models, including Nano Banana 2 (75.6%). Over 20 editing turns, ReCAST improves instruction following from 46.8% to 79.4% while reducing background LPIPS by 47.3% compared with pretrained FLUX.3 Klein Base.",
+    "authors": [
+      "Dahye Kim",
+      "Ding Liu",
+      "Yilin Wang",
+      "Xiaohang Zhan",
+      "Eli Shechtman",
+      "Zhe Lin",
+      "Sohrab Amirghodsi",
+      "Deepti Ghadiyaram",
+      "Connelly Barnes"
+    ],
+    "published": "2026-12-08",
+    "updated": "2026-12-08",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.14085.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.14085",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "ReCAST：通过序列重采样实现长程多轮图像编辑",
+      "core_contribution": "提出ReCAST方法，通过构建高质量多轮编辑轨迹数据集并结合序列重采样训练策略，解决多轮图像编辑中误差累积导致的视觉漂移问题，实现长序列编辑中的指令遵循与内容保持。",
+      "method": "作者首先从真实图像构建了最多10轮的编辑轨迹数据集，融合像素保持的局部编辑与质量验证的全局变换，覆盖通用与目标导向任务以提供可靠参考监督。随后提出一种监督训练策略，以原始图像、先前重采样状态和对应编辑指令为条件，对参考潜变量进行序列重采样，使模型在训练中暴露于累积的生成不完美，同时保持训练状态锚定于已验证的参考。",
+      "findings": "在EdiVal-Bench上，ReCAST取得76.8%的总体得分，优于包括Nano Banana 2（75.6%）在内的领先闭源模型。在20轮编辑中，相比预训练的FLUX.3 Klein Base，ReCAST将指令遵循率从46.8%提升至79.4%，同时将背景LPIPS降低47.3%。"
+    }
+  }
+]
