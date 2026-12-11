@@ -225,8 +225,8 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-10</p>
-        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | 机器学习: 1</p>
+        <p class="date">📅 2026-12-11</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
     
@@ -236,30 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.14925</span>
+          <span class="paper-id">2612.17346</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.14925" target="_blank">DIFFSCHED: Closed-Loop Semantic Computation Scheduling for Efficient Compositional Text-to-Image Generation</a>
+        <a href="https://arxiv.org/abs/2612.17346" target="_blank">Code as Pixels: Language Model Programs for Better Image Diffusion</a>
       </h3>
-      <p class="paper-title-zh">DIFFSCHED：面向高效组合式文本到图像生成的闭环语义计算调度</p>
-      <p class="paper-authors">Hongze Liu, Zhiyuan Zhang, Yan Wu, Mengru Wang, Jiong Lou 等 (7 位作者)</p>
+      <p class="paper-title-zh">代码即像素：用于更好图像扩散的语言模型程序</p>
+      <p class="paper-authors">Hongyang Du, Yunfei Xie, Cheng Wan, Xiaoyan Cong, Shihang Gui 等 (10 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种闭环调度框架DiffSched，在生成过程中自适应地分配区域计算和语义审查，以解决组合式文本到图像生成中固定调度策略计算浪费与干预不足的问题。</div>
-        <div class="summary-section"><strong>方法:</strong> 采样前，由角色专业化智能体将提示词分解为对象、关系、空间区域和初始生成计划。采样过程中，轻量级触发器跟踪区域与全局去噪预测之间分歧的幅度和近期趋势。在符合条件的检查点，若触发分数低则停止当前区域干预而不调用语义审查；否则由审查智能体诊断未满足的需求，调度器更新下一干预区间。残差信号用于指导执行而非认证语义正确性，高风险需求保留强制检查。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在GenEval 2和T2I-CompBench++上，DiffSched相比固定调度启发式方法实现了更优的质量-计算权衡，去噪器评估次数减少约42%–56%，同时组合式评分有所提升，表明选择性分配区域计算和语义反馈可在不统一增加推理成本的情况下改善组合式生成。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一种免训练框架，利用语言模型程序在像素空间精确控制图像扩散生成与编辑，将确定性代码控制与扩散模型真实感生成相结合。</div>
+        <div class="summary-section"><strong>方法:</strong> 在扩散中间步骤解码一步干净潜变量估计，交由编码智能体检查和编辑像素，再对修改区域重新编码并去噪。该方法无需微调，通过多轮细化实现单轮和多轮无漂移编辑。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在单轮文本到图像生成中，于七个基准中的六个达到开源最优，整体超越Qwen-Image和Nano-Banana-Pro；三轮细化内使冻结模型实现无漂移多轮编辑，超越Nano-Banana-2和GPT-Image-2；扩展测试时计算使MiniMax-H3-Image超越Nano-Banana-3。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Text-to-image diffusion models still struggle with prompts that combine multiple objects, attributes, counts, and relations. Regional control can improve compositional accuracy, but fixed schedules may waste computation on resolved requirements while providing insufficient intervention for difficult ones. We propose , a closed-loop scheduling framework that adapts regional computation and semantic review during generation. Before sampling, role-specialized agents decompose the prompt into objects, relations, spatial regions, and an initial generation plan. During sampling, a lightweight trigger tracks the magnitude and recent trend of disagreement between regional and global denoising predictions. At eligible checkpoints, a low trigger score stops the current regional interventions without invoking semantic review; otherwise, a Review Agent diagnoses unresolved requirements and the Scheduler updates the next intervention interval. The residual guides execution rather than certifying semantic correctness, while high-risk requirements retain mandatory checks. On GenEval~2 and T2I-CompBench++, achieves a better quality--computation trade-off than fixed scheduling heuristics, using approximately 42--56% fewer denoiser evaluations while improving compositional scores. These results show that selectively allocating regional computation and semantic feedback can improve compositional generation without uniformly increasing inference cost.</p>
+        <p>Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.14925" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.14925.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.17346" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.17346.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,62 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.14481</span>
+          <span class="paper-id">2612.16641</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.14481" target="_blank">Text-to-Image Diffusion Distillation with Conditional Attraction and Marginal Repulsion</a>
+        <a href="https://arxiv.org/abs/2612.16641" target="_blank">OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport</a>
       </h3>
-      <p class="paper-title-zh">基于条件吸引与边缘排斥的文本到图像扩散蒸馏</p>
-      <p class="paper-authors">Lu Wang, Zhenyu Zhou, Can Wang, Chun Chen, Zeyu Zheng 等 (6 位作者)</p>
+      <p class="paper-title-zh">OT-Steering：通过最优传输实现扩散模型推理时扩展与引导</p>
+      <p class="paper-authors">Qichao Wang, Shizhuo Cheng, Junyi Zhang, Yuanchuan Wang, Wenzhe Qian 等 (6 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出条件吸引与边缘排斥（CAMR）框架，通过保留条件吸引并定义对边缘参考的排斥，解决了现有蒸馏方法中辅助模型训练开销大或需大量条件样本的问题，实现了高效少步文本到图像生成。</div>
-        <div class="summary-section"><strong>方法:</strong> CAMR结合了由条件-无条件分数差形成的教师场和从演化生成器边缘排斥的样本场，后者通过跨条件共享的队列近似。该公式消除了辅助分数估计和每个条件大量样本集的需求，在三个Stable Diffusion 3骨干网络上进行实验验证。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 实验表明，CAMR在三个Stable Diffusion 3骨干上实现了优越的生成质量，同时相比DMD2将训练时间减少约80%。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出将推理时引导重新表述为从当前粒子分布到奖励倾斜目标分布的最优传输问题，从而在利用奖励信号的同时保留粒子间的几何结构信息，避免丢弃潜力尚未在分数中体现的有希望粒子。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者提出OT-Steering框架，利用最优传输在控制几何代价的前提下逼近奖励倾斜分布。传输方案为两种引导机制提供粒子特定的条件分布：离散传输引导（DTS）通过基于条件分布的重采样或贪心选择实现传输，并引入容量与覆盖约束以平衡多样性与稳定性；针对确定性采样的流匹配模型，则提出重心传输引导（BTS），以传输方案下的条件期望构造重心，在保留最高奖励粒子的同时实现有向探索。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在SDXL、SD3.5、FLUX.1和FLUX.2上的实验表明，OT-Steering在生成质量上取得进一步提升，验证了粒子几何信息对推理时扩展的重要价值。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Few-step text-to-image generation can be achieved by distilling a pretrained diffusion model with Distribution Matching Distillation (DMD), or by training a generator directly on data with drifting models. These methods impose distinct training requirements: DMD incurs substantial overhead from training an auxiliary diffusion model, whereas drifting models require large sets of generated samples for each condition to estimate the drifting field. Both limitations arise from estimating the evolving conditional generator distribution. To address this issue, we propose Conditional Attraction and Marginal Repulsion (CAMR), a framework that preserves conditional attraction while defining repulsion against the marginal reference. CAMR combines a teacher-derived field formed from the conditional-unconditional score difference with a sample-derived field that repels from the evolving generator marginal, approximated using a queue shared across conditions. This formulation removes the need for auxiliary score estimation and large sample sets for each condition. Experiments on three Stable Diffusion 3 backbones demonstrate that CAMR achieves superior generation quality while reducing training time by approximately 80% compared to DMD2. Project page: https://zju-pi.github.io/diff-distiller/camr/.</p>
+        <p>Particle-based inference-time steering improves diffusion generation by reallocating computation according to intermediate rewards, but typically overlooks inter-particle geometry. Reward-driven replacement can therefore discard promising particles whose potential is not yet reflected in their scores. Our insight is to formulate steering as transport from the current particle distribution to a reward-tilted target distribution. Accordingly, we propose OT-steering, which uses optimal transport to approach the reward-tilted distribution while controlling geometric cost. The resulting transport plan provides particle-specific conditional distributions for two steering mechanisms. Discrete Transport Steering (DTS) realizes transport through resampling or greedy selection based on these conditional distributions, jointly accounting for rewards and geometry. Its constrained variant incorporates capacity and coverage constraints, offering a flexible design space for diversity and stability. To extend the framework to flow matching models with deterministic sampling, Barycentric Transport Steering (BTS) constructs barycenters as conditional expectations under the transport plan, enabling directed exploration while retaining the highest-reward particle. Experiments on SDXL, SD3.5, FLUX.1, and FLUX.2 demonstrate further improvements in generation quality, highlighting the value of particle geometry for inference-time scaling.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.14481" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.14481.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">机器学习</span>
-          <span class="paper-id">2612.14441</span>
-        </div>
-        <span class="score-badge">相关性 88/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.14441" target="_blank">Decoupling Preconditioning from Prioritization: Covariance-Aligned Flow Matching for Representation Autoencoders</a>
-      </h3>
-      <p class="paper-title-zh">解耦预处理与优先级：面向表示自编码器的协方差对齐流匹配</p>
-      <p class="paper-authors">Yifei Zhu, Mingyi Shi, Yangyang Cai, Miao Cheng, Taku Komura 等 (6 位作者)</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了应用于表示自编码器潜变量的线性整形变换具有双重作用——既设定网络训练的坐标预处理，又设定预测误差优先级的度量，并据此提出一种零参数的协方差对齐流匹配方法（CovAlign），显著提升扩散模型生成质量。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者首先从理论上分析常数正定度量对速度场学习的影响，指出有限模型学习的是度量加权投影，其速率由可学习性与度量权重的乘积决定，从而导出特征优先级准则（优先加权可学习、仍错误且解码后有价值的维度）。随后在DINOv2 RAE流水线上进行坐标-度量因子实验加以验证，并据此提出以潜变量协方差作为该准则的零参数实例，即协方差对齐流匹配（CovAlign），在ImageNet 256×256上配合DiT-B进行实验。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 实验表明，仅在ZCA坐标内恢复度量即可弥补93%的白化FID差距，解码器频带探测显示解码价值几乎全部集中于协方差头部。CovAlign在ImageNet 256×256上使用DiT-B将无引导FID-50k从42.53降至20.22，在逐模型引导调优下从17.15降至9.73，并在预算的前四分之一内即达到等MSE 400k的质量水平。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Representation autoencoders (RAEs) expose diffusion models to semantically rich but strongly anisotropic latents. We show that the linear shaping transforms applied to such latents act twice: they set the coordinate preconditioning the network trains under, and they set the metric that prioritizes its prediction errors. Every constant positive-definite metric preserves the population-optimal velocity field; finite models learn its metric-weighted projection, at rates set by learnability times metric weight. This yields a feature-priority criterion: weight the directions that are learnable, still wrong, and valuable after decoding. A coordinate-metric factorial on a DINOv2 RAE pipeline confirms the account--restoring only the metric inside ZCA coordinates recovers 93% of the whitening FID gap--and decoder-band probes locate decoded value almost entirely in the covariance head. These measurements motivate the latent covariance as a zero-parameter instance of the criterion--covariance-aligned flow matching (CovAlign)--which on ImageNet 256x256 with DiT-B reduces FID-50k from 42.53 to 20.22 without guidance and from 17.15 to 9.73 under per-model guidance tuning, and reaches the equal-MSE 400k quality within the first quarter of the budget.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.14441" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.14441.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.16641" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16641.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.14244</span>
+          <span class="paper-id">2612.16496</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.14244" target="_blank">Diffusion Test-Time Scaling via Memory-Induced Sampling and Detail-Sensitive Reward</a>
+        <a href="https://arxiv.org/abs/2612.16496" target="_blank">Unlocking Compositional Visual Generation via Reinforcement Learning</a>
       </h3>
-      <p class="paper-title-zh">通过记忆诱导采样和细节敏感奖励的扩散测试时缩放</p>
-      <p class="paper-authors">Yining Huang, Jinglin Liang, Chao Yin, Shuangping Huang</p>
+      <p class="paper-title-zh">通过强化学习解锁组合式视觉生成</p>
+      <p class="paper-authors">Jialuo Li, Chieh-Yun Chen, Jiannan Huang, Min Shi, Fengzhe Zhou 等 (6 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了一种名为MIDS的扩散测试时缩放框架，通过检索增强噪声提议和细节敏感奖励评估，解决了现有方法中噪声提议与提示无关以及奖励反馈对细节不敏感的问题，在有限推理预算下显著提升了生成质量。</div>
-        <div class="summary-section"><strong>方法:</strong> MIDS包含两个核心创新：检索增强噪声提议（RANP）从检索到的历史噪声中构建提示条件的高斯混合模型，以提高高奖励噪声搜索效率；细节敏感奖励评估（DSRE）强调细节敏感区域，以更可靠地评估候选样本。在GenEval和T2I-CompBench数据集上，使用FLUX-1.dev和Stable Diffusion v3模型进行实验。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 实验表明，在匹配的推理预算下，MIDS始终优于强扩散TTS基线。在FLUX和SDv3上，GenEval指标分别比原始采样提升17.2%和22.0%，比最强TTS基线提升6.0%和5.5%。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Imago——一种用于组合式文本到图像生成的在线强化学习后训练方案，系统性地探索并优化了评估、奖励、提示语料和采样策略等此前被忽视的环节，并开源了完整配方及多个规模的模型。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先审计现有基准与美学指标，构建长度分层的评估套件及独立的视觉吸引力指标；采用紧凑多模态大模型的零样本概率加权评分（ProbScore）作为奖励信号；将提示语料视为强化学习环境，构建场景图控制的语料并设计从短到长的两阶段课程；结合前缀共享树采样、免训练特征调制与速度范数正则化提升采样效率与多样性。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 偏好训练的奖励易引发奖励黑客问题，而ProbScore优于偏好训练奖励和提示似然奖励且无需更大骨干网络；两阶段短到长课程优于单阶段训练和简单混合；该配方产出Imago-2B/4B/6B/8B，在不牺牲视觉吸引力的情况下，6B和8B达到开源最优水平并接近Nano-Banana~2。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Recently, test-time scaling (TTS) has emerged as a promising paradigm for enhancing pretrained diffusion models at inference time. However, diffusion TTS methods face two key limitations. First, existing methods often rely on standard Gaussian sampling, which uses the same prompt-agnostic proposal for all inputs. Since high-reward noises are sparse and prompt-dependent, such a proposal inefficiently covers promising regions under a limited inference budget. Second, the reward feedback used by existing methods is often dominated by global visual factors, reducing its sensitivity to fine-grained image details. To address these limitations, we propose Memory-Induced Scaling with Detail-Sensitive Feedback (MIDS), a diffusion TTS framework with two core innovations: Retrieval-Augmented Noise Proposal (RANP) and Detail-Sensitive Reward Evaluation (DSRE). RANP builds a prompt-conditioned Gaussian mixture model (GMM) from retrieved historical noises to improve the efficiency of high-reward noise search, while DSRE emphasizes detail-sensitive regions for more reliable candidate evaluation. Experiments on GenEval and T2I-CompBench with FLUX-1.dev and Stable Diffusion v3 show that MIDS consistently outperforms strong diffusion TTS baselines under matched inference budgets, improving GenEval over vanilla sampling by 17.2%/22.0% and over the strongest TTS baseline by 6.0%/5.5% on FLUX/SDv3 respectively.</p>
+        <p>We introduce Imago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image (T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sampling insufficiently explored. We first audit existing benchmarks and aesthetic metrics to build a length-stratified evaluation suite with an independent visual-appeal metric. Under this controlled protocol, preference-trained rewards may induce reward hacking; what works instead is zero-shot probability-weighted scoring (ProbScore) from a compact multimodal LLM (MLLM), which outperforms preference-trained and prompt-likelihood rewards without requiring larger backbones. Treating the prompt corpus as the RL environment, we construct scene-graph-controlled corpora and show that a two-stage short-to-long curriculum outperforms single-stage training and naive mixing. To improve rollout efficiency and diversity, we combine prefix-sharing tree sampling with training-free feature modulation and velocity norm regularization, cutting compute and gradient variance while raising accuracy. Collectively, applying this recipe yields Imago-2B, -4B, -6B, and -8B without sacrificing visual appeal, establishing open-source state-of-the-art results at 6B and 8B while closely approaching Nano-Banana~2. We release our code, prompt corpora, evaluation infrastructure, and model weights as an open recipe for T2I RL post-training.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.14244" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.14244.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.16496" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16496.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +332,62 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.14085</span>
+          <span class="paper-id">2612.15910</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.14085" target="_blank">ReCAST: Long-Horizon Multi-Turn Image Editing via Sequential Resampling</a>
+        <a href="https://arxiv.org/abs/2612.15910" target="_blank">StruC: Structured SVG Generation via Contour Latent Flow</a>
       </h3>
-      <p class="paper-title-zh">ReCAST：通过序列重采样实现长程多轮图像编辑</p>
-      <p class="paper-authors">Dahye Kim, Ding Liu, Yilin Wang, Xiaohang Zhan, Eli Shechtman 等 (9 位作者)</p>
+      <p class="paper-title-zh">StruC：通过轮廓潜变量流的结构化SVG生成</p>
+      <p class="paper-authors">Mingrui Zhao, Pengkai Zhu, Sunil Hadap, Seungbae Bang</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出ReCAST方法，通过构建高质量多轮编辑轨迹数据集并结合序列重采样训练策略，解决多轮图像编辑中误差累积导致的视觉漂移问题，实现长序列编辑中的指令遵循与内容保持。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者首先从真实图像构建了最多10轮的编辑轨迹数据集，融合像素保持的局部编辑与质量验证的全局变换，覆盖通用与目标导向任务以提供可靠参考监督。随后提出一种监督训练策略，以原始图像、先前重采样状态和对应编辑指令为条件，对参考潜变量进行序列重采样，使模型在训练中暴露于累积的生成不完美，同时保持训练状态锚定于已验证的参考。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在EdiVal-Bench上，ReCAST取得76.8%的总体得分，优于包括Nano Banana 2（75.6%）在内的领先闭源模型。在20轮编辑中，相比预训练的FLUX.3 Klein Base，ReCAST将指令遵循率从46.8%提升至79.4%，同时将背景LPIPS降低47.3%。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种图像条件化的SVG生成方法StruC，通过空间结构化的轮廓表示将形状、绘制属性和绘制顺序的学习耦合在一起，能够从栅格图像恢复可编辑的矢量图形。</div>
+        <div class="summary-section"><strong>方法:</strong> 将SVG表示为有序图层上的粗粒度轮廓占用，以及携带几何和外观属性的局部轮廓片段；通过空间采样的轮廓点表示轮廓几何，将几何学习与作者定义的曲线参数化解耦；使用结构化潜变量流模型生成轮廓支撑及其关联的局部内容，再解码组装为支持开放笔画、闭合形状和复合填充的可编辑SVG。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在SVG-Stack数据集上的实验表明，StruC在结构恢复和可编辑性方面优于所评估的基线方法，同时保持了较强的栅格保真度和高效的推理速度。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Multi-turn image editing requires each new edit to follow its instruction while preserving earlier modifications and unrelated image content. However, unintended changes can accumulate as models repeatedly edit their own outputs, leading to progressive visual drift over long editing sequences. We introduce ReCAST, which combines high-fidelity multi-turn editing trajectories with sequential resampling to address this challenge. We construct a dataset of up to 10-turn editing trajectories from real-world images, combining pixel-preserving local edits with quality-verified global transformations across general-purpose and goal-oriented tasks to provide reliable reference supervision. We then propose a supervised training strategy that sequentially resamples reference latents, conditioned on the original image, previously resampled state, and the corresponding editing instruction, exposing the model to accumulated generation imperfections while keeping training states anchored to verified references. On EdiVal-Bench, ReCAST achieves an Overall score of 76.8%, outperforming leading closed-source models, including Nano Banana 2 (75.6%). Over 20 editing turns, ReCAST improves instruction following from 46.8% to 79.4% while reducing background LPIPS by 47.3% compared with pretrained FLUX.3 Klein Base.</p>
+        <p>Recovering editable vector graphics from a raster image requires inferring the shapes, paint assignments, and drawing order underlying its flattened appearance. We present StruC, an image-conditioned SVG generation method that couples the learning of these properties within a spatially structured contour representation. An SVG is represented by coarse contour occupancy across ordered layers, together with local contour fragments carrying geometry and appearance attributes. We represent contour geometry through spatially sampled on-contour points, decoupling geometric learning from authored curve parameterizations. Structured latent flow models generate contour support and its associated local content, which is decoded and assembled into editable SVGs supporting open strokes, closed shapes, and compound fills. Experiments on the SVG-Stack dataset show that StruC outperforms the evaluated baselines in structural recovery and editability, while maintaining strong raster fidelity and efficient inference. Project Page: https://mingrui-zhao.github.io/StruC/</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.14085" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.14085.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.15910" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.15910.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.16694</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.16694" target="_blank">Edit What Matters: Context-Aware Sparse Inference for Visual Editing</a>
+      </h3>
+      <p class="paper-title-zh">编辑关键之处：面向视觉编辑的上下文感知稀疏推理</p>
+      <p class="paper-authors">Daneul Kim, Masato Ishii, Akio Hayakawa, Takashi Shibuya, Jaesik Park 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出SLICE方法，仅对编辑相关的token及其上下文运行图像编辑器，无需重训练或改变去噪步数，即可在局部编辑上实现显著加速且保持竞争性编辑质量。</div>
+        <div class="summary-section"><strong>方法:</strong> SLICE通过比较预测速度与精确重建源图像所需的速度，并折扣无编辑时或空间不一致的差异，来选取编辑相关的token。由于稀疏执行会导致预测漂移，SLICE偶尔对所有token进行密集评估以测量漂移，并将该测量作为后续稀疏步骤的校正。同时利用校准预测器决定何时刷新校正以及保留多少源上下文。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在局部编辑上，SLICE在Qwen-Image-Edit和FLUX.1 Kontext上分别实现2.24倍和2.35倍的H100加速，编辑质量具有竞争力。其空间节省与时间缓存互补，结合后加速达4.37倍。无需重训练，稀疏执行也可应用于四步蒸馏编辑器，在局部编辑上额外获得1.66倍加速。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Pretrained image editors process every image token at every denoising step. As a result, a local edit costs as much as a full redraw. We present SLICE (Sparse Localized Inference for Context-Aware Editing), which runs the editor only on the tokens selected for an edit and their context, without retraining the editor or changing the number of steps. A single edit evaluation selects these tokens by comparing the predicted velocity with the velocity that would exactly reconstruct the source image, then discounting differences that would occur without an edit or are not spatially consistent. Since running the editor only on these tokens makes the predictions drift from those of the full editor, SLICE inserts occasional dense evaluations of all image tokens and treats each of them as a measurement of this drift. SLICE reuses the measured drift as a correction for the following sparse steps, and uses the same measurement with calibrated predictors to decide when to refresh the correction and how much source context to keep. On local edits, SLICE achieves $2.24\times$ and $2.35\times$ H100 speedups on Qwen-Image-Edit and FLUX.1 Kontext with competitive editing quality. The spatial savings of SLICE complement temporal caching, and combining the two reaches $4.37\times$ on these edits. Since SLICE needs no retraining, sparse execution alone also applies to a four-step distilled editor and gives a further $1.66\times$ on local edits.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.16694" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16694.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     

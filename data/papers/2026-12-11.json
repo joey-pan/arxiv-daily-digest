@@ -1,0 +1,148 @@
+[
+  {
+    "id": "2612.17346",
+    "title": "Code as Pixels: Language Model Programs for Better Image Diffusion",
+    "abstract": "Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.",
+    "authors": [
+      "Hongyang Du",
+      "Yunfei Xie",
+      "Cheng Wan",
+      "Xiaoyan Cong",
+      "Shihang Gui",
+      "Shitian Zhao",
+      "Vitor Guizilini",
+      "Chen Wei",
+      "Junjie Ye",
+      "Yue Wang"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.17346.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.17346",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "代码即像素：用于更好图像扩散的语言模型程序",
+      "core_contribution": "提出一种免训练框架，利用语言模型程序在像素空间精确控制图像扩散生成与编辑，将确定性代码控制与扩散模型真实感生成相结合。",
+      "method": "在扩散中间步骤解码一步干净潜变量估计，交由编码智能体检查和编辑像素，再对修改区域重新编码并去噪。该方法无需微调，通过多轮细化实现单轮和多轮无漂移编辑。",
+      "findings": "在单轮文本到图像生成中，于七个基准中的六个达到开源最优，整体超越Qwen-Image和Nano-Banana-Pro；三轮细化内使冻结模型实现无漂移多轮编辑，超越Nano-Banana-2和GPT-Image-2；扩展测试时计算使MiniMax-H3-Image超越Nano-Banana-3。"
+    }
+  },
+  {
+    "id": "2612.16641",
+    "title": "OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport",
+    "abstract": "Particle-based inference-time steering improves diffusion generation by reallocating computation according to intermediate rewards, but typically overlooks inter-particle geometry. Reward-driven replacement can therefore discard promising particles whose potential is not yet reflected in their scores. Our insight is to formulate steering as transport from the current particle distribution to a reward-tilted target distribution. Accordingly, we propose OT-steering, which uses optimal transport to approach the reward-tilted distribution while controlling geometric cost. The resulting transport plan provides particle-specific conditional distributions for two steering mechanisms. Discrete Transport Steering (DTS) realizes transport through resampling or greedy selection based on these conditional distributions, jointly accounting for rewards and geometry. Its constrained variant incorporates capacity and coverage constraints, offering a flexible design space for diversity and stability. To extend the framework to flow matching models with deterministic sampling, Barycentric Transport Steering (BTS) constructs barycenters as conditional expectations under the transport plan, enabling directed exploration while retaining the highest-reward particle. Experiments on SDXL, SD3.5, FLUX.1, and FLUX.2 demonstrate further improvements in generation quality, highlighting the value of particle geometry for inference-time scaling.",
+    "authors": [
+      "Qichao Wang",
+      "Shizhuo Cheng",
+      "Junyi Zhang",
+      "Yuanchuan Wang",
+      "Wenzhe Qian",
+      "Min Zhang"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16641.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.16641",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "OT-Steering：通过最优传输实现扩散模型推理时扩展与引导",
+      "core_contribution": "论文提出将推理时引导重新表述为从当前粒子分布到奖励倾斜目标分布的最优传输问题，从而在利用奖励信号的同时保留粒子间的几何结构信息，避免丢弃潜力尚未在分数中体现的有希望粒子。",
+      "method": "作者提出OT-Steering框架，利用最优传输在控制几何代价的前提下逼近奖励倾斜分布。传输方案为两种引导机制提供粒子特定的条件分布：离散传输引导（DTS）通过基于条件分布的重采样或贪心选择实现传输，并引入容量与覆盖约束以平衡多样性与稳定性；针对确定性采样的流匹配模型，则提出重心传输引导（BTS），以传输方案下的条件期望构造重心，在保留最高奖励粒子的同时实现有向探索。",
+      "findings": "在SDXL、SD3.5、FLUX.1和FLUX.2上的实验表明，OT-Steering在生成质量上取得进一步提升，验证了粒子几何信息对推理时扩展的重要价值。"
+    }
+  },
+  {
+    "id": "2612.16496",
+    "title": "Unlocking Compositional Visual Generation via Reinforcement Learning",
+    "abstract": "We introduce Imago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image (T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sampling insufficiently explored. We first audit existing benchmarks and aesthetic metrics to build a length-stratified evaluation suite with an independent visual-appeal metric. Under this controlled protocol, preference-trained rewards may induce reward hacking; what works instead is zero-shot probability-weighted scoring (ProbScore) from a compact multimodal LLM (MLLM), which outperforms preference-trained and prompt-likelihood rewards without requiring larger backbones. Treating the prompt corpus as the RL environment, we construct scene-graph-controlled corpora and show that a two-stage short-to-long curriculum outperforms single-stage training and naive mixing. To improve rollout efficiency and diversity, we combine prefix-sharing tree sampling with training-free feature modulation and velocity norm regularization, cutting compute and gradient variance while raising accuracy. Collectively, applying this recipe yields Imago-2B, -4B, -6B, and -8B without sacrificing visual appeal, establishing open-source state-of-the-art results at 6B and 8B while closely approaching Nano-Banana~2. We release our code, prompt corpora, evaluation infrastructure, and model weights as an open recipe for T2I RL post-training.",
+    "authors": [
+      "Jialuo Li",
+      "Chieh-Yun Chen",
+      "Jiannan Huang",
+      "Min Shi",
+      "Fengzhe Zhou",
+      "Humphrey Shi"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16496.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.16496",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "通过强化学习解锁组合式视觉生成",
+      "core_contribution": "提出Imago——一种用于组合式文本到图像生成的在线强化学习后训练方案，系统性地探索并优化了评估、奖励、提示语料和采样策略等此前被忽视的环节，并开源了完整配方及多个规模的模型。",
+      "method": "首先审计现有基准与美学指标，构建长度分层的评估套件及独立的视觉吸引力指标；采用紧凑多模态大模型的零样本概率加权评分（ProbScore）作为奖励信号；将提示语料视为强化学习环境，构建场景图控制的语料并设计从短到长的两阶段课程；结合前缀共享树采样、免训练特征调制与速度范数正则化提升采样效率与多样性。",
+      "findings": "偏好训练的奖励易引发奖励黑客问题，而ProbScore优于偏好训练奖励和提示似然奖励且无需更大骨干网络；两阶段短到长课程优于单阶段训练和简单混合；该配方产出Imago-2B/4B/6B/8B，在不牺牲视觉吸引力的情况下，6B和8B达到开源最优水平并接近Nano-Banana~2。"
+    }
+  },
+  {
+    "id": "2612.15910",
+    "title": "StruC: Structured SVG Generation via Contour Latent Flow",
+    "abstract": "Recovering editable vector graphics from a raster image requires inferring the shapes, paint assignments, and drawing order underlying its flattened appearance. We present StruC, an image-conditioned SVG generation method that couples the learning of these properties within a spatially structured contour representation. An SVG is represented by coarse contour occupancy across ordered layers, together with local contour fragments carrying geometry and appearance attributes. We represent contour geometry through spatially sampled on-contour points, decoupling geometric learning from authored curve parameterizations. Structured latent flow models generate contour support and its associated local content, which is decoded and assembled into editable SVGs supporting open strokes, closed shapes, and compound fills. Experiments on the SVG-Stack dataset show that StruC outperforms the evaluated baselines in structural recovery and editability, while maintaining strong raster fidelity and efficient inference. Project Page: https://mingrui-zhao.github.io/StruC/",
+    "authors": [
+      "Mingrui Zhao",
+      "Pengkai Zhu",
+      "Sunil Hadap",
+      "Seungbae Bang"
+    ],
+    "published": "2026-12-09",
+    "updated": "2026-12-09",
+    "categories": [
+      "cs.CV",
+      "cs.GR"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.15910.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.15910",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "StruC：通过轮廓潜变量流的结构化SVG生成",
+      "core_contribution": "提出了一种图像条件化的SVG生成方法StruC，通过空间结构化的轮廓表示将形状、绘制属性和绘制顺序的学习耦合在一起，能够从栅格图像恢复可编辑的矢量图形。",
+      "method": "将SVG表示为有序图层上的粗粒度轮廓占用，以及携带几何和外观属性的局部轮廓片段；通过空间采样的轮廓点表示轮廓几何，将几何学习与作者定义的曲线参数化解耦；使用结构化潜变量流模型生成轮廓支撑及其关联的局部内容，再解码组装为支持开放笔画、闭合形状和复合填充的可编辑SVG。",
+      "findings": "在SVG-Stack数据集上的实验表明，StruC在结构恢复和可编辑性方面优于所评估的基线方法，同时保持了较强的栅格保真度和高效的推理速度。"
+    }
+  },
+  {
+    "id": "2612.16694",
+    "title": "Edit What Matters: Context-Aware Sparse Inference for Visual Editing",
+    "abstract": "Pretrained image editors process every image token at every denoising step. As a result, a local edit costs as much as a full redraw. We present SLICE (Sparse Localized Inference for Context-Aware Editing), which runs the editor only on the tokens selected for an edit and their context, without retraining the editor or changing the number of steps. A single edit evaluation selects these tokens by comparing the predicted velocity with the velocity that would exactly reconstruct the source image, then discounting differences that would occur without an edit or are not spatially consistent. Since running the editor only on these tokens makes the predictions drift from those of the full editor, SLICE inserts occasional dense evaluations of all image tokens and treats each of them as a measurement of this drift. SLICE reuses the measured drift as a correction for the following sparse steps, and uses the same measurement with calibrated predictors to decide when to refresh the correction and how much source context to keep. On local edits, SLICE achieves $2.24\\times$ and $2.35\\times$ H100 speedups on Qwen-Image-Edit and FLUX.1 Kontext with competitive editing quality. The spatial savings of SLICE complement temporal caching, and combining the two reaches $4.37\\times$ on these edits. Since SLICE needs no retraining, sparse execution alone also applies to a four-step distilled editor and gives a further $1.66\\times$ on local edits.",
+    "authors": [
+      "Daneul Kim",
+      "Masato Ishii",
+      "Akio Hayakawa",
+      "Takashi Shibuya",
+      "Jaesik Park",
+      "Yuki Mitsufuji"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16694.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.16694",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "编辑关键之处：面向视觉编辑的上下文感知稀疏推理",
+      "core_contribution": "提出SLICE方法，仅对编辑相关的token及其上下文运行图像编辑器，无需重训练或改变去噪步数，即可在局部编辑上实现显著加速且保持竞争性编辑质量。",
+      "method": "SLICE通过比较预测速度与精确重建源图像所需的速度，并折扣无编辑时或空间不一致的差异，来选取编辑相关的token。由于稀疏执行会导致预测漂移，SLICE偶尔对所有token进行密集评估以测量漂移，并将该测量作为后续稀疏步骤的校正。同时利用校准预测器决定何时刷新校正以及保留多少源上下文。",
+      "findings": "在局部编辑上，SLICE在Qwen-Image-Edit和FLUX.1 Kontext上分别实现2.24倍和2.35倍的H100加速，编辑质量具有竞争力。其空间节省与时间缓存互补，结合后加速达4.37倍。无需重训练，稀疏执行也可应用于四步蒸馏编辑器，在局部编辑上额外获得1.66倍加速。"
+    }
+  }
+]
