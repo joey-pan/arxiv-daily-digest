@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-12</p>
+        <p class="stats">共 5 篇论文 | 人工智能: 1 | 计算机视觉: 4</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.16386</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.16386" target="_blank">Beyond Reconstruction: A Multi-Level Benchmark with SVG-Specific Quality Metrics for Image-to-SVG Generation</a>
+      </h3>
+      <p class="paper-title-zh">超越重建：面向图像到SVG生成的多层级基准与SVG专用质量指标</p>
+      <p class="paper-authors">Rui Zhang, Junhao Cao, Yixin Su</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了SVG-Scope，一个包含3,497个样本的统一基准，覆盖干净重建、12种可组合扰动下的修复以及照片到SVG抽象三类任务，并开发了SVG专用的质量评估指标SVGAes和PAQS-SVG，以弥补通用视觉相似度指标和通用美学评分器在SVG领域的不足。</div>
+        <div class="summary-section"><strong>方法:</strong> 构建了涵盖干净重建、扰动修复和照片抽象三类任务的统一评测框架SVG-Scope；通过在人类评分数据上微调通用美学模型得到SVGAes，并利用成对人类偏好适配视觉表示，开发出无参考的照片到SVG抽象质量评分器PAQS-SVG；最后在统一框架下系统评测了通用多模态模型、专用SVG模型和传统矢量化方法。</div>
+        <div class="summary-section"><strong>关键发现:</strong> SVGAes将与人评的Spearman相关性从0.429提升至0.901，PAQS-SVG将偏好预测准确率从DINOv2的84.46%提升至89.50%；评测显示干净重建上的优势并不能稳定迁移到修复任务，复合扰动会损害几何保持，而照片到SVG抽象中更高的美学分数可能伴随内容漂移。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Existing image-to-SVG benchmarks typically focus on individual task settings, limiting systematic evaluation across diverse input conditions. For evaluation, generic visual similarity metrics do not fully align with human preferences for photo-to-SVG abstraction, and generic aesthetic scorers face domain shift and category-dependent biases on SVGs. To address these limitations, we introduce SVG-Scope, a 3,497-sample benchmark covering clean reconstruction, restoration under 12 types of composable perturbations, and photo-to-SVG abstraction within a unified evaluation framework. We further develop SVGAes by fine-tuning a generic aesthetic model on human ratings and Human Preference-Aligned Abstraction Quality Scorer for SVGs (PAQS-SVG) by adapting visual representations using pairwise human preferences for reference-free photo-to-SVG evaluation. On their respective validation sets, SVGAes improves Spearman correlation with human ratings from 0.429 to 0.901, while PAQS-SVG improves preference prediction accuracy from DINOv2's 84.46% to 89.50%. Evaluations of general-purpose multimodal models, specialized SVG models, and traditional vectorization methods show that advantages in clean reconstruction do not consistently extend to restoration, compound perturbations impair geometric preservation, and higher aesthetic scores in photo-to-SVG abstraction can accompany content drift.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.16386" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16386.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">人工智能</span>
+          <span class="paper-id">2612.14821</span>
+        </div>
+        <span class="score-badge">相关性 78/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.14821" target="_blank">LoRA Scope: Semantic Change Probing for LoRA Search and Evaluation</a>
+      </h3>
+      <p class="paper-title-zh">LoRA Scope：面向LoRA搜索与评估的语义变化探测</p>
+      <p class="paper-authors">Yuanhe Guo, Yunkai Ji, Ninghao Lu, Liuyang Bai, Haoming Liu 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出LoRA Scope框架，通过刻画每个LoRA适配器对生成结果造成的CLIP空间语义变化来表示该LoRA，从而实现对LoRA的可解释理解、与人类判断对齐的质量评估以及无需元数据的高效检索。</div>
+        <div class="summary-section"><strong>方法:</strong> LoRA Scope以匹配的基础模型生成结果与LoRA适配后生成结果之间的CLIP空间差异来表征每个LoRA，并通过诊断提示和生成图像连接三个互补组件：LoUPE利用LLM引导的探索和VLM引导的细化构建适配器专属诊断提示；LoUPE Score从稳定性、精确性和强度三个维度度量所诱导的语义变化；LoCAL通过可学习的查询适配器将LoRA权重表示与提示及生成图像的CLIP嵌入对齐，从而支持文本到LoRA和图像到LoRA的检索，且查询时无需进行扩散生成。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在大型真实LoRA语料上的实验表明，LoRA Scope能够提供可解释的适配器刻画、与人类判断对齐的质量评估，并能直接从LoRA权重实现可扩展、无需元数据的检索。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>The rapid growth of LoRA adapters for text-to-image diffusion models has made them difficult to understand, evaluate, and search beyond thumbnails and accompanying documentation. We introduce LoRA Scope, a framework that represents each LoRA by what it changes: the CLIP-space difference between matched base and LoRA-adapted generations. It connects three complementary components via diagnostic prompts and generated images. LoUPE (LoRA Understanding through Prompt Exploration) constructs adapter-specific diagnostic prompts using LLM-guided exploration and VLM-guided refinement; the LoUPE Score measures the stability, precision, and strength of the induced changes and correlates with human judgments; and LoCAL (LoRA CLIP Aligner) aligns LoRA weight representations with CLIP embeddings of these prompts and LoRA-generated images through learned query adapters, enabling both text- and image-to-LoRA retrieval without query-time diffusion generation. On a large corpus of real-world LoRAs, LoRA Scope provides interpretable adapter characterization, human-aligned quality assessment, and scalable, metadata-free retrieval directly from LoRA weights.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.14821" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.14821.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.17285</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.17285" target="_blank">Do Generators Think in Pixels? Locating Reasoning in Image and Video Generators</a>
+      </h3>
+      <p class="paper-title-zh">生成器是在像素中思考吗？定位图像与视频生成器中的推理过程</p>
+      <p class="paper-authors">Qianqi Yan, Jinru Han, Kaizhi Zheng, Yuhang Gan, Xin Eric Wang</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出PixelProbe诊断套件，系统性地分离并定位图像与视频生成器中的推理究竟发生在像素、视觉编码器还是文本中，揭示了当前生成器实际上是在文字中推理而非像素中推理，且最大的失败在于将答案从文字传递到图像。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者构建了PixelProbe诊断套件，从十个现有基准中精选1800道题目（涵盖纯文本数学、视觉数学、迷宫、ARC、Queens等），以配对视图呈现：解题并画出答案、画出给定答案、用模型自己的语言作答。按推理可能发生的位置（去噪器、视觉-语言编码器、书面文本）对生成器进行分组测试，从而区分“缺乏答案”与“缺乏绘制能力”两种失败情形。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 仅有一个模型能解决文本与视觉数学题，且其方式是在文本中推理并将任务改写为陈述答案的指令；其余模型（包括开启思考模式的统一模型）几乎无法解题。然而这些模型大多能画出给定答案；某模型的思考轨迹在28%的数值题中给出正确答案，但图像中无一体现；成功模型在98%的填空框中画出了其改写指令所述的值。像素中的“解题”多为捷径（如仅能解外走廊路径的迷宫），即使给出完整解，模型仍无法绘制ARC网格或Queens棋盘。结论是：当今生成器在文字中推理而非像素中推理，且最大失败在于将答案从文字传递到图像。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Image and video generators are increasingly tested as visual reasoners: given a problem as an image, they must generate the answer. When they succeed, it is unclear whether the reasoning happened in pixels or in words, and when they fail, whether they lacked the answer or the ability to draw it. We separate these cases with PixelProbe, a diagnostic suite curated from existing benchmarks: 1,800 problems from ten benchmarks, from text-only math to visual math to mazes, ARC and Queens, posed in paired views: solve and draw the answer, draw an answer we give, and answer in the model's own words. We test generators grouped by where reasoning can happen: in the denoiser, in a vision-language encoder, or in written text. Only one model solves text and visual math, and it does so by reasoning in text and rewriting the task into an instruction that states the answer; all others, including a unified model with its thinking mode on, solve almost nothing. Yet the same models draw a given answer most of the time, and one model's thinking trace states the correct answer for 28% of numeric problems while its image shows none of them; the successful model draws the value its rewritten instruction states in 98% of filled answer boxes. Apparent solving in pixels is mostly a shortcut: models solve the mazes whose path follows the outer corridor and few others, and given the full solution they still cannot draw ARC grids or Queens boards. Today's generators reason in words, not pixels, and fail most at carrying the answer from words to the image.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.17285" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.17285.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.17229</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.17229" target="_blank">A Judge Is All You Need: Adding Control to Editing Models without Paired Data</a>
+      </h3>
+      <p class="paper-title-zh">评判器即所需：无需配对数据为编辑模型添加控制</p>
+      <p class="paper-authors">Chen Liu, Michael Fischer, Iliyan Georgiev, Anna Frühstück, Tobias Ritschel 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一个通用框架，无需配对数据即可为预训练图像编辑模型添加新的控制模态，通过评判器反馈和分布匹配正则化替代真实编辑监督。</div>
+        <div class="summary-section"><strong>方法:</strong> 用现成模型（如姿态估计器）构建评判器，衡量生成编辑是否满足目标条件，并提供可微反馈用于微调编辑模型；同时引入分布匹配正则化器以保持预训练模型的真实感。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在四种控制模态（掩码局部编辑、光照、人体姿态、相机视角）上，方法在真实图像上优于用配对数据训练的任务专用模型；零样本应用时在专用数据集上表现相当；用户研究证实编辑效果与任务专用及通用编辑基线相当或更受偏好。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Modern image-editing models produce high-quality results from source images and text prompts, but text alone provides limited control over properties like lighting or pose. Adding such controls typically means training on paired source and edited images, which may not exist or may require expensive, task-specific pipelines. We propose a general framework for adding new control modalities to pre-trained image editing models without paired data. Our key insight is to replace supervision from ground-truth edits with two complementary objectives: a judge that measures whether a generated edit satisfies the target condition, and a distribution-matching regularizer that preserves the pre-trained model's realism. We build our judges on off-the-shelf models (e.g., a pose estimator) and use their predictions to provide differentiable feedback for fine-tuning the editing model. We demonstrate this framework across four distinct control modalities: mask-localized editing, lighting, human pose, and camera viewpoint. On in-the-wild images, our method outperforms task-specific models trained with paired data; applied zero-shot, it performs on par on specialized datasets. A user study confirms that our edits are on par with or preferred over those of task-specific and general-purpose editing baselines.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.17229" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.17229.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.17123</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.17123" target="_blank">Drift Rehearsal: Learning Error Compensation for Multi-Turn Image Editing</a>
+      </h3>
+      <p class="paper-title-zh">漂移排练：面向多轮图像编辑的学习型误差补偿</p>
+      <p class="paper-authors">Jiwei Zhu, Jinyang Li, Bing Su, Fengyuan Piao, Baoyan Zhuang 等 (8 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出Drift Rehearsal训练框架，让图像编辑器在自身编辑历史产生的偏差输入上进行训练，从而补偿多轮编辑中的误差累积，并构建了MTER-Bench基准来评估跨轮次指令保持能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 方法包含两个阶段：第一阶段采用误差回收补偿编辑（ERCE），用回收的预测残差扰动参考输入，同时保留原始编辑目标以监督所请求的修改和对扰动的补偿，并让扰动图像参与条件输入和噪声潜状态初始化；第二阶段在ERCE基础上加入Student-Rollout DMD，以源图像和累积指令为条件的教师模型指导，蒸馏每轮完整采样学生输出的分布。此外构建了MTER-Bench，包含100条十二轮编辑链、共1200条指令，用于追踪持续生效的编辑要求。</div>
+        <div class="summary-section"><strong>关键发现:</strong> Drift Rehearsal在MTER-Bench上实现55%的十二轮累积成功率，相比Qwen-Image-Edit提升43个百分点，并在MSE-Benchmark和LME-Bench上取得额外增益。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>In multi-turn image editing, repeatedly modifying generated outputs can degrade image appearance and erase earlier edits. Paired training starts each edit from a reference image, giving the editor little exposure to the deviations it encounters in its own outputs. We introduce Drift Rehearsal to train the editor on both perturbed reference inputs and its own editing histories. Error-Recycling Compensatory Editing (ERCE) perturbs the reference input with recycled prediction residuals and retains the original edit target to supervise both the requested change and compensation for the perturbation. The same perturbed image conditions the edit and, for some samples, supplies the noised latent state, exposing input deviations during denoising. In a second stage, we continue ERCE and add Student-Rollout DMD, distilling the distribution of fully sampled student outputs at each turn under guidance from a teacher conditioned on the source image and accumulated instructions. We introduce MTER-Bench, which tracks the requirements that remain in effect across 1,200 instructions in 100 twelve-turn editing chains. Drift Rehearsal achieves 55% twelve-turn cumulative success on MTER-Bench, improving on Qwen-Image-Edit by 43 percentage points, with additional gains on MSE-Benchmark and LME-Bench.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.17123" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.17123.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>

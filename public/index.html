@@ -225,8 +225,8 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-11</p>
-        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="date">📅 2026-12-12</p>
+        <p class="stats">共 5 篇论文 | 人工智能: 1 | 计算机视觉: 4</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
     
@@ -236,158 +236,158 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.17346</span>
-        </div>
-        <span class="score-badge">相关性 88/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.17346" target="_blank">Code as Pixels: Language Model Programs for Better Image Diffusion</a>
-      </h3>
-      <p class="paper-title-zh">代码即像素：用于更好图像扩散的语言模型程序</p>
-      <p class="paper-authors">Hongyang Du, Yunfei Xie, Cheng Wan, Xiaoyan Cong, Shihang Gui 等 (10 位作者)</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出一种免训练框架，利用语言模型程序在像素空间精确控制图像扩散生成与编辑，将确定性代码控制与扩散模型真实感生成相结合。</div>
-        <div class="summary-section"><strong>方法:</strong> 在扩散中间步骤解码一步干净潜变量估计，交由编码智能体检查和编辑像素，再对修改区域重新编码并去噪。该方法无需微调，通过多轮细化实现单轮和多轮无漂移编辑。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在单轮文本到图像生成中，于七个基准中的六个达到开源最优，整体超越Qwen-Image和Nano-Banana-Pro；三轮细化内使冻结模型实现无漂移多轮编辑，超越Nano-Banana-2和GPT-Image-2；扩展测试时计算使MiniMax-H3-Image超越Nano-Banana-3。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Traditional computer graphics separates building a scene's layout and geometry from rendering it into pixels. By contrast, diffusion and flow-matching models dominate image generation and editing, yet struggle with text, layout, and structure. Natural language prompts cannot specify exact glyphs, counts, or spatial coordinates. Prior work steers generation in latent space via inversion, velocity editing, or attention manipulation, yet entangled latent representations remain hard to control. We argue that precise control belongs instead in explicit pixel space, and introduce Code as Pixels, a training-free framework that guides image diffusion with language model programs. At an intermediate step, we decode the one-step clean latent estimate for a coding agent to inspect and edit pixels, then re-encode and denoise only the modified region. In single-round text-to-image generation, Code as Pixels sets open-source state of the art on six of seven benchmarks, surpassing Qwen-Image and Nano-Banana-Pro overall. Within three refinement rounds, it enables frozen text-to-image models to perform single-turn and drift-free multi-turn editing without fine-tuning, surpassing Nano-Banana-2 and GPT-Image-2. Scaling test-time compute further lifts frozen MiniMax-H3-Image past proprietary Nano-Banana-3. Code as Pixels thus pairs deterministic code for precise control with diffusion for realistic generation and editing.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.17346" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.17346.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.16641</span>
-        </div>
-        <span class="score-badge">相关性 88/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16641" target="_blank">OT-Steering: Inference-time Scaling and Steering of Diffusion Models Via Optimal Transport</a>
-      </h3>
-      <p class="paper-title-zh">OT-Steering：通过最优传输实现扩散模型推理时扩展与引导</p>
-      <p class="paper-authors">Qichao Wang, Shizhuo Cheng, Junyi Zhang, Yuanchuan Wang, Wenzhe Qian 等 (6 位作者)</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出将推理时引导重新表述为从当前粒子分布到奖励倾斜目标分布的最优传输问题，从而在利用奖励信号的同时保留粒子间的几何结构信息，避免丢弃潜力尚未在分数中体现的有希望粒子。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者提出OT-Steering框架，利用最优传输在控制几何代价的前提下逼近奖励倾斜分布。传输方案为两种引导机制提供粒子特定的条件分布：离散传输引导（DTS）通过基于条件分布的重采样或贪心选择实现传输，并引入容量与覆盖约束以平衡多样性与稳定性；针对确定性采样的流匹配模型，则提出重心传输引导（BTS），以传输方案下的条件期望构造重心，在保留最高奖励粒子的同时实现有向探索。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在SDXL、SD3.5、FLUX.1和FLUX.2上的实验表明，OT-Steering在生成质量上取得进一步提升，验证了粒子几何信息对推理时扩展的重要价值。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Particle-based inference-time steering improves diffusion generation by reallocating computation according to intermediate rewards, but typically overlooks inter-particle geometry. Reward-driven replacement can therefore discard promising particles whose potential is not yet reflected in their scores. Our insight is to formulate steering as transport from the current particle distribution to a reward-tilted target distribution. Accordingly, we propose OT-steering, which uses optimal transport to approach the reward-tilted distribution while controlling geometric cost. The resulting transport plan provides particle-specific conditional distributions for two steering mechanisms. Discrete Transport Steering (DTS) realizes transport through resampling or greedy selection based on these conditional distributions, jointly accounting for rewards and geometry. Its constrained variant incorporates capacity and coverage constraints, offering a flexible design space for diversity and stability. To extend the framework to flow matching models with deterministic sampling, Barycentric Transport Steering (BTS) constructs barycenters as conditional expectations under the transport plan, enabling directed exploration while retaining the highest-reward particle. Experiments on SDXL, SD3.5, FLUX.1, and FLUX.2 demonstrate further improvements in generation quality, highlighting the value of particle geometry for inference-time scaling.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16641" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16641.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.16496</span>
-        </div>
-        <span class="score-badge">相关性 88/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16496" target="_blank">Unlocking Compositional Visual Generation via Reinforcement Learning</a>
-      </h3>
-      <p class="paper-title-zh">通过强化学习解锁组合式视觉生成</p>
-      <p class="paper-authors">Jialuo Li, Chieh-Yun Chen, Jiannan Huang, Min Shi, Fengzhe Zhou 等 (6 位作者)</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出Imago——一种用于组合式文本到图像生成的在线强化学习后训练方案，系统性地探索并优化了评估、奖励、提示语料和采样策略等此前被忽视的环节，并开源了完整配方及多个规模的模型。</div>
-        <div class="summary-section"><strong>方法:</strong> 首先审计现有基准与美学指标，构建长度分层的评估套件及独立的视觉吸引力指标；采用紧凑多模态大模型的零样本概率加权评分（ProbScore）作为奖励信号；将提示语料视为强化学习环境，构建场景图控制的语料并设计从短到长的两阶段课程；结合前缀共享树采样、免训练特征调制与速度范数正则化提升采样效率与多样性。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 偏好训练的奖励易引发奖励黑客问题，而ProbScore优于偏好训练奖励和提示似然奖励且无需更大骨干网络；两阶段短到长课程优于单阶段训练和简单混合；该配方产出Imago-2B/4B/6B/8B，在不牺牲视觉吸引力的情况下，6B和8B达到开源最优水平并接近Nano-Banana~2。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>We introduce Imago, an online reinforcement learning (RL) post-training recipe for compositional text-to-image (T2I) generation. While online RL can unlock latent compositional capability in pretrained T2I models, prior work centers on policy objectives and leaves evaluation, rewards, prompt corpora, and rollout sampling insufficiently explored. We first audit existing benchmarks and aesthetic metrics to build a length-stratified evaluation suite with an independent visual-appeal metric. Under this controlled protocol, preference-trained rewards may induce reward hacking; what works instead is zero-shot probability-weighted scoring (ProbScore) from a compact multimodal LLM (MLLM), which outperforms preference-trained and prompt-likelihood rewards without requiring larger backbones. Treating the prompt corpus as the RL environment, we construct scene-graph-controlled corpora and show that a two-stage short-to-long curriculum outperforms single-stage training and naive mixing. To improve rollout efficiency and diversity, we combine prefix-sharing tree sampling with training-free feature modulation and velocity norm regularization, cutting compute and gradient variance while raising accuracy. Collectively, applying this recipe yields Imago-2B, -4B, -6B, and -8B without sacrificing visual appeal, establishing open-source state-of-the-art results at 6B and 8B while closely approaching Nano-Banana~2. We release our code, prompt corpora, evaluation infrastructure, and model weights as an open recipe for T2I RL post-training.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16496" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16496.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.15910</span>
-        </div>
-        <span class="score-badge">相关性 88/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.15910" target="_blank">StruC: Structured SVG Generation via Contour Latent Flow</a>
-      </h3>
-      <p class="paper-title-zh">StruC：通过轮廓潜变量流的结构化SVG生成</p>
-      <p class="paper-authors">Mingrui Zhao, Pengkai Zhu, Sunil Hadap, Seungbae Bang</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种图像条件化的SVG生成方法StruC，通过空间结构化的轮廓表示将形状、绘制属性和绘制顺序的学习耦合在一起，能够从栅格图像恢复可编辑的矢量图形。</div>
-        <div class="summary-section"><strong>方法:</strong> 将SVG表示为有序图层上的粗粒度轮廓占用，以及携带几何和外观属性的局部轮廓片段；通过空间采样的轮廓点表示轮廓几何，将几何学习与作者定义的曲线参数化解耦；使用结构化潜变量流模型生成轮廓支撑及其关联的局部内容，再解码组装为支持开放笔画、闭合形状和复合填充的可编辑SVG。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在SVG-Stack数据集上的实验表明，StruC在结构恢复和可编辑性方面优于所评估的基线方法，同时保持了较强的栅格保真度和高效的推理速度。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Recovering editable vector graphics from a raster image requires inferring the shapes, paint assignments, and drawing order underlying its flattened appearance. We present StruC, an image-conditioned SVG generation method that couples the learning of these properties within a spatially structured contour representation. An SVG is represented by coarse contour occupancy across ordered layers, together with local contour fragments carrying geometry and appearance attributes. We represent contour geometry through spatially sampled on-contour points, decoupling geometric learning from authored curve parameterizations. Structured latent flow models generate contour support and its associated local content, which is decoded and assembled into editable SVGs supporting open strokes, closed shapes, and compound fills. Experiments on the SVG-Stack dataset show that StruC outperforms the evaluated baselines in structural recovery and editability, while maintaining strong raster fidelity and efficient inference. Project Page: https://mingrui-zhao.github.io/StruC/</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.15910" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.15910.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.16694</span>
+          <span class="paper-id">2612.16386</span>
         </div>
         <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16694" target="_blank">Edit What Matters: Context-Aware Sparse Inference for Visual Editing</a>
+        <a href="https://arxiv.org/abs/2612.16386" target="_blank">Beyond Reconstruction: A Multi-Level Benchmark with SVG-Specific Quality Metrics for Image-to-SVG Generation</a>
       </h3>
-      <p class="paper-title-zh">编辑关键之处：面向视觉编辑的上下文感知稀疏推理</p>
-      <p class="paper-authors">Daneul Kim, Masato Ishii, Akio Hayakawa, Takashi Shibuya, Jaesik Park 等 (6 位作者)</p>
+      <p class="paper-title-zh">超越重建：面向图像到SVG生成的多层级基准与SVG专用质量指标</p>
+      <p class="paper-authors">Rui Zhang, Junhao Cao, Yixin Su</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出SLICE方法，仅对编辑相关的token及其上下文运行图像编辑器，无需重训练或改变去噪步数，即可在局部编辑上实现显著加速且保持竞争性编辑质量。</div>
-        <div class="summary-section"><strong>方法:</strong> SLICE通过比较预测速度与精确重建源图像所需的速度，并折扣无编辑时或空间不一致的差异，来选取编辑相关的token。由于稀疏执行会导致预测漂移，SLICE偶尔对所有token进行密集评估以测量漂移，并将该测量作为后续稀疏步骤的校正。同时利用校准预测器决定何时刷新校正以及保留多少源上下文。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在局部编辑上，SLICE在Qwen-Image-Edit和FLUX.1 Kontext上分别实现2.24倍和2.35倍的H100加速，编辑质量具有竞争力。其空间节省与时间缓存互补，结合后加速达4.37倍。无需重训练，稀疏执行也可应用于四步蒸馏编辑器，在局部编辑上额外获得1.66倍加速。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了SVG-Scope，一个包含3,497个样本的统一基准，覆盖干净重建、12种可组合扰动下的修复以及照片到SVG抽象三类任务，并开发了SVG专用的质量评估指标SVGAes和PAQS-SVG，以弥补通用视觉相似度指标和通用美学评分器在SVG领域的不足。</div>
+        <div class="summary-section"><strong>方法:</strong> 构建了涵盖干净重建、扰动修复和照片抽象三类任务的统一评测框架SVG-Scope；通过在人类评分数据上微调通用美学模型得到SVGAes，并利用成对人类偏好适配视觉表示，开发出无参考的照片到SVG抽象质量评分器PAQS-SVG；最后在统一框架下系统评测了通用多模态模型、专用SVG模型和传统矢量化方法。</div>
+        <div class="summary-section"><strong>关键发现:</strong> SVGAes将与人评的Spearman相关性从0.429提升至0.901，PAQS-SVG将偏好预测准确率从DINOv2的84.46%提升至89.50%；评测显示干净重建上的优势并不能稳定迁移到修复任务，复合扰动会损害几何保持，而照片到SVG抽象中更高的美学分数可能伴随内容漂移。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Pretrained image editors process every image token at every denoising step. As a result, a local edit costs as much as a full redraw. We present SLICE (Sparse Localized Inference for Context-Aware Editing), which runs the editor only on the tokens selected for an edit and their context, without retraining the editor or changing the number of steps. A single edit evaluation selects these tokens by comparing the predicted velocity with the velocity that would exactly reconstruct the source image, then discounting differences that would occur without an edit or are not spatially consistent. Since running the editor only on these tokens makes the predictions drift from those of the full editor, SLICE inserts occasional dense evaluations of all image tokens and treats each of them as a measurement of this drift. SLICE reuses the measured drift as a correction for the following sparse steps, and uses the same measurement with calibrated predictors to decide when to refresh the correction and how much source context to keep. On local edits, SLICE achieves $2.24\times$ and $2.35\times$ H100 speedups on Qwen-Image-Edit and FLUX.1 Kontext with competitive editing quality. The spatial savings of SLICE complement temporal caching, and combining the two reaches $4.37\times$ on these edits. Since SLICE needs no retraining, sparse execution alone also applies to a four-step distilled editor and gives a further $1.66\times$ on local edits.</p>
+        <p>Existing image-to-SVG benchmarks typically focus on individual task settings, limiting systematic evaluation across diverse input conditions. For evaluation, generic visual similarity metrics do not fully align with human preferences for photo-to-SVG abstraction, and generic aesthetic scorers face domain shift and category-dependent biases on SVGs. To address these limitations, we introduce SVG-Scope, a 3,497-sample benchmark covering clean reconstruction, restoration under 12 types of composable perturbations, and photo-to-SVG abstraction within a unified evaluation framework. We further develop SVGAes by fine-tuning a generic aesthetic model on human ratings and Human Preference-Aligned Abstraction Quality Scorer for SVGs (PAQS-SVG) by adapting visual representations using pairwise human preferences for reference-free photo-to-SVG evaluation. On their respective validation sets, SVGAes improves Spearman correlation with human ratings from 0.429 to 0.901, while PAQS-SVG improves preference prediction accuracy from DINOv2's 84.46% to 89.50%. Evaluations of general-purpose multimodal models, specialized SVG models, and traditional vectorization methods show that advantages in clean reconstruction do not consistently extend to restoration, compound perturbations impair geometric preservation, and higher aesthetic scores in photo-to-SVG abstraction can accompany content drift.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16694" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16694.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.16386" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16386.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">人工智能</span>
+          <span class="paper-id">2612.14821</span>
+        </div>
+        <span class="score-badge">相关性 78/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.14821" target="_blank">LoRA Scope: Semantic Change Probing for LoRA Search and Evaluation</a>
+      </h3>
+      <p class="paper-title-zh">LoRA Scope：面向LoRA搜索与评估的语义变化探测</p>
+      <p class="paper-authors">Yuanhe Guo, Yunkai Ji, Ninghao Lu, Liuyang Bai, Haoming Liu 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出LoRA Scope框架，通过刻画每个LoRA适配器对生成结果造成的CLIP空间语义变化来表示该LoRA，从而实现对LoRA的可解释理解、与人类判断对齐的质量评估以及无需元数据的高效检索。</div>
+        <div class="summary-section"><strong>方法:</strong> LoRA Scope以匹配的基础模型生成结果与LoRA适配后生成结果之间的CLIP空间差异来表征每个LoRA，并通过诊断提示和生成图像连接三个互补组件：LoUPE利用LLM引导的探索和VLM引导的细化构建适配器专属诊断提示；LoUPE Score从稳定性、精确性和强度三个维度度量所诱导的语义变化；LoCAL通过可学习的查询适配器将LoRA权重表示与提示及生成图像的CLIP嵌入对齐，从而支持文本到LoRA和图像到LoRA的检索，且查询时无需进行扩散生成。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在大型真实LoRA语料上的实验表明，LoRA Scope能够提供可解释的适配器刻画、与人类判断对齐的质量评估，并能直接从LoRA权重实现可扩展、无需元数据的检索。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>The rapid growth of LoRA adapters for text-to-image diffusion models has made them difficult to understand, evaluate, and search beyond thumbnails and accompanying documentation. We introduce LoRA Scope, a framework that represents each LoRA by what it changes: the CLIP-space difference between matched base and LoRA-adapted generations. It connects three complementary components via diagnostic prompts and generated images. LoUPE (LoRA Understanding through Prompt Exploration) constructs adapter-specific diagnostic prompts using LLM-guided exploration and VLM-guided refinement; the LoUPE Score measures the stability, precision, and strength of the induced changes and correlates with human judgments; and LoCAL (LoRA CLIP Aligner) aligns LoRA weight representations with CLIP embeddings of these prompts and LoRA-generated images through learned query adapters, enabling both text- and image-to-LoRA retrieval without query-time diffusion generation. On a large corpus of real-world LoRAs, LoRA Scope provides interpretable adapter characterization, human-aligned quality assessment, and scalable, metadata-free retrieval directly from LoRA weights.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.14821" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.14821.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.17285</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.17285" target="_blank">Do Generators Think in Pixels? Locating Reasoning in Image and Video Generators</a>
+      </h3>
+      <p class="paper-title-zh">生成器是在像素中思考吗？定位图像与视频生成器中的推理过程</p>
+      <p class="paper-authors">Qianqi Yan, Jinru Han, Kaizhi Zheng, Yuhang Gan, Xin Eric Wang</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出PixelProbe诊断套件，系统性地分离并定位图像与视频生成器中的推理究竟发生在像素、视觉编码器还是文本中，揭示了当前生成器实际上是在文字中推理而非像素中推理，且最大的失败在于将答案从文字传递到图像。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者构建了PixelProbe诊断套件，从十个现有基准中精选1800道题目（涵盖纯文本数学、视觉数学、迷宫、ARC、Queens等），以配对视图呈现：解题并画出答案、画出给定答案、用模型自己的语言作答。按推理可能发生的位置（去噪器、视觉-语言编码器、书面文本）对生成器进行分组测试，从而区分“缺乏答案”与“缺乏绘制能力”两种失败情形。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 仅有一个模型能解决文本与视觉数学题，且其方式是在文本中推理并将任务改写为陈述答案的指令；其余模型（包括开启思考模式的统一模型）几乎无法解题。然而这些模型大多能画出给定答案；某模型的思考轨迹在28%的数值题中给出正确答案，但图像中无一体现；成功模型在98%的填空框中画出了其改写指令所述的值。像素中的“解题”多为捷径（如仅能解外走廊路径的迷宫），即使给出完整解，模型仍无法绘制ARC网格或Queens棋盘。结论是：当今生成器在文字中推理而非像素中推理，且最大失败在于将答案从文字传递到图像。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Image and video generators are increasingly tested as visual reasoners: given a problem as an image, they must generate the answer. When they succeed, it is unclear whether the reasoning happened in pixels or in words, and when they fail, whether they lacked the answer or the ability to draw it. We separate these cases with PixelProbe, a diagnostic suite curated from existing benchmarks: 1,800 problems from ten benchmarks, from text-only math to visual math to mazes, ARC and Queens, posed in paired views: solve and draw the answer, draw an answer we give, and answer in the model's own words. We test generators grouped by where reasoning can happen: in the denoiser, in a vision-language encoder, or in written text. Only one model solves text and visual math, and it does so by reasoning in text and rewriting the task into an instruction that states the answer; all others, including a unified model with its thinking mode on, solve almost nothing. Yet the same models draw a given answer most of the time, and one model's thinking trace states the correct answer for 28% of numeric problems while its image shows none of them; the successful model draws the value its rewritten instruction states in 98% of filled answer boxes. Apparent solving in pixels is mostly a shortcut: models solve the mazes whose path follows the outer corridor and few others, and given the full solution they still cannot draw ARC grids or Queens boards. Today's generators reason in words, not pixels, and fail most at carrying the answer from words to the image.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.17285" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.17285.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.17229</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.17229" target="_blank">A Judge Is All You Need: Adding Control to Editing Models without Paired Data</a>
+      </h3>
+      <p class="paper-title-zh">评判器即所需：无需配对数据为编辑模型添加控制</p>
+      <p class="paper-authors">Chen Liu, Michael Fischer, Iliyan Georgiev, Anna Frühstück, Tobias Ritschel 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一个通用框架，无需配对数据即可为预训练图像编辑模型添加新的控制模态，通过评判器反馈和分布匹配正则化替代真实编辑监督。</div>
+        <div class="summary-section"><strong>方法:</strong> 用现成模型（如姿态估计器）构建评判器，衡量生成编辑是否满足目标条件，并提供可微反馈用于微调编辑模型；同时引入分布匹配正则化器以保持预训练模型的真实感。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在四种控制模态（掩码局部编辑、光照、人体姿态、相机视角）上，方法在真实图像上优于用配对数据训练的任务专用模型；零样本应用时在专用数据集上表现相当；用户研究证实编辑效果与任务专用及通用编辑基线相当或更受偏好。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Modern image-editing models produce high-quality results from source images and text prompts, but text alone provides limited control over properties like lighting or pose. Adding such controls typically means training on paired source and edited images, which may not exist or may require expensive, task-specific pipelines. We propose a general framework for adding new control modalities to pre-trained image editing models without paired data. Our key insight is to replace supervision from ground-truth edits with two complementary objectives: a judge that measures whether a generated edit satisfies the target condition, and a distribution-matching regularizer that preserves the pre-trained model's realism. We build our judges on off-the-shelf models (e.g., a pose estimator) and use their predictions to provide differentiable feedback for fine-tuning the editing model. We demonstrate this framework across four distinct control modalities: mask-localized editing, lighting, human pose, and camera viewpoint. On in-the-wild images, our method outperforms task-specific models trained with paired data; applied zero-shot, it performs on par on specialized datasets. A user study confirms that our edits are on par with or preferred over those of task-specific and general-purpose editing baselines.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.17229" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.17229.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.17123</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.17123" target="_blank">Drift Rehearsal: Learning Error Compensation for Multi-Turn Image Editing</a>
+      </h3>
+      <p class="paper-title-zh">漂移排练：面向多轮图像编辑的学习型误差补偿</p>
+      <p class="paper-authors">Jiwei Zhu, Jinyang Li, Bing Su, Fengyuan Piao, Baoyan Zhuang 等 (8 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出Drift Rehearsal训练框架，让图像编辑器在自身编辑历史产生的偏差输入上进行训练，从而补偿多轮编辑中的误差累积，并构建了MTER-Bench基准来评估跨轮次指令保持能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 方法包含两个阶段：第一阶段采用误差回收补偿编辑（ERCE），用回收的预测残差扰动参考输入，同时保留原始编辑目标以监督所请求的修改和对扰动的补偿，并让扰动图像参与条件输入和噪声潜状态初始化；第二阶段在ERCE基础上加入Student-Rollout DMD，以源图像和累积指令为条件的教师模型指导，蒸馏每轮完整采样学生输出的分布。此外构建了MTER-Bench，包含100条十二轮编辑链、共1200条指令，用于追踪持续生效的编辑要求。</div>
+        <div class="summary-section"><strong>关键发现:</strong> Drift Rehearsal在MTER-Bench上实现55%的十二轮累积成功率，相比Qwen-Image-Edit提升43个百分点，并在MSE-Benchmark和LME-Bench上取得额外增益。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>In multi-turn image editing, repeatedly modifying generated outputs can degrade image appearance and erase earlier edits. Paired training starts each edit from a reference image, giving the editor little exposure to the deviations it encounters in its own outputs. We introduce Drift Rehearsal to train the editor on both perturbed reference inputs and its own editing histories. Error-Recycling Compensatory Editing (ERCE) perturbs the reference input with recycled prediction residuals and retains the original edit target to supervise both the requested change and compensation for the perturbation. The same perturbed image conditions the edit and, for some samples, supplies the noised latent state, exposing input deviations during denoising. In a second stage, we continue ERCE and add Student-Rollout DMD, distilling the distribution of fully sampled student outputs at each turn under guidance from a teacher conditioned on the source image and accumulated instructions. We introduce MTER-Bench, which tracks the requirements that remain in effect across 1,200 instructions in 100 twelve-turn editing chains. Drift Rehearsal achieves 55% twelve-turn cumulative success on MTER-Bench, improving on Qwen-Image-Edit by 43 percentage points, with additional gains on MSE-Benchmark and LME-Bench.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.17123" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.17123.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
