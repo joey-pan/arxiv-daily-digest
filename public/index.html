@@ -225,8 +225,8 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-12</p>
-        <p class="stats">共 5 篇论文 | 人工智能: 1 | 计算机视觉: 4</p>
+        <p class="date">📅 2026-12-13</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | 机器学习: 1</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
     
@@ -236,62 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.16386</span>
+          <span class="paper-id">2612.16979</span>
         </div>
-        <span class="score-badge">相关性 82/100</span>
+        <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16386" target="_blank">Beyond Reconstruction: A Multi-Level Benchmark with SVG-Specific Quality Metrics for Image-to-SVG Generation</a>
+        <a href="https://arxiv.org/abs/2612.16979" target="_blank">FigArchitect: Multimodal Agent Policies for Native Editable Scientific Figure Generation</a>
       </h3>
-      <p class="paper-title-zh">超越重建：面向图像到SVG生成的多层级基准与SVG专用质量指标</p>
-      <p class="paper-authors">Rui Zhang, Junhao Cao, Yixin Su</p>
+      <p class="paper-title-zh">FigArchitect：面向原生可编辑科学图表生成的多模态智能体策略</p>
+      <p class="paper-authors">Siyu Yan, Yifan Chang, Jie Zhang, Shuaiqi Cheng, Jieying Li 等 (10 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了SVG-Scope，一个包含3,497个样本的统一基准，覆盖干净重建、12种可组合扰动下的修复以及照片到SVG抽象三类任务，并开发了SVG专用的质量评估指标SVGAes和PAQS-SVG，以弥补通用视觉相似度指标和通用美学评分器在SVG领域的不足。</div>
-        <div class="summary-section"><strong>方法:</strong> 构建了涵盖干净重建、扰动修复和照片抽象三类任务的统一评测框架SVG-Scope；通过在人类评分数据上微调通用美学模型得到SVGAes，并利用成对人类偏好适配视觉表示，开发出无参考的照片到SVG抽象质量评分器PAQS-SVG；最后在统一框架下系统评测了通用多模态模型、专用SVG模型和传统矢量化方法。</div>
-        <div class="summary-section"><strong>关键发现:</strong> SVGAes将与人评的Spearman相关性从0.429提升至0.901，PAQS-SVG将偏好预测准确率从DINOv2的84.46%提升至89.50%；评测显示干净重建上的优势并不能稳定迁移到修复任务，复合扰动会损害几何保持，而照片到SVG抽象中更高的美学分数可能伴随内容漂移。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出 FigArchitect，让通用多模态模型在持久化的图形场景中直接构建和修改科学图表，无需整图生成或栅格转矢量重建，即可产出原生可编辑的图表，并在质量与成本上显著优于现有方案。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法将图表构建建模为对持久图形场景的迭代操作：通过分层契约把科学需求映射到区域、组件及其关系；模型结合当前场景、渲染预览和运行时诊断，自主选择原生绘图、Python 图表或可选素材工具，并决定是修补对象还是重建组件。整个流程不依赖整图生成或栅格到矢量的重建，场景本身直接输出原生可编辑图表。研究还辅以出版形式与可读性评估，以识别实际论文使用中的障碍。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在使用 Qwen3.8 Flash 时，FigArchitect 在 CraftBench 和 FigureBench 上的 Overall 分数分别比直接 SVG 生成提升 11.7% 和 14.1%，并在两个基准上均优于旗舰级 Codex–Astra 智能体，同时将单图 API 成本从 1.852 美元降至 0.121 美元（约降低 93%）；DeepSeek 上同样优于直接生成。在 120 个任务的盲评中，三位评审在六个系统中给予 FigArchitect 最佳平均排名，表明依赖状态的工具使用与渲染反馈能让低成本多模态模型构建高质量、可编辑的科学图表。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Existing image-to-SVG benchmarks typically focus on individual task settings, limiting systematic evaluation across diverse input conditions. For evaluation, generic visual similarity metrics do not fully align with human preferences for photo-to-SVG abstraction, and generic aesthetic scorers face domain shift and category-dependent biases on SVGs. To address these limitations, we introduce SVG-Scope, a 3,497-sample benchmark covering clean reconstruction, restoration under 12 types of composable perturbations, and photo-to-SVG abstraction within a unified evaluation framework. We further develop SVGAes by fine-tuning a generic aesthetic model on human ratings and Human Preference-Aligned Abstraction Quality Scorer for SVGs (PAQS-SVG) by adapting visual representations using pairwise human preferences for reference-free photo-to-SVG evaluation. On their respective validation sets, SVGAes improves Spearman correlation with human ratings from 0.429 to 0.901, while PAQS-SVG improves preference prediction accuracy from DINOv2's 84.46% to 89.50%. Evaluations of general-purpose multimodal models, specialized SVG models, and traditional vectorization methods show that advantages in clean reconstruction do not consistently extend to restoration, compound perturbations impair geometric preservation, and higher aesthetic scores in photo-to-SVG abstraction can accompany content drift.</p>
+        <p>Scientific figures should accurately convey concepts, equations, data, and their relationships in a form that readers can understand and authors can revise. Constructing such figures requires choosing how to draw each component and revising it while keeping the surrounding layout and relationships coherent. Common generate-then-reconstruct pipelines produce whole-figure raster drafts with text-to-image models before recovering editable objects, making scientific detail and cross-stage consistency difficult to preserve. We introduce FigArchitect, a harness in which a general-purpose multimodal model constructs and revises a persistent graphical scene. A hierarchical contract links scientific requirements to regions, components, and relationships. Using the current scene, rendered previews, and runtime diagnostics, the model selects native drawing, Python charts, or optional asset tools and decides whether to patch objects or rebuild components. The scene directly yields a native editable figure without whole-image generation or raster-to-vector reconstruction. We complement benchmark scores with publication-form and readability assessments to identify practical barriers to paper use. With Qwen3.8 Flash, FigArchitect improves Overall scores over direct SVG generation by 11.7% and 14.1% on CraftBench and FigureBench. It also outperforms the flagship Codex--Astra agent on both benchmarks while cutting estimated API cost by approximately 93%, from \$1.852 to \$0.121 per figure. DeepSeek also improves over direct generation. In a blinded study of 120 tasks, three reviewers give FigArchitect the best mean rank among six systems. These results show how state-dependent tool use and rendered feedback enable low-cost multimodal models to construct high-quality, editable scientific figures.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16386" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16386.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">人工智能</span>
-          <span class="paper-id">2612.14821</span>
-        </div>
-        <span class="score-badge">相关性 78/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.14821" target="_blank">LoRA Scope: Semantic Change Probing for LoRA Search and Evaluation</a>
-      </h3>
-      <p class="paper-title-zh">LoRA Scope：面向LoRA搜索与评估的语义变化探测</p>
-      <p class="paper-authors">Yuanhe Guo, Yunkai Ji, Ninghao Lu, Liuyang Bai, Haoming Liu 等 (6 位作者)</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出LoRA Scope框架，通过刻画每个LoRA适配器对生成结果造成的CLIP空间语义变化来表示该LoRA，从而实现对LoRA的可解释理解、与人类判断对齐的质量评估以及无需元数据的高效检索。</div>
-        <div class="summary-section"><strong>方法:</strong> LoRA Scope以匹配的基础模型生成结果与LoRA适配后生成结果之间的CLIP空间差异来表征每个LoRA，并通过诊断提示和生成图像连接三个互补组件：LoUPE利用LLM引导的探索和VLM引导的细化构建适配器专属诊断提示；LoUPE Score从稳定性、精确性和强度三个维度度量所诱导的语义变化；LoCAL通过可学习的查询适配器将LoRA权重表示与提示及生成图像的CLIP嵌入对齐，从而支持文本到LoRA和图像到LoRA的检索，且查询时无需进行扩散生成。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在大型真实LoRA语料上的实验表明，LoRA Scope能够提供可解释的适配器刻画、与人类判断对齐的质量评估，并能直接从LoRA权重实现可扩展、无需元数据的检索。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>The rapid growth of LoRA adapters for text-to-image diffusion models has made them difficult to understand, evaluate, and search beyond thumbnails and accompanying documentation. We introduce LoRA Scope, a framework that represents each LoRA by what it changes: the CLIP-space difference between matched base and LoRA-adapted generations. It connects three complementary components via diagnostic prompts and generated images. LoUPE (LoRA Understanding through Prompt Exploration) constructs adapter-specific diagnostic prompts using LLM-guided exploration and VLM-guided refinement; the LoUPE Score measures the stability, precision, and strength of the induced changes and correlates with human judgments; and LoCAL (LoRA CLIP Aligner) aligns LoRA weight representations with CLIP embeddings of these prompts and LoRA-generated images through learned query adapters, enabling both text- and image-to-LoRA retrieval without query-time diffusion generation. On a large corpus of real-world LoRAs, LoRA Scope provides interpretable adapter characterization, human-aligned quality assessment, and scalable, metadata-free retrieval directly from LoRA weights.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.14821" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.14821.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.16979" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16979.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -300,30 +268,62 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.17285</span>
+          <span class="paper-id">2612.16893</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.17285" target="_blank">Do Generators Think in Pixels? Locating Reasoning in Image and Video Generators</a>
+        <a href="https://arxiv.org/abs/2612.16893" target="_blank">C$^{3}$-Edit: Rethinking Complex Instruction-Guided Image Editing across Scenes, Constraints, and Compositions</a>
       </h3>
-      <p class="paper-title-zh">生成器是在像素中思考吗？定位图像与视频生成器中的推理过程</p>
-      <p class="paper-authors">Qianqi Yan, Jinru Han, Kaizhi Zheng, Yuhang Gan, Xin Eric Wang</p>
+      <p class="paper-title-zh">C³-Edit：重新审视跨场景、约束与组合的复杂指令引导图像编辑</p>
+      <p class="paper-authors">Peiyuan Zhang, Qiuwei Ren, Xueying Li, Yibo Wang, Wenhui Jin 等 (13 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出PixelProbe诊断套件，系统性地分离并定位图像与视频生成器中的推理究竟发生在像素、视觉编码器还是文本中，揭示了当前生成器实际上是在文字中推理而非像素中推理，且最大的失败在于将答案从文字传递到图像。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者构建了PixelProbe诊断套件，从十个现有基准中精选1800道题目（涵盖纯文本数学、视觉数学、迷宫、ARC、Queens等），以配对视图呈现：解题并画出答案、画出给定答案、用模型自己的语言作答。按推理可能发生的位置（去噪器、视觉-语言编码器、书面文本）对生成器进行分组测试，从而区分“缺乏答案”与“缺乏绘制能力”两种失败情形。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 仅有一个模型能解决文本与视觉数学题，且其方式是在文本中推理并将任务改写为陈述答案的指令；其余模型（包括开启思考模式的统一模型）几乎无法解题。然而这些模型大多能画出给定答案；某模型的思考轨迹在28%的数值题中给出正确答案，但图像中无一体现；成功模型在98%的填空框中画出了其改写指令所述的值。像素中的“解题”多为捷径（如仅能解外走廊路径的迷宫），即使给出完整解，模型仍无法绘制ARC网格或Queens棋盘。结论是：当今生成器在文字中推理而非像素中推理，且最大失败在于将答案从文字传递到图像。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了C³-Edit Bench基准，从场景复杂度、细粒度约束和操作组合三个维度系统刻画图像编辑任务的难度，并据此提出免训练的C³-Edit Agent框架，以提升复杂指令的完整执行能力和非目标内容的保持能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者构建了包含1300个任务、覆盖四个难度层级的C³-Edit Bench，采用原子化清单验证指令遵循情况，并结合区域解耦的视觉一致性评估来衡量目标属性保持与非目标一致性。在此基础上提出免训练的C³-Edit Agent，集成多策略探索、可验证渐进式精炼和源像素锚定三种机制。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 对现有编辑方法的广泛评估显示，它们在完整执行指令和保持未指示内容方面存在持续局限，即使表现最好的GPT Image 2也仅完全满足41.38%的极端难度任务。C³-Edit Agent在全部21种评估方法中取得了有竞争力的整体严格指令准确率，并获得最高的非目标一致性（31.50 dB PSNR、0.9046 SSIM）。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Image and video generators are increasingly tested as visual reasoners: given a problem as an image, they must generate the answer. When they succeed, it is unclear whether the reasoning happened in pixels or in words, and when they fail, whether they lacked the answer or the ability to draw it. We separate these cases with PixelProbe, a diagnostic suite curated from existing benchmarks: 1,800 problems from ten benchmarks, from text-only math to visual math to mazes, ARC and Queens, posed in paired views: solve and draw the answer, draw an answer we give, and answer in the model's own words. We test generators grouped by where reasoning can happen: in the denoiser, in a vision-language encoder, or in written text. Only one model solves text and visual math, and it does so by reasoning in text and rewriting the task into an instruction that states the answer; all others, including a unified model with its thinking mode on, solve almost nothing. Yet the same models draw a given answer most of the time, and one model's thinking trace states the correct answer for 28% of numeric problems while its image shows none of them; the successful model draws the value its rewritten instruction states in 98% of filled answer boxes. Apparent solving in pixels is mostly a shortcut: models solve the mazes whose path follows the outer corridor and few others, and given the full solution they still cannot draw ARC grids or Queens boards. Today's generators reason in words, not pixels, and fail most at carrying the answer from words to the image.</p>
+        <p>Despite rapid progress in instruction-guided image editing, reliably executing complex edits remains challenging. Existing benchmarks offer only a fragmented view of editing complexity, failing to systematically characterize the factors governing real-world difficulty. To bridge this gap, we present C$^{3}$-Edit Bench, grounded in three complementary dimensions: sCene complexity, fine-grained Constraints, and operation Compositions. It comprises 1,300 carefully curated tasks across four difficulty tiers and combines atomic checklist verification for instruction following with region-decoupled visual consistency assessment for target attribute preservation and non-target consistency. Extensive evaluations of existing editing approaches reveal their persistent limitations in complete instruction execution and uninstructed content preservation; even the top-performing model, GPT Image 2, fully satisfies only 41.38% of Extreme tasks. To address these limitations, we propose C$^{3}$-Edit Agent, a training-free framework integrating multi-strategy exploration, verifiable progressive refinement, and source-pixel anchoring. Across all 21 evaluated approaches, our agent achieves competitive overall strict instruction accuracy and the highest non-target consistency (31.50 dB PSNR, 0.9046 SSIM). Together, our benchmark and agent establish a solid foundation for more comprehensive evaluation and reliable execution of complex image editing.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.17285" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.17285.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.16893" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16893.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">机器学习</span>
+          <span class="paper-id">2612.16783</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.16783" target="_blank">CARE-OPD: CAlibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models</a>
+      </h3>
+      <p class="paper-title-zh">CARE-OPD：面向流匹配模型多教师在线策略蒸馏的校准奖励外推</p>
+      <p class="paper-authors">Tiankuo Hou, Zhong Fan, Ronghui Mu, Xiaoyang Wang</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出CARE-OPD方法，通过训练组合学生模型向每个教师的外推目标而非教师本身学习，突破在线策略蒸馏中学生能力受限于教师的上限，实现超越教师模型的多奖励蒸馏。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法将多奖励在线策略蒸馏的训练损失统一为对流轨迹每步速度残差的不同加权形式，基于此加权族分析构建多奖励OPD的损失函数；同时采用每次 rollout 仅在一个均匀采样的查询点上监督学生，作为密集全步目标的无偏估计以提高训练效率。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在SD3.5-M上使用三个奖励教师模型的实验中，CARE-OPD在不牺牲偏好对齐的情况下于两项结构化任务上超越教师模型，并优于所有OPD基线，创下多奖励在线策略蒸馏的新最优；单点监督将更新吞吐量提升1.45倍，同时保持与密集监督相当的质量。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>On-Policy Distillation (OPD) sidesteps the conflicting gradients of joint multi-reward optimization by replacing it with distillation from several reward-specialized teachers. The resolution, however, is bought with a hard capability ceiling: the student can only inherit what its teachers already achieve. Consequently, the next leap forward in OPD will not come from tighter imitation, but from distillation schemes that let the student move beyond the teachers. To this end, we propose CAlibrated Reward Extrapolation OPD (CARE-OPD), which lifts this ceiling by training the composed student toward a per-teacher extrapolation rather than the teacher itself. For the training loss, we show that the candidate OPD objectives differ only in how they weight the velocity residual at each step of the flow trajectory. Based on the analysis of this weighting family, we formulate the loss function for multi-reward OPD. Finally, to further improve training efficiency, we supervise the student at a single, uniformly drawn query point per rollout, which is an unbiased estimator of the dense, all-step objective. In experiments on SD3.5-M with three reward teacher models, CARE-OPD surpasses the teacher models on both structured tasks without sacrificing preference alignment and outperforms all OPD baselines, setting a new state-of-the-art for multi-reward on-policy distillation. Single-point supervision further improves update throughput by $1.45\times$ while maintaining quality comparable to that of dense supervision.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.16783" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16783.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.17229</span>
+          <span class="paper-id">2612.16508</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.17229" target="_blank">A Judge Is All You Need: Adding Control to Editing Models without Paired Data</a>
+        <a href="https://arxiv.org/abs/2612.16508" target="_blank">Flow Model Post-Training as Representation Distribution Matching</a>
       </h3>
-      <p class="paper-title-zh">评判器即所需：无需配对数据为编辑模型添加控制</p>
-      <p class="paper-authors">Chen Liu, Michael Fischer, Iliyan Georgiev, Anna Frühstück, Tobias Ritschel 等 (6 位作者)</p>
+      <p class="paper-title-zh">将流模型后训练作为表示分布匹配</p>
+      <p class="paper-authors">Lan Feng, Peter Karkus, Maximilian Igl, Yuxiao Chen, Daniel Dauner 等 (12 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出一个通用框架，无需配对数据即可为预训练图像编辑模型添加新的控制模态，通过评判器反馈和分布匹配正则化替代真实编辑监督。</div>
-        <div class="summary-section"><strong>方法:</strong> 用现成模型（如姿态估计器）构建评判器，衡量生成编辑是否满足目标条件，并提供可微反馈用于微调编辑模型；同时引入分布匹配正则化器以保持预训练模型的真实感。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在四种控制模态（掩码局部编辑、光照、人体姿态、相机视角）上，方法在真实图像上优于用配对数据训练的任务专用模型；零样本应用时在专用数据集上表现相当；用户研究证实编辑效果与任务专用及通用编辑基线相当或更受偏好。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出FlowRDM统一框架，将流模型的后训练形式化为特征空间中的表示分布匹配，使高奖励样本无需奖励梯度即可引导模型更新，在视觉生成和具身控制任务中达到或超越现有最优方法。</div>
+        <div class="summary-section"><strong>方法:</strong> FlowRDM将样本匹配到其特征空间中经奖励加权的分布，利用高奖励样本引导更新而无需可微奖励。在具身控制中，它比较同一访问状态下采样的动作。该框架统一了视觉生成与具身控制的后训练过程，不依赖奖励梯度。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在SD3.5-Medium和FLUX.1-dev上，总奖励分别比基座模型提升59.7%和14.1%，并在总奖励及两个未参与训练的奖励模型上超越DiffusionART和DiffusionNFT。仅用模拟视频后训练的Cosmos3-Super和Cosmos3-Nano在Physics-IQ Verified上分别得分67.8和63.7。闭环驾驶中，基策略的每次责任事件行驶距离提升45.5%。从头进行人形运动跟踪时，以少33%的环境步数在全部七种运动上超越FPO++和Gaussian PPO。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Modern image-editing models produce high-quality results from source images and text prompts, but text alone provides limited control over properties like lighting or pose. Adding such controls typically means training on paired source and edited images, which may not exist or may require expensive, task-specific pipelines. We propose a general framework for adding new control modalities to pre-trained image editing models without paired data. Our key insight is to replace supervision from ground-truth edits with two complementary objectives: a judge that measures whether a generated edit satisfies the target condition, and a distribution-matching regularizer that preserves the pre-trained model's realism. We build our judges on off-the-shelf models (e.g., a pose estimator) and use their predictions to provide differentiable feedback for fine-tuning the editing model. We demonstrate this framework across four distinct control modalities: mask-localized editing, lighting, human pose, and camera viewpoint. On in-the-wild images, our method outperforms task-specific models trained with paired data; applied zero-shot, it performs on par on specialized datasets. A user study confirms that our edits are on par with or preferred over those of task-specific and general-purpose editing baselines.</p>
+        <p>Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.17229" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.17229.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.16508" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16508.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.17123</span>
+          <span class="paper-id">2612.16342</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.17123" target="_blank">Drift Rehearsal: Learning Error Compensation for Multi-Turn Image Editing</a>
+        <a href="https://arxiv.org/abs/2612.16342" target="_blank">Diverse Style Transfer for Multiple Artists</a>
       </h3>
-      <p class="paper-title-zh">漂移排练：面向多轮图像编辑的学习型误差补偿</p>
-      <p class="paper-authors">Jiwei Zhu, Jinyang Li, Bing Su, Fengyuan Piao, Baoyan Zhuang 等 (8 位作者)</p>
+      <p class="paper-title-zh">面向多艺术家的多样化风格迁移</p>
+      <p class="paper-authors">Bin Liu, Wenhui Liu, Yubo Ma, Zhi-Fen He, Bo Li</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出Drift Rehearsal训练框架，让图像编辑器在自身编辑历史产生的偏差输入上进行训练，从而补偿多轮编辑中的误差累积，并构建了MTER-Bench基准来评估跨轮次指令保持能力。</div>
-        <div class="summary-section"><strong>方法:</strong> 方法包含两个阶段：第一阶段采用误差回收补偿编辑（ERCE），用回收的预测残差扰动参考输入，同时保留原始编辑目标以监督所请求的修改和对扰动的补偿，并让扰动图像参与条件输入和噪声潜状态初始化；第二阶段在ERCE基础上加入Student-Rollout DMD，以源图像和累积指令为条件的教师模型指导，蒸馏每轮完整采样学生输出的分布。此外构建了MTER-Bench，包含100条十二轮编辑链、共1200条指令，用于追踪持续生效的编辑要求。</div>
-        <div class="summary-section"><strong>关键发现:</strong> Drift Rehearsal在MTER-Bench上实现55%的十二轮累积成功率，相比Qwen-Image-Edit提升43个百分点，并在MSE-Benchmark和LME-Bench上取得额外增益。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一个统一框架，既能建模每位艺术家的独特风格，又能为每位艺术家生成多样化的风格化结果，解决了多艺术域处理和个体风格内多样性不足两大局限。</div>
+        <div class="summary-section"><strong>方法:</strong> 方法分为两个阶段：风格提取和风格生成。首先通过监督对比学习跨不同风格提取每位艺术家的判别性风格表示，以应对多域挑战；然后在风格生成阶段，采用以艺术家身份为条件的去噪扩散概率模型学习每位艺术家的风格分布，从而构建准确的风格模型并从其风格空间中采样多样化输出。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 定量和定性实验验证了所提方法的有效性，表明该方法能够有效建模多艺术家风格并生成多样化的风格化结果。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>In multi-turn image editing, repeatedly modifying generated outputs can degrade image appearance and erase earlier edits. Paired training starts each edit from a reference image, giving the editor little exposure to the deviations it encounters in its own outputs. We introduce Drift Rehearsal to train the editor on both perturbed reference inputs and its own editing histories. Error-Recycling Compensatory Editing (ERCE) perturbs the reference input with recycled prediction residuals and retains the original edit target to supervise both the requested change and compensation for the perturbation. The same perturbed image conditions the edit and, for some samples, supplies the noised latent state, exposing input deviations during denoising. In a second stage, we continue ERCE and add Student-Rollout DMD, distilling the distribution of fully sampled student outputs at each turn under guidance from a teacher conditioned on the source image and accumulated instructions. We introduce MTER-Bench, which tracks the requirements that remain in effect across 1,200 instructions in 100 twelve-turn editing chains. Drift Rehearsal achieves 55% twelve-turn cumulative success on MTER-Bench, improving on Qwen-Image-Edit by 43 percentage points, with additional gains on MSE-Benchmark and LME-Bench.</p>
+        <p>Recent advances in single-reference image stylization have demonstrated remarkable style transfer quality. However, although some studies have attempted to model an artist's style from a collection of works, most existing methods still face two major limitations: the inability to handle multiple artistic domains (i.e., styles from different artists) and a lack of diversity in capturing the variations within an individual artist's style. To address these issues, we introduce a novel unified framework that not only models the distinct style of each artist but also generates diverse stylizations per artist. Our approach comprises two key stages: style extraction and style generation. First, to tackle the multi-domain challenge, we extract discriminative style representations for each artist via supervised contrastive learning across different styles. Then, in the style generation phase, we employ a conditional denoising diffusion probabilistic model to learn the style distribution of each artist conditioned on their identity. This allows us to both build an accurate style model per artist and sample diverse outputs from within each artist's style space. Quantitative and qualitative experiments validate the effectiveness of the proposed method.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.17123" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.17123.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.16342" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.16342.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     

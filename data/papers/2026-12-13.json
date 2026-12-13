@@ -1,0 +1,159 @@
+[
+  {
+    "id": "2612.16979",
+    "title": "FigArchitect: Multimodal Agent Policies for Native Editable Scientific Figure Generation",
+    "abstract": "Scientific figures should accurately convey concepts, equations, data, and their relationships in a form that readers can understand and authors can revise. Constructing such figures requires choosing how to draw each component and revising it while keeping the surrounding layout and relationships coherent. Common generate-then-reconstruct pipelines produce whole-figure raster drafts with text-to-image models before recovering editable objects, making scientific detail and cross-stage consistency difficult to preserve. We introduce FigArchitect, a harness in which a general-purpose multimodal model constructs and revises a persistent graphical scene. A hierarchical contract links scientific requirements to regions, components, and relationships. Using the current scene, rendered previews, and runtime diagnostics, the model selects native drawing, Python charts, or optional asset tools and decides whether to patch objects or rebuild components. The scene directly yields a native editable figure without whole-image generation or raster-to-vector reconstruction. We complement benchmark scores with publication-form and readability assessments to identify practical barriers to paper use. With Qwen3.8 Flash, FigArchitect improves Overall scores over direct SVG generation by 11.7% and 14.1% on CraftBench and FigureBench. It also outperforms the flagship Codex--Astra agent on both benchmarks while cutting estimated API cost by approximately 93%, from \\$1.852 to \\$0.121 per figure. DeepSeek also improves over direct generation. In a blinded study of 120 tasks, three reviewers give FigArchitect the best mean rank among six systems. These results show how state-dependent tool use and rendered feedback enable low-cost multimodal models to construct high-quality, editable scientific figures.",
+    "authors": [
+      "Siyu Yan",
+      "Yifan Chang",
+      "Jie Zhang",
+      "Shuaiqi Cheng",
+      "Jieying Li",
+      "Kang He",
+      "Kaipeng Zhang",
+      "Bo Zhang",
+      "Song Guo",
+      "Yihao Liu"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16979.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.16979",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "FigArchitect：面向原生可编辑科学图表生成的多模态智能体策略",
+      "core_contribution": "提出 FigArchitect，让通用多模态模型在持久化的图形场景中直接构建和修改科学图表，无需整图生成或栅格转矢量重建，即可产出原生可编辑的图表，并在质量与成本上显著优于现有方案。",
+      "method": "该方法将图表构建建模为对持久图形场景的迭代操作：通过分层契约把科学需求映射到区域、组件及其关系；模型结合当前场景、渲染预览和运行时诊断，自主选择原生绘图、Python 图表或可选素材工具，并决定是修补对象还是重建组件。整个流程不依赖整图生成或栅格到矢量的重建，场景本身直接输出原生可编辑图表。研究还辅以出版形式与可读性评估，以识别实际论文使用中的障碍。",
+      "findings": "在使用 Qwen3.8 Flash 时，FigArchitect 在 CraftBench 和 FigureBench 上的 Overall 分数分别比直接 SVG 生成提升 11.7% 和 14.1%，并在两个基准上均优于旗舰级 Codex–Astra 智能体，同时将单图 API 成本从 1.852 美元降至 0.121 美元（约降低 93%）；DeepSeek 上同样优于直接生成。在 120 个任务的盲评中，三位评审在六个系统中给予 FigArchitect 最佳平均排名，表明依赖状态的工具使用与渲染反馈能让低成本多模态模型构建高质量、可编辑的科学图表。"
+    }
+  },
+  {
+    "id": "2612.16893",
+    "title": "C$^{3}$-Edit: Rethinking Complex Instruction-Guided Image Editing across Scenes, Constraints, and Compositions",
+    "abstract": "Despite rapid progress in instruction-guided image editing, reliably executing complex edits remains challenging. Existing benchmarks offer only a fragmented view of editing complexity, failing to systematically characterize the factors governing real-world difficulty. To bridge this gap, we present C$^{3}$-Edit Bench, grounded in three complementary dimensions: sCene complexity, fine-grained Constraints, and operation Compositions. It comprises 1,300 carefully curated tasks across four difficulty tiers and combines atomic checklist verification for instruction following with region-decoupled visual consistency assessment for target attribute preservation and non-target consistency. Extensive evaluations of existing editing approaches reveal their persistent limitations in complete instruction execution and uninstructed content preservation; even the top-performing model, GPT Image 2, fully satisfies only 41.38% of Extreme tasks. To address these limitations, we propose C$^{3}$-Edit Agent, a training-free framework integrating multi-strategy exploration, verifiable progressive refinement, and source-pixel anchoring. Across all 21 evaluated approaches, our agent achieves competitive overall strict instruction accuracy and the highest non-target consistency (31.50 dB PSNR, 0.9046 SSIM). Together, our benchmark and agent establish a solid foundation for more comprehensive evaluation and reliable execution of complex image editing.",
+    "authors": [
+      "Peiyuan Zhang",
+      "Qiuwei Ren",
+      "Xueying Li",
+      "Yibo Wang",
+      "Wenhui Jin",
+      "Hongbo Liu",
+      "Ningjing Liu",
+      "Xiangyu Zhao",
+      "Pengfei Chen",
+      "Yu Tian",
+      "Shaofeng Zhang",
+      "Zhihang Zhong",
+      "Xue Yang"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16893.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.16893",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "C³-Edit：重新审视跨场景、约束与组合的复杂指令引导图像编辑",
+      "core_contribution": "论文提出了C³-Edit Bench基准，从场景复杂度、细粒度约束和操作组合三个维度系统刻画图像编辑任务的难度，并据此提出免训练的C³-Edit Agent框架，以提升复杂指令的完整执行能力和非目标内容的保持能力。",
+      "method": "作者构建了包含1300个任务、覆盖四个难度层级的C³-Edit Bench，采用原子化清单验证指令遵循情况，并结合区域解耦的视觉一致性评估来衡量目标属性保持与非目标一致性。在此基础上提出免训练的C³-Edit Agent，集成多策略探索、可验证渐进式精炼和源像素锚定三种机制。",
+      "findings": "对现有编辑方法的广泛评估显示，它们在完整执行指令和保持未指示内容方面存在持续局限，即使表现最好的GPT Image 2也仅完全满足41.38%的极端难度任务。C³-Edit Agent在全部21种评估方法中取得了有竞争力的整体严格指令准确率，并获得最高的非目标一致性（31.50 dB PSNR、0.9046 SSIM）。"
+    }
+  },
+  {
+    "id": "2612.16783",
+    "title": "CARE-OPD: CAlibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models",
+    "abstract": "On-Policy Distillation (OPD) sidesteps the conflicting gradients of joint multi-reward optimization by replacing it with distillation from several reward-specialized teachers. The resolution, however, is bought with a hard capability ceiling: the student can only inherit what its teachers already achieve. Consequently, the next leap forward in OPD will not come from tighter imitation, but from distillation schemes that let the student move beyond the teachers. To this end, we propose CAlibrated Reward Extrapolation OPD (CARE-OPD), which lifts this ceiling by training the composed student toward a per-teacher extrapolation rather than the teacher itself. For the training loss, we show that the candidate OPD objectives differ only in how they weight the velocity residual at each step of the flow trajectory. Based on the analysis of this weighting family, we formulate the loss function for multi-reward OPD. Finally, to further improve training efficiency, we supervise the student at a single, uniformly drawn query point per rollout, which is an unbiased estimator of the dense, all-step objective. In experiments on SD3.5-M with three reward teacher models, CARE-OPD surpasses the teacher models on both structured tasks without sacrificing preference alignment and outperforms all OPD baselines, setting a new state-of-the-art for multi-reward on-policy distillation. Single-point supervision further improves update throughput by $1.45\\times$ while maintaining quality comparable to that of dense supervision.",
+    "authors": [
+      "Tiankuo Hou",
+      "Zhong Fan",
+      "Ronghui Mu",
+      "Xiaoyang Wang"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16783.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.16783",
+    "primary_category": "cs.LG",
+    "score": 72,
+    "summary": {
+      "title_zh": "CARE-OPD：面向流匹配模型多教师在线策略蒸馏的校准奖励外推",
+      "core_contribution": "提出CARE-OPD方法，通过训练组合学生模型向每个教师的外推目标而非教师本身学习，突破在线策略蒸馏中学生能力受限于教师的上限，实现超越教师模型的多奖励蒸馏。",
+      "method": "该方法将多奖励在线策略蒸馏的训练损失统一为对流轨迹每步速度残差的不同加权形式，基于此加权族分析构建多奖励OPD的损失函数；同时采用每次 rollout 仅在一个均匀采样的查询点上监督学生，作为密集全步目标的无偏估计以提高训练效率。",
+      "findings": "在SD3.5-M上使用三个奖励教师模型的实验中，CARE-OPD在不牺牲偏好对齐的情况下于两项结构化任务上超越教师模型，并优于所有OPD基线，创下多奖励在线策略蒸馏的新最优；单点监督将更新吞吐量提升1.45倍，同时保持与密集监督相当的质量。"
+    }
+  },
+  {
+    "id": "2612.16508",
+    "title": "Flow Model Post-Training as Representation Distribution Matching",
+    "abstract": "Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.",
+    "authors": [
+      "Lan Feng",
+      "Peter Karkus",
+      "Maximilian Igl",
+      "Yuxiao Chen",
+      "Daniel Dauner",
+      "Alexander Naumann",
+      "Jef Packer",
+      "Wenhao Ding",
+      "Xiangyu Chen",
+      "Alexandre Alahi",
+      "Boris Ivanovic",
+      "Marco Pavone"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.CV",
+      "cs.LG",
+      "cs.RO"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16508.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.16508",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "将流模型后训练作为表示分布匹配",
+      "core_contribution": "提出FlowRDM统一框架，将流模型的后训练形式化为特征空间中的表示分布匹配，使高奖励样本无需奖励梯度即可引导模型更新，在视觉生成和具身控制任务中达到或超越现有最优方法。",
+      "method": "FlowRDM将样本匹配到其特征空间中经奖励加权的分布，利用高奖励样本引导更新而无需可微奖励。在具身控制中，它比较同一访问状态下采样的动作。该框架统一了视觉生成与具身控制的后训练过程，不依赖奖励梯度。",
+      "findings": "在SD3.5-Medium和FLUX.1-dev上，总奖励分别比基座模型提升59.7%和14.1%，并在总奖励及两个未参与训练的奖励模型上超越DiffusionART和DiffusionNFT。仅用模拟视频后训练的Cosmos3-Super和Cosmos3-Nano在Physics-IQ Verified上分别得分67.8和63.7。闭环驾驶中，基策略的每次责任事件行驶距离提升45.5%。从头进行人形运动跟踪时，以少33%的环境步数在全部七种运动上超越FPO++和Gaussian PPO。"
+    }
+  },
+  {
+    "id": "2612.16342",
+    "title": "Diverse Style Transfer for Multiple Artists",
+    "abstract": "Recent advances in single-reference image stylization have demonstrated remarkable style transfer quality. However, although some studies have attempted to model an artist's style from a collection of works, most existing methods still face two major limitations: the inability to handle multiple artistic domains (i.e., styles from different artists) and a lack of diversity in capturing the variations within an individual artist's style. To address these issues, we introduce a novel unified framework that not only models the distinct style of each artist but also generates diverse stylizations per artist. Our approach comprises two key stages: style extraction and style generation. First, to tackle the multi-domain challenge, we extract discriminative style representations for each artist via supervised contrastive learning across different styles. Then, in the style generation phase, we employ a conditional denoising diffusion probabilistic model to learn the style distribution of each artist conditioned on their identity. This allows us to both build an accurate style model per artist and sample diverse outputs from within each artist's style space. Quantitative and qualitative experiments validate the effectiveness of the proposed method.",
+    "authors": [
+      "Bin Liu",
+      "Wenhui Liu",
+      "Yubo Ma",
+      "Zhi-Fen He",
+      "Bo Li"
+    ],
+    "published": "2026-12-10",
+    "updated": "2026-12-10",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.16342.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.16342",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "面向多艺术家的多样化风格迁移",
+      "core_contribution": "提出一个统一框架，既能建模每位艺术家的独特风格，又能为每位艺术家生成多样化的风格化结果，解决了多艺术域处理和个体风格内多样性不足两大局限。",
+      "method": "方法分为两个阶段：风格提取和风格生成。首先通过监督对比学习跨不同风格提取每位艺术家的判别性风格表示，以应对多域挑战；然后在风格生成阶段，采用以艺术家身份为条件的去噪扩散概率模型学习每位艺术家的风格分布，从而构建准确的风格模型并从其风格空间中采样多样化输出。",
+      "findings": "定量和定性实验验证了所提方法的有效性，表明该方法能够有效建模多艺术家风格并生成多样化的风格化结果。"
+    }
+  }
+]
