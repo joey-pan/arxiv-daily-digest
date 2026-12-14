@@ -225,8 +225,8 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-13</p>
-        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | 机器学习: 1</p>
+        <p class="date">📅 2026-12-14</p>
+        <p class="stats">共 5 篇论文 | 人工智能: 1 | 计算机视觉: 4</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
     
@@ -236,30 +236,62 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.16979</span>
+          <span class="paper-id">2612.18943</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16979" target="_blank">FigArchitect: Multimodal Agent Policies for Native Editable Scientific Figure Generation</a>
+        <a href="https://arxiv.org/abs/2612.18943" target="_blank">Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</a>
       </h3>
-      <p class="paper-title-zh">FigArchitect：面向原生可编辑科学图表生成的多模态智能体策略</p>
-      <p class="paper-authors">Siyu Yan, Yifan Chang, Jie Zhang, Shuaiqi Cheng, Jieying Li 等 (10 位作者)</p>
+      <p class="paper-title-zh">Qwen-Image-2.1：通用、快速且强大的开放图像生成基础模型</p>
+      <p class="paper-authors">Shengming Yin, Zhening Liu, Ningyuan Tang, Zekai Zhang, Yanran Zhang 等 (65 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出 FigArchitect，让通用多模态模型在持久化的图形场景中直接构建和修改科学图表，无需整图生成或栅格转矢量重建，即可产出原生可编辑的图表，并在质量与成本上显著优于现有方案。</div>
-        <div class="summary-section"><strong>方法:</strong> 该方法将图表构建建模为对持久图形场景的迭代操作：通过分层契约把科学需求映射到区域、组件及其关系；模型结合当前场景、渲染预览和运行时诊断，自主选择原生绘图、Python 图表或可选素材工具，并决定是修补对象还是重建组件。整个流程不依赖整图生成或栅格到矢量的重建，场景本身直接输出原生可编辑图表。研究还辅以出版形式与可读性评估，以识别实际论文使用中的障碍。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在使用 Qwen3.8 Flash 时，FigArchitect 在 CraftBench 和 FigureBench 上的 Overall 分数分别比直接 SVG 生成提升 11.7% 和 14.1%，并在两个基准上均优于旗舰级 Codex–Astra 智能体，同时将单图 API 成本从 1.852 美元降至 0.121 美元（约降低 93%）；DeepSeek 上同样优于直接生成。在 120 个任务的盲评中，三位评审在六个系统中给予 FigArchitect 最佳平均排名，表明依赖状态的工具使用与渲染反馈能让低成本多模态模型构建高质量、可编辑的科学图表。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Qwen-Image-2.1，一个在单一框架内统一文生图、单图与多图编辑以及透明图像生成的开放基础模型，兼具通用性、快速推理与强性能。</div>
+        <div class="summary-section"><strong>方法:</strong> 采用潜在对齐的RGB与RGBA VAE，使在RGB潜在空间训练的模型无需重训即可使用RGBA解码器；提出解耦的RGB-RGBA后训练策略，将栅格中心强化学习与透明度感知持续训练分开进行，并通过同策略蒸馏统一二者能力；设计混合粒度因果注意力，文本token使用token级因果掩码，图像token使用块级因果掩码，使输入图像与编辑指令可预计算为静态KV缓存并在所有去噪步骤中复用。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在1024×1024生成并附带八张同分辨率参考图像的设置下，相比全注意力基线实现6.70倍端到端加速；最终模型在LMArena的文生图与单图编辑两项任务中均位列开源模型第一。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Scientific figures should accurately convey concepts, equations, data, and their relationships in a form that readers can understand and authors can revise. Constructing such figures requires choosing how to draw each component and revising it while keeping the surrounding layout and relationships coherent. Common generate-then-reconstruct pipelines produce whole-figure raster drafts with text-to-image models before recovering editable objects, making scientific detail and cross-stage consistency difficult to preserve. We introduce FigArchitect, a harness in which a general-purpose multimodal model constructs and revises a persistent graphical scene. A hierarchical contract links scientific requirements to regions, components, and relationships. Using the current scene, rendered previews, and runtime diagnostics, the model selects native drawing, Python charts, or optional asset tools and decides whether to patch objects or rebuild components. The scene directly yields a native editable figure without whole-image generation or raster-to-vector reconstruction. We complement benchmark scores with publication-form and readability assessments to identify practical barriers to paper use. With Qwen3.8 Flash, FigArchitect improves Overall scores over direct SVG generation by 11.7% and 14.1% on CraftBench and FigureBench. It also outperforms the flagship Codex--Astra agent on both benchmarks while cutting estimated API cost by approximately 93%, from \$1.852 to \$0.121 per figure. DeepSeek also improves over direct generation. In a blinded study of 120 tasks, three reviewers give FigArchitect the best mean rank among six systems. These results show how state-dependent tool use and rendered feedback enable low-cost multimodal models to construct high-quality, editable scientific figures.</p>
+        <p>Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16979" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16979.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.18943" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.18943.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">人工智能</span>
+          <span class="paper-id">2612.18432</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.18432" target="_blank">LedgerSVG: Requirement-Ledger Evaluation for Broad-Coverage SVG Generation and Stateful Editing</a>
+      </h3>
+      <p class="paper-title-zh">LedgerSVG：面向广覆盖SVG生成与状态化编辑的需求账本评估</p>
+      <p class="paper-authors">Minrui Huang, Miuyi Chan, Jiaxin Li, Zhimeng Zhang, Haiyang Sun 等 (8 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了LedgerSVG基准，通过需求账本式评分严格检验模型在满足新指令的同时是否保持既有设计及先前已满足的需求，填补了现有SVG基准仅关注图标和单轮任务、无法评估需求保持能力的空白。</div>
+        <div class="summary-section"><strong>方法:</strong> 构建了包含来自六个设计家族的168个源设计和600个测试任务的基准，涵盖五个任务单元共2840个原子目标，包括对模型自身输出的顺序编辑。评分采用需求账本机制，仅当提交同时满足当前所有目标且保持所有先前已满足需求时才判定通过。为降低评估成本，将经人工验证的教师评判模型蒸馏为4B学生模型用于单请求任务评估。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在20种方法的评测中，即使最强的前沿模型也有大量请求未能通过，参数量不超过31B的开源权重模型远远落后，且很少有顺序编辑轨迹能通过每一步。此外，自我修订经常破坏已通过的草稿。作为概念验证，使用该学生模型作为强化学习奖励并在教师审核下对Qwen3.8-27B进行训练，取得了小幅提升。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Multimodal large language models can generate Scalable Vector Graphics (SVG) from text or images and edit existing designs. In real design work, however, each new instruction must be applied without breaking the existing design or the requests made before it. Current SVG benchmarks focus on icons and single-turn tasks, and their similarity metrics and holistic scores can obscure unmet requirements. It therefore remains unclear whether models can satisfy new requests while preserving earlier ones. To fill this gap, we present LedgerSVG, a benchmark of 168 source designs from six families and 600 test tasks with 2,840 atomic goals over five task cells, including sequential editing on the model's own outputs. Scoring follows a requirement ledger that accepts a submission only when it meets every current goal and keeps every previously met requirement still in force. For affordable evaluation, we distill our human-validated teacher judge into a 4B student for single-request tasks. Across 20 methods, we find that even the strongest frontier models fail a large share of requests, open-weight models up to 31B parameters lag far behind, and few sequential-editing trajectories pass every step. Moreover, self-revision often breaks already accepted drafts. As a proof of concept, we use the student as the reward for reinforcement learning under teacher audits, which yields a small gain on Qwen3.8-27B. By constructing this requirement-grounded benchmark, we provide a testbed for evaluating and improving how SVG models follow instructions while preserving existing designs. Code, data, and the 4B student judge will be released upon acceptance.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.18432" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.18432.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,62 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.16893</span>
+          <span class="paper-id">2612.18933</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16893" target="_blank">C$^{3}$-Edit: Rethinking Complex Instruction-Guided Image Editing across Scenes, Constraints, and Compositions</a>
+        <a href="https://arxiv.org/abs/2612.18933" target="_blank">There and Back Again: Higher-Order Bidirectional Consistency for Few-Step Flow Matching</a>
       </h3>
-      <p class="paper-title-zh">C³-Edit：重新审视跨场景、约束与组合的复杂指令引导图像编辑</p>
-      <p class="paper-authors">Peiyuan Zhang, Qiuwei Ren, Xueying Li, Yibo Wang, Wenhui Jin 等 (13 位作者)</p>
+      <p class="paper-title-zh">往返之间：用于少步流匹配的高阶双向一致性</p>
+      <p class="paper-authors">Krishna Srikar Durbha, Shashank Gupta, Alan C. Bovik</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了C³-Edit Bench基准，从场景复杂度、细粒度约束和操作组合三个维度系统刻画图像编辑任务的难度，并据此提出免训练的C³-Edit Agent框架，以提升复杂指令的完整执行能力和非目标内容的保持能力。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者构建了包含1300个任务、覆盖四个难度层级的C³-Edit Bench，采用原子化清单验证指令遵循情况，并结合区域解耦的视觉一致性评估来衡量目标属性保持与非目标一致性。在此基础上提出免训练的C³-Edit Agent，集成多策略探索、可验证渐进式精炼和源像素锚定三种机制。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 对现有编辑方法的广泛评估显示，它们在完整执行指令和保持未指示内容方面存在持续局限，即使表现最好的GPT Image 2也仅完全满足41.38%的极端难度任务。C³-Edit Agent在全部21种评估方法中取得了有竞争力的整体严格指令准确率，并获得最高的非目标一致性（31.50 dB PSNR、0.9046 SSIM）。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出JBiFM，通过引入单一教师强制高阶项来对齐重建状态与真实状态的瞬时速度，从而在少步生成中同时提升重建质量和生成性能。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者首先分析BiFM在重建状态（模型自身步进到达的状态）上缺乏训练的问题，推导零阶和高阶约束以及一阶形式来训练这些状态。通过2D玩具实验发现自强制会损害生成，而将重建状态锚定到真实数据可改善重建并保持生成。据此提出JBiFM，在BiFM基础上增加一个教师强制的高阶项，使重建状态处的瞬时速度与真实状态处的瞬时速度对齐。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256×256上，JBiFM在所有模型规模下均改善重建，在较大规模下改善生成；在SiT-XL/2上4步时SSIM比BiFM高0.169（16.9点）。蒸馏SD3-Medium时，与次优学生模型相比，1步和2步的FID分别降低7.52和4.48，同时在真实图像编辑中最好地保留了背景。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Despite rapid progress in instruction-guided image editing, reliably executing complex edits remains challenging. Existing benchmarks offer only a fragmented view of editing complexity, failing to systematically characterize the factors governing real-world difficulty. To bridge this gap, we present C$^{3}$-Edit Bench, grounded in three complementary dimensions: sCene complexity, fine-grained Constraints, and operation Compositions. It comprises 1,300 carefully curated tasks across four difficulty tiers and combines atomic checklist verification for instruction following with region-decoupled visual consistency assessment for target attribute preservation and non-target consistency. Extensive evaluations of existing editing approaches reveal their persistent limitations in complete instruction execution and uninstructed content preservation; even the top-performing model, GPT Image 2, fully satisfies only 41.38% of Extreme tasks. To address these limitations, we propose C$^{3}$-Edit Agent, a training-free framework integrating multi-strategy exploration, verifiable progressive refinement, and source-pixel anchoring. Across all 21 evaluated approaches, our agent achieves competitive overall strict instruction accuracy and the highest non-target consistency (31.50 dB PSNR, 0.9046 SSIM). Together, our benchmark and agent establish a solid foundation for more comprehensive evaluation and reliable execution of complex image editing.</p>
+        <p>Principled few-step generation frameworks such as MeanFlow learn the average velocity over a time interval, and Bidirectional Flow Matching (BiFM) extends them to inversion by tying the forward and backward average velocities over the same interval. However, we observe that BiFM, like MeanFlow, is trained only at states constructed from ground-truth data (i.e., teacher forcing), whereas inversion queries the model at states reached by its own steps. We derive zeroth- and higher-order constraints to train the model at these reconstructed states, along with their first-order forms. Through 2D toy experiments, we show that self-forcing degrades generation, whereas anchoring the reconstructed state to ground-truth data improves reconstruction while preserving generation. Hence, we propose JBiFM, which extends BiFM with a single teacher-forced higher-order term that aligns the instantaneous velocity at the reconstructed state with that at the true state. On ImageNet $256{\times}256$, JBiFM improves reconstruction at every model scale and generation at larger scales, achieving a 0.169 (16.9-point) higher SSIM than BiFM at 4 steps on SiT-XL/2. When distilling SD3-Medium, JBiFM reduces FID by 7.52 and 4.48 at 1 and 2 steps, respectively, compared to the next-best student, while best preserving the background in real-image editing.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16893" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16893.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">机器学习</span>
-          <span class="paper-id">2612.16783</span>
-        </div>
-        <span class="score-badge">相关性 72/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16783" target="_blank">CARE-OPD: CAlibrated Reward Extrapolation for Multi-Teacher On-Policy Distillation of Flow-Matching Models</a>
-      </h3>
-      <p class="paper-title-zh">CARE-OPD：面向流匹配模型多教师在线策略蒸馏的校准奖励外推</p>
-      <p class="paper-authors">Tiankuo Hou, Zhong Fan, Ronghui Mu, Xiaoyang Wang</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出CARE-OPD方法，通过训练组合学生模型向每个教师的外推目标而非教师本身学习，突破在线策略蒸馏中学生能力受限于教师的上限，实现超越教师模型的多奖励蒸馏。</div>
-        <div class="summary-section"><strong>方法:</strong> 该方法将多奖励在线策略蒸馏的训练损失统一为对流轨迹每步速度残差的不同加权形式，基于此加权族分析构建多奖励OPD的损失函数；同时采用每次 rollout 仅在一个均匀采样的查询点上监督学生，作为密集全步目标的无偏估计以提高训练效率。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在SD3.5-M上使用三个奖励教师模型的实验中，CARE-OPD在不牺牲偏好对齐的情况下于两项结构化任务上超越教师模型，并优于所有OPD基线，创下多奖励在线策略蒸馏的新最优；单点监督将更新吞吐量提升1.45倍，同时保持与密集监督相当的质量。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>On-Policy Distillation (OPD) sidesteps the conflicting gradients of joint multi-reward optimization by replacing it with distillation from several reward-specialized teachers. The resolution, however, is bought with a hard capability ceiling: the student can only inherit what its teachers already achieve. Consequently, the next leap forward in OPD will not come from tighter imitation, but from distillation schemes that let the student move beyond the teachers. To this end, we propose CAlibrated Reward Extrapolation OPD (CARE-OPD), which lifts this ceiling by training the composed student toward a per-teacher extrapolation rather than the teacher itself. For the training loss, we show that the candidate OPD objectives differ only in how they weight the velocity residual at each step of the flow trajectory. Based on the analysis of this weighting family, we formulate the loss function for multi-reward OPD. Finally, to further improve training efficiency, we supervise the student at a single, uniformly drawn query point per rollout, which is an unbiased estimator of the dense, all-step objective. In experiments on SD3.5-M with three reward teacher models, CARE-OPD surpasses the teacher models on both structured tasks without sacrificing preference alignment and outperforms all OPD baselines, setting a new state-of-the-art for multi-reward on-policy distillation. Single-point supervision further improves update throughput by $1.45\times$ while maintaining quality comparable to that of dense supervision.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16783" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16783.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.18933" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.18933.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.16508</span>
+          <span class="paper-id">2612.18686</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16508" target="_blank">Flow Model Post-Training as Representation Distribution Matching</a>
+        <a href="https://arxiv.org/abs/2612.18686" target="_blank">Autonomous Inference-Time Scaling for Multimodal Models</a>
       </h3>
-      <p class="paper-title-zh">将流模型后训练作为表示分布匹配</p>
-      <p class="paper-authors">Lan Feng, Peter Karkus, Maximilian Igl, Yuxiao Chen, Daniel Dauner 等 (12 位作者)</p>
+      <p class="paper-title-zh">多模态模型的自主推理时扩展</p>
+      <p class="paper-authors">Lidia Troeshestova</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出FlowRDM统一框架，将流模型的后训练形式化为特征空间中的表示分布匹配，使高奖励样本无需奖励梯度即可引导模型更新，在视觉生成和具身控制任务中达到或超越现有最优方法。</div>
-        <div class="summary-section"><strong>方法:</strong> FlowRDM将样本匹配到其特征空间中经奖励加权的分布，利用高奖励样本引导更新而无需可微奖励。在具身控制中，它比较同一访问状态下采样的动作。该框架统一了视觉生成与具身控制的后训练过程，不依赖奖励梯度。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在SD3.5-Medium和FLUX.1-dev上，总奖励分别比基座模型提升59.7%和14.1%，并在总奖励及两个未参与训练的奖励模型上超越DiffusionART和DiffusionNFT。仅用模拟视频后训练的Cosmos3-Super和Cosmos3-Nano在Physics-IQ Verified上分别得分67.8和63.7。闭环驾驶中，基策略的每次责任事件行驶距离提升45.5%。从头进行人形运动跟踪时，以少33%的环境步数在全部七种运动上超越FPO++和Gaussian PPO。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种自主推理时扩展框架，使单一多模态模型无需依赖外部模型即可通过闭环自我评估与提示词优化来提升文本到图像生成和指令引导图像编辑的质量。</div>
+        <div class="summary-section"><strong>方法:</strong> 该框架让单个模型利用自身能力生成或编辑图像，随后对结果进行评估，并在闭环中迭代优化提示词。与依赖外部多模态或语言模型的现有方法不同，该方法完全自主运行，降低了计算成本并提高了可及性。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明，该方法在多个基准测试上均能持续提升生成与编辑质量，并为开发有效的多步多模态生成系统提供了实用指导。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Flow models are often post-trained with non-differentiable rewards. Most methods weight samples independently or move a group along one mean direction, ignoring the relations among samples. We propose FlowRDM, a unified framework that formulates flow-model post-training as representation distribution matching (RDM). It matches samples to their reward-weighted distribution in feature space, letting high-reward samples guide updates without reward gradients. In embodied control, it compares actions sampled at the same visited state. Across diverse tasks and base models in visual generation and embodied control, it matches or surpasses state-of-the-art methods. On SD3.5-Medium and FLUX.1-dev, it raises total reward by 59.7% and 14.1% over the respective base models, outperforming DiffusionART and DiffusionNFT on total reward and two reward models excluded from training. Post-trained on simulated videos alone, Cosmos3-Super and Cosmos3-Nano score 67.8 and 63.7 on Physics-IQ Verified. In closed-loop driving, it improves the base policy's distance per at-fault event by 45.5%. In humanoid motion tracking from scratch, it surpasses FPO++ and Gaussian PPO on all seven motions with 33% fewer environment steps.</p>
+        <p>This thesis investigates inference-time scaling for text-to-image generation and instruction-guided image editing. Advances in latent diffusion and autoregressive modeling have produced multimodal large language models (MLLMs) that can interpret, generate, and edit images with a single set of weights. Existing inference-time scaling methods often rely on external multimodal or language models, increasing computational costs and limiting accessibility. We propose an autonomous scaling framework in which a single model uses its own capabilities to generate or edit an image, evaluate the result, and refine the prompt in a closed loop. Experiments show consistent quality improvements across several benchmarks and suggest practical guidelines for developing effective multistep multimodal generation systems.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16508" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16508.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.18686" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.18686.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.16342</span>
+          <span class="paper-id">2612.18495</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.16342" target="_blank">Diverse Style Transfer for Multiple Artists</a>
+        <a href="https://arxiv.org/abs/2612.18495" target="_blank">Don't Disconnect, Just Redirect: Rotation-Based Residual Steering for Multi-Instance Image Editing</a>
       </h3>
-      <p class="paper-title-zh">面向多艺术家的多样化风格迁移</p>
-      <p class="paper-authors">Bin Liu, Wenhui Liu, Yubo Ma, Zhi-Fen He, Bo Li</p>
+      <p class="paper-title-zh">不要断开，只需重定向：面向多实例图像编辑的基于旋转的残差引导</p>
+      <p class="paper-authors">Jing-Cheng Yang, Ling Lo, Jian-Yu Jiang-Lin, Wen-Huang Cheng</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出一个统一框架，既能建模每位艺术家的独特风格，又能为每位艺术家生成多样化的风格化结果，解决了多艺术域处理和个体风格内多样性不足两大局限。</div>
-        <div class="summary-section"><strong>方法:</strong> 方法分为两个阶段：风格提取和风格生成。首先通过监督对比学习跨不同风格提取每位艺术家的判别性风格表示，以应对多域挑战；然后在风格生成阶段，采用以艺术家身份为条件的去噪扩散概率模型学习每位艺术家的风格分布，从而构建准确的风格模型并从其风格空间中采样多样化输出。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 定量和定性实验验证了所提方法的有效性，表明该方法能够有效建模多艺术家风格并生成多样化的风格化结果。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种免训练的框架RoSIE，通过在Transformer块后对残差更新进行基于旋转的引导，在保持跨实例注意力交互的同时实现多实例图像编辑的解耦与保真度提升。</div>
+        <div class="summary-section"><strong>方法:</strong> RoSIE在每次前向传播中，从参考图像、指令和邻近实例token中提取互补的引导信号，分别用于控制源外观、引导目标语义并抑制实例融合。这些目标被组合为对每个token残差更新偏差的单一旋转操作，在保持幅值不变的同时调整其方向。该方法无需训练，直接作用于每个Transformer块后的残差更新。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在多实例编辑基准上的实验表明，RoSIE在实例解耦和编辑保真度方面优于现有方法，且感知质量退化有限，实现了更优的权衡。分析显示，在匹配平均强度下，基于旋转的引导比加性引导具有更好的编辑保真度-质量权衡。同一引导配置还可从FLUX.2 Klein 4B模型直接迁移至更深的9B模型而无需重新调参。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Recent advances in single-reference image stylization have demonstrated remarkable style transfer quality. However, although some studies have attempted to model an artist's style from a collection of works, most existing methods still face two major limitations: the inability to handle multiple artistic domains (i.e., styles from different artists) and a lack of diversity in capturing the variations within an individual artist's style. To address these issues, we introduce a novel unified framework that not only models the distinct style of each artist but also generates diverse stylizations per artist. Our approach comprises two key stages: style extraction and style generation. First, to tackle the multi-domain challenge, we extract discriminative style representations for each artist via supervised contrastive learning across different styles. Then, in the style generation phase, we employ a conditional denoising diffusion probabilistic model to learn the style distribution of each artist conditioned on their identity. This allows us to both build an accurate style model per artist and sample diverse outputs from within each artist's style space. Quantitative and qualitative experiments validate the effectiveness of the proposed method.</p>
+        <p>Multi-instance image editing requires a model to execute several local instructions simultaneously while preventing interference between edits and maintaining visual coherence. Existing methods commonly separate edits through independent denoising branches or attention restrictions, but often produce visually incoherent results with visible seams or artifacts. To address this tension, we propose RoSIE, Rotation-based Steering for Instance Editing, a training-free framework that steers residual updates after each transformer block, preserving cross-instance interactions during attention computation. RoSIE derives complementary steering signals from reference-image, instruction, and neighboring-instance tokens within the same forward pass to control source appearance, guide target semantics, and discourage instance fusion. It combines these objectives into a single rotation of each token's residual-update deviation, adjusting its direction while preserving its magnitude. Experiments on multi-instance editing benchmarks demonstrate improved instance disentanglement and edit fidelity with limited perceptual quality degradation, yielding a more favorable trade-off than existing approaches. Further analyses show that rotation-based steering offers a better edit-fidelity--quality trade-off than additive steering under matched average strength. The same steering configuration also transfers from FLUX.2 Klein 4B to the deeper 9B model without retuning.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.16342" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.16342.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.18495" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.18495.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "2612.18943",
+    "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+    "abstract": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.",
+    "authors": [
+      "Shengming Yin",
+      "Zhening Liu",
+      "Ningyuan Tang",
+      "Zekai Zhang",
+      "Yanran Zhang",
+      "Chenyang Zhu",
+      "Kun Yan",
+      "Xiao Xu",
+      "Jiahao Li",
+      "Kaiyuan Gao",
+      "Yuxiang Chen",
+      "Jie Zhang",
+      "Xiaoyue Chen",
+      "Zikai Zhou",
+      "Lihan Jiang",
+      "Donghao Zhou",
+      "Shuo Cao",
+      "Zihao Liu",
+      "Binxuan Zhao",
+      "Jiahao Wang",
+      "Qihang Ai",
+      "Rui Song",
+      "Yitong Wang",
+      "Zhendong Wang",
+      "Yan Shu",
+      "Zhouyang Li",
+      "Niantong Li",
+      "Weixu Qiao",
+      "Guangzheng Hu",
+      "Hu Wei",
+      "Yanan Wang",
+      "Bing Zhao",
+      "Yunfei Mao",
+      "Siyu Wang",
+      "Hongqing Chen",
+      "Chang Si",
+      "Zhixiang Ruan",
+      "Xing Wang",
+      "Langshi Chen",
+      "Man Yuan",
+      "Deqing Li",
+      "Yujia Wu",
+      "Keyue Jiang",
+      "Xingrui Wang",
+      "Kuan Zhou",
+      "Yu Wu",
+      "Hao Meng",
+      "Xiaofei Sun",
+      "Na Ni",
+      "Zenan Liu",
+      "Tingkun Wen",
+      "Xiaoxiao Xu",
+      "Lin Qu",
+      "Dayiheng Liu",
+      "An Yang",
+      "Fei Zong",
+      "Hongzhu Shi",
+      "Hai Xu",
+      "Wei Wang",
+      "Yichang Zhang",
+      "Jiamang Wang",
+      "Lionel M. Ni",
+      "Heung-Yeung Shum",
+      "Bo Zheng",
+      "Chenfei Wu"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.18943.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.18943",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "Qwen-Image-2.1：通用、快速且强大的开放图像生成基础模型",
+      "core_contribution": "提出Qwen-Image-2.1，一个在单一框架内统一文生图、单图与多图编辑以及透明图像生成的开放基础模型，兼具通用性、快速推理与强性能。",
+      "method": "采用潜在对齐的RGB与RGBA VAE，使在RGB潜在空间训练的模型无需重训即可使用RGBA解码器；提出解耦的RGB-RGBA后训练策略，将栅格中心强化学习与透明度感知持续训练分开进行，并通过同策略蒸馏统一二者能力；设计混合粒度因果注意力，文本token使用token级因果掩码，图像token使用块级因果掩码，使输入图像与编辑指令可预计算为静态KV缓存并在所有去噪步骤中复用。",
+      "findings": "在1024×1024生成并附带八张同分辨率参考图像的设置下，相比全注意力基线实现6.70倍端到端加速；最终模型在LMArena的文生图与单图编辑两项任务中均位列开源模型第一。"
+    }
+  },
+  {
+    "id": "2612.18432",
+    "title": "LedgerSVG: Requirement-Ledger Evaluation for Broad-Coverage SVG Generation and Stateful Editing",
+    "abstract": "Multimodal large language models can generate Scalable Vector Graphics (SVG) from text or images and edit existing designs. In real design work, however, each new instruction must be applied without breaking the existing design or the requests made before it. Current SVG benchmarks focus on icons and single-turn tasks, and their similarity metrics and holistic scores can obscure unmet requirements. It therefore remains unclear whether models can satisfy new requests while preserving earlier ones. To fill this gap, we present LedgerSVG, a benchmark of 168 source designs from six families and 600 test tasks with 2,840 atomic goals over five task cells, including sequential editing on the model's own outputs. Scoring follows a requirement ledger that accepts a submission only when it meets every current goal and keeps every previously met requirement still in force. For affordable evaluation, we distill our human-validated teacher judge into a 4B student for single-request tasks. Across 20 methods, we find that even the strongest frontier models fail a large share of requests, open-weight models up to 31B parameters lag far behind, and few sequential-editing trajectories pass every step. Moreover, self-revision often breaks already accepted drafts. As a proof of concept, we use the student as the reward for reinforcement learning under teacher audits, which yields a small gain on Qwen3.8-27B. By constructing this requirement-grounded benchmark, we provide a testbed for evaluating and improving how SVG models follow instructions while preserving existing designs. Code, data, and the 4B student judge will be released upon acceptance.",
+    "authors": [
+      "Minrui Huang",
+      "Miuyi Chan",
+      "Jiaxin Li",
+      "Zhimeng Zhang",
+      "Haiyang Sun",
+      "Wenyou Yi",
+      "Hao Chen",
+      "Zhou Zhao"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.18432.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.18432",
+    "primary_category": "cs.AI",
+    "score": 88,
+    "summary": {
+      "title_zh": "LedgerSVG：面向广覆盖SVG生成与状态化编辑的需求账本评估",
+      "core_contribution": "提出了LedgerSVG基准，通过需求账本式评分严格检验模型在满足新指令的同时是否保持既有设计及先前已满足的需求，填补了现有SVG基准仅关注图标和单轮任务、无法评估需求保持能力的空白。",
+      "method": "构建了包含来自六个设计家族的168个源设计和600个测试任务的基准，涵盖五个任务单元共2840个原子目标，包括对模型自身输出的顺序编辑。评分采用需求账本机制，仅当提交同时满足当前所有目标且保持所有先前已满足需求时才判定通过。为降低评估成本，将经人工验证的教师评判模型蒸馏为4B学生模型用于单请求任务评估。",
+      "findings": "在20种方法的评测中，即使最强的前沿模型也有大量请求未能通过，参数量不超过31B的开源权重模型远远落后，且很少有顺序编辑轨迹能通过每一步。此外，自我修订经常破坏已通过的草稿。作为概念验证，使用该学生模型作为强化学习奖励并在教师审核下对Qwen3.8-27B进行训练，取得了小幅提升。"
+    }
+  },
+  {
+    "id": "2612.18933",
+    "title": "There and Back Again: Higher-Order Bidirectional Consistency for Few-Step Flow Matching",
+    "abstract": "Principled few-step generation frameworks such as MeanFlow learn the average velocity over a time interval, and Bidirectional Flow Matching (BiFM) extends them to inversion by tying the forward and backward average velocities over the same interval. However, we observe that BiFM, like MeanFlow, is trained only at states constructed from ground-truth data (i.e., teacher forcing), whereas inversion queries the model at states reached by its own steps. We derive zeroth- and higher-order constraints to train the model at these reconstructed states, along with their first-order forms. Through 2D toy experiments, we show that self-forcing degrades generation, whereas anchoring the reconstructed state to ground-truth data improves reconstruction while preserving generation. Hence, we propose JBiFM, which extends BiFM with a single teacher-forced higher-order term that aligns the instantaneous velocity at the reconstructed state with that at the true state. On ImageNet $256{\\times}256$, JBiFM improves reconstruction at every model scale and generation at larger scales, achieving a 0.169 (16.9-point) higher SSIM than BiFM at 4 steps on SiT-XL/2. When distilling SD3-Medium, JBiFM reduces FID by 7.52 and 4.48 at 1 and 2 steps, respectively, compared to the next-best student, while best preserving the background in real-image editing.",
+    "authors": [
+      "Krishna Srikar Durbha",
+      "Shashank Gupta",
+      "Alan C. Bovik"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.18933.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.18933",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "往返之间：用于少步流匹配的高阶双向一致性",
+      "core_contribution": "论文提出JBiFM，通过引入单一教师强制高阶项来对齐重建状态与真实状态的瞬时速度，从而在少步生成中同时提升重建质量和生成性能。",
+      "method": "作者首先分析BiFM在重建状态（模型自身步进到达的状态）上缺乏训练的问题，推导零阶和高阶约束以及一阶形式来训练这些状态。通过2D玩具实验发现自强制会损害生成，而将重建状态锚定到真实数据可改善重建并保持生成。据此提出JBiFM，在BiFM基础上增加一个教师强制的高阶项，使重建状态处的瞬时速度与真实状态处的瞬时速度对齐。",
+      "findings": "在ImageNet 256×256上，JBiFM在所有模型规模下均改善重建，在较大规模下改善生成；在SiT-XL/2上4步时SSIM比BiFM高0.169（16.9点）。蒸馏SD3-Medium时，与次优学生模型相比，1步和2步的FID分别降低7.52和4.48，同时在真实图像编辑中最好地保留了背景。"
+    }
+  },
+  {
+    "id": "2612.18686",
+    "title": "Autonomous Inference-Time Scaling for Multimodal Models",
+    "abstract": "This thesis investigates inference-time scaling for text-to-image generation and instruction-guided image editing. Advances in latent diffusion and autoregressive modeling have produced multimodal large language models (MLLMs) that can interpret, generate, and edit images with a single set of weights. Existing inference-time scaling methods often rely on external multimodal or language models, increasing computational costs and limiting accessibility. We propose an autonomous scaling framework in which a single model uses its own capabilities to generate or edit an image, evaluate the result, and refine the prompt in a closed loop. Experiments show consistent quality improvements across several benchmarks and suggest practical guidelines for developing effective multistep multimodal generation systems.",
+    "authors": [
+      "Lidia Troeshestova"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.18686.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.18686",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "多模态模型的自主推理时扩展",
+      "core_contribution": "提出了一种自主推理时扩展框架，使单一多模态模型无需依赖外部模型即可通过闭环自我评估与提示词优化来提升文本到图像生成和指令引导图像编辑的质量。",
+      "method": "该框架让单个模型利用自身能力生成或编辑图像，随后对结果进行评估，并在闭环中迭代优化提示词。与依赖外部多模态或语言模型的现有方法不同，该方法完全自主运行，降低了计算成本并提高了可及性。",
+      "findings": "实验表明，该方法在多个基准测试上均能持续提升生成与编辑质量，并为开发有效的多步多模态生成系统提供了实用指导。"
+    }
+  },
+  {
+    "id": "2612.18495",
+    "title": "Don't Disconnect, Just Redirect: Rotation-Based Residual Steering for Multi-Instance Image Editing",
+    "abstract": "Multi-instance image editing requires a model to execute several local instructions simultaneously while preventing interference between edits and maintaining visual coherence. Existing methods commonly separate edits through independent denoising branches or attention restrictions, but often produce visually incoherent results with visible seams or artifacts. To address this tension, we propose RoSIE, Rotation-based Steering for Instance Editing, a training-free framework that steers residual updates after each transformer block, preserving cross-instance interactions during attention computation. RoSIE derives complementary steering signals from reference-image, instruction, and neighboring-instance tokens within the same forward pass to control source appearance, guide target semantics, and discourage instance fusion. It combines these objectives into a single rotation of each token's residual-update deviation, adjusting its direction while preserving its magnitude. Experiments on multi-instance editing benchmarks demonstrate improved instance disentanglement and edit fidelity with limited perceptual quality degradation, yielding a more favorable trade-off than existing approaches. Further analyses show that rotation-based steering offers a better edit-fidelity--quality trade-off than additive steering under matched average strength. The same steering configuration also transfers from FLUX.2 Klein 4B to the deeper 9B model without retuning.",
+    "authors": [
+      "Jing-Cheng Yang",
+      "Ling Lo",
+      "Jian-Yu Jiang-Lin",
+      "Wen-Huang Cheng"
+    ],
+    "published": "2026-12-11",
+    "updated": "2026-12-11",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.18495.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.18495",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "不要断开，只需重定向：面向多实例图像编辑的基于旋转的残差引导",
+      "core_contribution": "提出了一种免训练的框架RoSIE，通过在Transformer块后对残差更新进行基于旋转的引导，在保持跨实例注意力交互的同时实现多实例图像编辑的解耦与保真度提升。",
+      "method": "RoSIE在每次前向传播中，从参考图像、指令和邻近实例token中提取互补的引导信号，分别用于控制源外观、引导目标语义并抑制实例融合。这些目标被组合为对每个token残差更新偏差的单一旋转操作，在保持幅值不变的同时调整其方向。该方法无需训练，直接作用于每个Transformer块后的残差更新。",
+      "findings": "在多实例编辑基准上的实验表明，RoSIE在实例解耦和编辑保真度方面优于现有方法，且感知质量退化有限，实现了更优的权衡。分析显示，在匹配平均强度下，基于旋转的引导比加性引导具有更好的编辑保真度-质量权衡。同一引导配置还可从FLUX.2 Klein 4B模型直接迁移至更深的9B模型而无需重新调参。"
+    }
+  }
+]
