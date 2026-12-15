@@ -1,0 +1,140 @@
+[
+  {
+    "id": "2612.20557",
+    "title": "Steer, Don't Retrain: Test-Time Aesthetic Refinement of Frozen Vision-Language Layout Generators",
+    "abstract": "Large vision-language models (VLMs) have emerged as powerful graphic layout generators, yet they frequently produce unpresentable designs with failures including misalignment, content overlap, and disproportionate aspect ratios. We introduce TesTAR (Test-Time Aesthetic Refinement), a lightweight optimisation framework that steers a frozen pre-trained layout generator toward higher-quality outputs purely by modifying its input representation. At the core of TesTAR is JADE (Judge for Aesthetic Design Evaluation), a specialized aesthetic scoring model that provides guidance during inference. Specifically, TesTAR injects directional noise into a targeted set of visual canvas patches and optimizes this perturbation via policy gradients derived from JADE's evaluation of intermediate visual renders. This optimization loop refines the generated layouts without updating a single parameter of the underlying generator. Across Crello, CGL, and WebUI benchmarks, TesTAR consistently outperforms state-of-the-art layout generation baselines in win-rate across multiple backbone models as judged by frontier VLMs along with JADE. Furthermore, controlled human evaluations demonstrate that JADE possesses a nuanced understanding of design aesthetics, outperforming proprietary multimodal models and serving as an effective reward signal for steering diverse VLMs.",
+    "authors": [
+      "Chirag Sehgal",
+      "Nikitha SR",
+      "Aradhya Neeraj Mathur",
+      "Mayur Hemani",
+      "Mausoom Sarkar"
+    ],
+    "published": "2026-12-13",
+    "updated": "2026-12-13",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.20557.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.20557",
+    "primary_category": "cs.CV",
+    "score": 92,
+    "summary": {
+      "title_zh": "引导而非重训：冻结视觉-语言布局生成器的测试时美学精炼",
+      "core_contribution": "提出TesTAR框架，在不更新生成器任何参数的情况下，仅通过修改输入表示来引导冻结的预训练布局生成器产生更高质量的布局；并引入JADE美学评分模型作为推理时的引导信号。",
+      "method": "TesTAR向目标视觉画布块注入方向性噪声，并利用JADE对中间视觉渲染结果的评估通过策略梯度优化该扰动。该优化循环在不更新底层生成器参数的前提下精炼生成布局。JADE作为专用美学评分模型，在推理过程中提供引导。",
+      "findings": "在Crello、CGL和WebUI基准上，TesTAR在多个骨干模型上均以胜率一致超越最先进的布局生成基线（由前沿VLMs和JADE评判）。受控人类评估表明，JADE对设计美学具有细致理解，优于专有多模态模型，可作为引导多种VLMs的有效奖励信号。"
+    }
+  },
+  {
+    "id": "2612.21794",
+    "title": "CelVec: Generating Vector Illustrations with Coupled Strokes and Regions",
+    "abstract": "Vector graphics generation aims to create scalable and editable graphics from text descriptions or reference images. In many illustrations, strokes define contours and details, while flat color regions convey shape and color. Despite these distinct roles, existing methods often represent both using filled shapes, matching the target appearance but failing to preserve coherent strokes and complete color regions for editing. To address this limitation, we present CelVec, a vector generation framework built on a Coupled Line-Color Graph (CLCG). CLCG connects strokes and filled regions through three geometric relationships: contour sharing, endpoint binding, and region containment. CelVec constructs the graph from coarse to fine and jointly optimizes strokes and filled regions through differentiable rendering while preserving their geometric relationships. Experiments on simple graphics and complex illustrations demonstrate that CelVec produces visually faithful results with compact vector structures and supports region recoloring, stroke restyling, and coupled stroke-region deformation.",
+    "authors": [
+      "Xingyue Lin",
+      "Shuai Peng",
+      "Linchuan Gan",
+      "Jin Jiang",
+      "Liangcai Gao"
+    ],
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "categories": [
+      "cs.GR",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.21794.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.21794",
+    "primary_category": "cs.GR",
+    "score": 88,
+    "summary": {
+      "title_zh": "CelVec：生成具有耦合描边与区域的矢量插画",
+      "core_contribution": "提出CelVec矢量生成框架，通过耦合线-色图（CLCG）显式建模描边与填充区域之间的几何关系，生成既视觉忠实又便于编辑的矢量插画。",
+      "method": "构建耦合线-色图（CLCG），通过轮廓共享、端点绑定和区域包含三种几何关系连接描边与填充区域；采用由粗到细的策略构建该图，并利用可微渲染联合优化描边与填充区域，同时保持它们之间的几何关系。",
+      "findings": "在简单图形和复杂插画上的实验表明，CelVec能生成视觉忠实、矢量结构紧凑的结果，并支持区域重新着色、描边风格重设以及描边-区域耦合变形等编辑操作。"
+    }
+  },
+  {
+    "id": "2612.21156",
+    "title": "TransFont: Learning Transparent Typography from a Single Example with Controllable Boundary Stylization",
+    "abstract": "Existing artistic typography generation methods are primarily designed for RGB image synthesis, overlooking transparency and thus limiting their applicability in real-world graphic design. Without an alpha channel, the generated results cannot be seamlessly composited onto arbitrary backgrounds or faithfully represent semi-transparent artistic materials, such as bubbles, liquids, and flames. However, this task remains challenging due to the extreme scarcity of high-quality RGBA assets, the difficulty of jointly generating appearance and transparency aligned with arbitrary shapes, and the need to model expressive yet controllable boundary variations. To address these challenges, we propose TransFont, a novel framework for learning transparent typography from a single example with controllable boundary stylization. Specifically, we first introduce a single-exemplar data expansion pipeline that automatically constructs style-consistent RGBA training samples from a single transparent asset, enabling style learning under extremely limited data availability. We then develop a unified appearance-transparency generation framework that jointly models RGB appearance and alpha transparency within a unified latent representation, producing structurally aligned RGBA outputs conditioned on arbitrary shape masks. Furthermore, we introduce a controllable boundary deformation scheme equipped with a Boundary Stylization Guidance (BSG) mechanism, which learns material-aware boundary variations and enables continuous control over boundary stylization strength. Extensive experiments demonstrate that TransFont effectively learns reusable transparent typography styles from a single RGBA material, generating high-quality and style-consistent RGBA assets with flexible control over boundary deformation.",
+    "authors": [
+      "Wuyang Luo",
+      "Yiwei Qu",
+      "Su Yang"
+    ],
+    "published": "2026-12-13",
+    "updated": "2026-12-13",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.21156.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.21156",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "TransFont：从单一样例学习具有可控边界风格化的透明字体排版",
+      "core_contribution": "提出TransFont框架，首次实现从单个RGBA样例学习可复用的透明艺术字体风格，并支持对边界风格化强度的连续控制，生成结构对齐的高质量RGBA资产。",
+      "method": "首先设计单样例数据扩展流程，从单个透明资产自动构建风格一致的RGBA训练样本；然后构建统一的外观-透明度生成框架，在统一潜在表示中联合建模RGB外观与alpha透明度，以任意形状掩码为条件生成结构对齐的RGBA输出；最后引入可控边界变形方案及边界风格化引导（BSG）机制，学习材质感知的边界变化并实现边界风格化强度的连续控制。",
+      "findings": "大量实验表明，TransFont能够从单个RGBA材质中有效学习可复用的透明字体风格，生成高质量且风格一致的RGBA资产，并可灵活控制边界变形。"
+    }
+  },
+  {
+    "id": "2612.20683",
+    "title": "HALO: Holistic Amodal Layered Vectorization for Editable SVGs",
+    "abstract": "Image vectorization converts raster images into scalable vector graphics, yet reproducing an image's appearance by itself does not ensure meaningful editing. Most methods vectorize only visible regions, leaving objects fragmented by occlusion: moving or deleting one exposes holes and broken shapes. Recent layer-peeling approaches recover hidden content by progressively removing foreground layers. We instead take a holistic view and introduce holistic amodal layered vectorization, which reconstructs the entire scene as a coherent set of complete, semantic objects with consistent stacking, and present HALO, a framework that realizes it. HALO decomposes the image into semantic objects and their internal parts, and organizes them in a scene-level occlusion graph inferred from depth and semantic cues. Guided by this graph, we cast amodal completion as in-context visual prompting: each object is completed independently by a generative model conditioned on the scene, its direct occluders, and its visible extent, so that the reconstruction of one object does not depend on that of others. The completed objects are then assembled in a globally consistent drawing order and converted into compact vector paths. Our experiments show that HALO outperforms state-of-the-art layered vectorization methods in amodal completion accuracy, and layer-ordering correctness, with the largest gains on scenes with many overlapping objects, and enables objects to be freely removed.",
+    "authors": [
+      "Jianhuang He",
+      "Min Lu",
+      "Yuanfeng He",
+      "Zheng Gu",
+      "Zhida Sun",
+      "Daniel Cohen-Or",
+      "Hui Huang"
+    ],
+    "published": "2026-12-13",
+    "updated": "2026-12-13",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.20683.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.20683",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "HALO：面向可编辑SVG的整体非模态分层矢量化",
+      "core_contribution": "论文提出整体非模态分层矢量化任务，将场景重建为一组完整、语义一致且堆叠顺序一致的对象，并给出HALO框架实现该目标，使矢量化结果不仅外观还原，还支持有意义的对象级编辑。",
+      "method": "HALO先将图像分解为语义对象及其内部部件，并基于深度和语义线索推断场景级遮挡图。随后以该图为引导，将非模态补全建模为上下文视觉提示：生成模型以场景、直接遮挡物和可见范围为条件，独立补全每个对象，避免对象间重建相互依赖。补全后的对象按全局一致的绘制顺序组装，并转换为紧凑的矢量路径。",
+      "findings": "实验表明，HALO在非模态补全准确性和图层排序正确性上优于现有分层矢量化方法，在包含大量重叠对象的场景中提升最大，并支持自由移除对象而不产生空洞或破碎形状。"
+    }
+  },
+  {
+    "id": "2612.22765",
+    "title": "Procedural VFX Generation with AI Agents",
+    "abstract": "Professional visual effects (VFX) are authored as layered, procedural projects whose components, parameters, and timelines remain editable. Existing generative approaches instead synthesize flattened videos, limiting fine-grained control, reuse, and integration into authoring workflows. We introduce VFXGen, an agentic framework that generates editable 2D and 3D VFX directly as executable Adobe After Effects projects. VFXGen exposes projects through a structured JSON representation and decomposes generation into two stages: a Planner converts a text prompt and reference image into a compositional plan, and an Executor realizes the plan as operations and parameters that reconstruct a valid project. With the same base model, this structured-file interface reduces token consumption by about 90% and project complexity by 70 to 84% compared with GUI- or MCP-based interaction. Since high-quality artist-authored After Effects projects are scarce, we further introduce a hybrid training strategy that learns temporal and spatial structure from Unreal Engine assets, VFX composition from online tutorials, and executable operations and parameters from After Effects projects. We also establish, to our knowledge, the first benchmark for procedural VFX generation, comprising 120 film-compositing and 80 game-style cases, each pairing a text prompt with a reference image. After fine-tuning, VFXGen achieves the highest video-quality score among the compared agents and a 47.8% top-1 user preference, matching or surpassing strong general-purpose coding agents while retaining full editability. These results establish structured project generation as a practical alternative to flattened VFX synthesis.",
+    "authors": [
+      "Yuekun Dai",
+      "Weifeng Chen",
+      "Yijun Li",
+      "Xinyu Gong",
+      "Dong Liu",
+      "Shangchen Zhou",
+      "Chen Change Loy"
+    ],
+    "published": "2026-12-14",
+    "updated": "2026-12-14",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.22765.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.22765",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "基于AI智能体的程序化视觉特效生成",
+      "core_contribution": "提出VFXGen智能体框架，可直接生成可编辑的Adobe After Effects项目文件（而非扁平化视频），实现细粒度控制、复用与工作流集成，并建立了首个程序化VFX生成基准。",
+      "method": "VFXGen通过结构化JSON表示暴露项目，将生成分解为两个阶段：规划器（Planner）将文本提示和参考图像转化为构图计划，执行器（Executor）将计划实现为操作和参数以重建有效项目。采用混合训练策略，从Unreal Engine资产学习时空结构、从在线教程学习VFX构图、从After Effects项目学习可执行操作与参数。",
+      "findings": "与基于GUI或MCP的交互相比，结构化文件接口将token消耗降低约90%，项目复杂度降低70%至84%。微调后，VFXGen在对比智能体中获得最高视频质量分数和47.8%的top-1用户偏好，匹配或超越强通用编码智能体，同时保留完全可编辑性。"
+    }
+  }
+]

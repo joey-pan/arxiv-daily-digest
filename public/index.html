@@ -225,8 +225,8 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-14</p>
-        <p class="stats">共 5 篇论文 | 人工智能: 1 | 计算机视觉: 4</p>
+        <p class="date">📅 2026-12-15</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | 图形学: 1</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
     
@@ -236,30 +236,62 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.18943</span>
+          <span class="paper-id">2612.20557</span>
+        </div>
+        <span class="score-badge">相关性 92/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.20557" target="_blank">Steer, Don't Retrain: Test-Time Aesthetic Refinement of Frozen Vision-Language Layout Generators</a>
+      </h3>
+      <p class="paper-title-zh">引导而非重训：冻结视觉-语言布局生成器的测试时美学精炼</p>
+      <p class="paper-authors">Chirag Sehgal, Nikitha SR, Aradhya Neeraj Mathur, Mayur Hemani, Mausoom Sarkar</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出TesTAR框架，在不更新生成器任何参数的情况下，仅通过修改输入表示来引导冻结的预训练布局生成器产生更高质量的布局；并引入JADE美学评分模型作为推理时的引导信号。</div>
+        <div class="summary-section"><strong>方法:</strong> TesTAR向目标视觉画布块注入方向性噪声，并利用JADE对中间视觉渲染结果的评估通过策略梯度优化该扰动。该优化循环在不更新底层生成器参数的前提下精炼生成布局。JADE作为专用美学评分模型，在推理过程中提供引导。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在Crello、CGL和WebUI基准上，TesTAR在多个骨干模型上均以胜率一致超越最先进的布局生成基线（由前沿VLMs和JADE评判）。受控人类评估表明，JADE对设计美学具有细致理解，优于专有多模态模型，可作为引导多种VLMs的有效奖励信号。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Large vision-language models (VLMs) have emerged as powerful graphic layout generators, yet they frequently produce unpresentable designs with failures including misalignment, content overlap, and disproportionate aspect ratios. We introduce TesTAR (Test-Time Aesthetic Refinement), a lightweight optimisation framework that steers a frozen pre-trained layout generator toward higher-quality outputs purely by modifying its input representation. At the core of TesTAR is JADE (Judge for Aesthetic Design Evaluation), a specialized aesthetic scoring model that provides guidance during inference. Specifically, TesTAR injects directional noise into a targeted set of visual canvas patches and optimizes this perturbation via policy gradients derived from JADE's evaluation of intermediate visual renders. This optimization loop refines the generated layouts without updating a single parameter of the underlying generator. Across Crello, CGL, and WebUI benchmarks, TesTAR consistently outperforms state-of-the-art layout generation baselines in win-rate across multiple backbone models as judged by frontier VLMs along with JADE. Furthermore, controlled human evaluations demonstrate that JADE possesses a nuanced understanding of design aesthetics, outperforming proprietary multimodal models and serving as an effective reward signal for steering diverse VLMs.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.20557" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.20557.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">图形学</span>
+          <span class="paper-id">2612.21794</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.18943" target="_blank">Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model</a>
+        <a href="https://arxiv.org/abs/2612.21794" target="_blank">CelVec: Generating Vector Illustrations with Coupled Strokes and Regions</a>
       </h3>
-      <p class="paper-title-zh">Qwen-Image-2.1：通用、快速且强大的开放图像生成基础模型</p>
-      <p class="paper-authors">Shengming Yin, Zhening Liu, Ningyuan Tang, Zekai Zhang, Yanran Zhang 等 (65 位作者)</p>
+      <p class="paper-title-zh">CelVec：生成具有耦合描边与区域的矢量插画</p>
+      <p class="paper-authors">Xingyue Lin, Shuai Peng, Linchuan Gan, Jin Jiang, Liangcai Gao</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出Qwen-Image-2.1，一个在单一框架内统一文生图、单图与多图编辑以及透明图像生成的开放基础模型，兼具通用性、快速推理与强性能。</div>
-        <div class="summary-section"><strong>方法:</strong> 采用潜在对齐的RGB与RGBA VAE，使在RGB潜在空间训练的模型无需重训即可使用RGBA解码器；提出解耦的RGB-RGBA后训练策略，将栅格中心强化学习与透明度感知持续训练分开进行，并通过同策略蒸馏统一二者能力；设计混合粒度因果注意力，文本token使用token级因果掩码，图像token使用块级因果掩码，使输入图像与编辑指令可预计算为静态KV缓存并在所有去噪步骤中复用。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在1024×1024生成并附带八张同分辨率参考图像的设置下，相比全注意力基线实现6.70倍端到端加速；最终模型在LMArena的文生图与单图编辑两项任务中均位列开源模型第一。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出CelVec矢量生成框架，通过耦合线-色图（CLCG）显式建模描边与填充区域之间的几何关系，生成既视觉忠实又便于编辑的矢量插画。</div>
+        <div class="summary-section"><strong>方法:</strong> 构建耦合线-色图（CLCG），通过轮廓共享、端点绑定和区域包含三种几何关系连接描边与填充区域；采用由粗到细的策略构建该图，并利用可微渲染联合优化描边与填充区域，同时保持它们之间的几何关系。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在简单图形和复杂插画上的实验表明，CelVec能生成视觉忠实、矢量结构紧凑的结果，并支持区域重新着色、描边风格重设以及描边-区域耦合变形等编辑操作。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.</p>
+        <p>Vector graphics generation aims to create scalable and editable graphics from text descriptions or reference images. In many illustrations, strokes define contours and details, while flat color regions convey shape and color. Despite these distinct roles, existing methods often represent both using filled shapes, matching the target appearance but failing to preserve coherent strokes and complete color regions for editing. To address this limitation, we present CelVec, a vector generation framework built on a Coupled Line-Color Graph (CLCG). CLCG connects strokes and filled regions through three geometric relationships: contour sharing, endpoint binding, and region containment. CelVec constructs the graph from coarse to fine and jointly optimizes strokes and filled regions through differentiable rendering while preserving their geometric relationships. Experiments on simple graphics and complex illustrations demonstrate that CelVec produces visually faithful results with compact vector structures and supports region recoloring, stroke restyling, and coupled stroke-region deformation.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.18943" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.18943.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.21794" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.21794.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -267,31 +299,31 @@
     <article class="paper-card">
       <div class="paper-header">
         <div class="left-header">
-          <span class="category-badge">人工智能</span>
-          <span class="paper-id">2612.18432</span>
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.21156</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.18432" target="_blank">LedgerSVG: Requirement-Ledger Evaluation for Broad-Coverage SVG Generation and Stateful Editing</a>
+        <a href="https://arxiv.org/abs/2612.21156" target="_blank">TransFont: Learning Transparent Typography from a Single Example with Controllable Boundary Stylization</a>
       </h3>
-      <p class="paper-title-zh">LedgerSVG：面向广覆盖SVG生成与状态化编辑的需求账本评估</p>
-      <p class="paper-authors">Minrui Huang, Miuyi Chan, Jiaxin Li, Zhimeng Zhang, Haiyang Sun 等 (8 位作者)</p>
+      <p class="paper-title-zh">TransFont：从单一样例学习具有可控边界风格化的透明字体排版</p>
+      <p class="paper-authors">Wuyang Luo, Yiwei Qu, Su Yang</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出了LedgerSVG基准，通过需求账本式评分严格检验模型在满足新指令的同时是否保持既有设计及先前已满足的需求，填补了现有SVG基准仅关注图标和单轮任务、无法评估需求保持能力的空白。</div>
-        <div class="summary-section"><strong>方法:</strong> 构建了包含来自六个设计家族的168个源设计和600个测试任务的基准，涵盖五个任务单元共2840个原子目标，包括对模型自身输出的顺序编辑。评分采用需求账本机制，仅当提交同时满足当前所有目标且保持所有先前已满足需求时才判定通过。为降低评估成本，将经人工验证的教师评判模型蒸馏为4B学生模型用于单请求任务评估。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在20种方法的评测中，即使最强的前沿模型也有大量请求未能通过，参数量不超过31B的开源权重模型远远落后，且很少有顺序编辑轨迹能通过每一步。此外，自我修订经常破坏已通过的草稿。作为概念验证，使用该学生模型作为强化学习奖励并在教师审核下对Qwen3.8-27B进行训练，取得了小幅提升。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出TransFont框架，首次实现从单个RGBA样例学习可复用的透明艺术字体风格，并支持对边界风格化强度的连续控制，生成结构对齐的高质量RGBA资产。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先设计单样例数据扩展流程，从单个透明资产自动构建风格一致的RGBA训练样本；然后构建统一的外观-透明度生成框架，在统一潜在表示中联合建模RGB外观与alpha透明度，以任意形状掩码为条件生成结构对齐的RGBA输出；最后引入可控边界变形方案及边界风格化引导（BSG）机制，学习材质感知的边界变化并实现边界风格化强度的连续控制。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 大量实验表明，TransFont能够从单个RGBA材质中有效学习可复用的透明字体风格，生成高质量且风格一致的RGBA资产，并可灵活控制边界变形。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Multimodal large language models can generate Scalable Vector Graphics (SVG) from text or images and edit existing designs. In real design work, however, each new instruction must be applied without breaking the existing design or the requests made before it. Current SVG benchmarks focus on icons and single-turn tasks, and their similarity metrics and holistic scores can obscure unmet requirements. It therefore remains unclear whether models can satisfy new requests while preserving earlier ones. To fill this gap, we present LedgerSVG, a benchmark of 168 source designs from six families and 600 test tasks with 2,840 atomic goals over five task cells, including sequential editing on the model's own outputs. Scoring follows a requirement ledger that accepts a submission only when it meets every current goal and keeps every previously met requirement still in force. For affordable evaluation, we distill our human-validated teacher judge into a 4B student for single-request tasks. Across 20 methods, we find that even the strongest frontier models fail a large share of requests, open-weight models up to 31B parameters lag far behind, and few sequential-editing trajectories pass every step. Moreover, self-revision often breaks already accepted drafts. As a proof of concept, we use the student as the reward for reinforcement learning under teacher audits, which yields a small gain on Qwen3.8-27B. By constructing this requirement-grounded benchmark, we provide a testbed for evaluating and improving how SVG models follow instructions while preserving existing designs. Code, data, and the 4B student judge will be released upon acceptance.</p>
+        <p>Existing artistic typography generation methods are primarily designed for RGB image synthesis, overlooking transparency and thus limiting their applicability in real-world graphic design. Without an alpha channel, the generated results cannot be seamlessly composited onto arbitrary backgrounds or faithfully represent semi-transparent artistic materials, such as bubbles, liquids, and flames. However, this task remains challenging due to the extreme scarcity of high-quality RGBA assets, the difficulty of jointly generating appearance and transparency aligned with arbitrary shapes, and the need to model expressive yet controllable boundary variations. To address these challenges, we propose TransFont, a novel framework for learning transparent typography from a single example with controllable boundary stylization. Specifically, we first introduce a single-exemplar data expansion pipeline that automatically constructs style-consistent RGBA training samples from a single transparent asset, enabling style learning under extremely limited data availability. We then develop a unified appearance-transparency generation framework that jointly models RGB appearance and alpha transparency within a unified latent representation, producing structurally aligned RGBA outputs conditioned on arbitrary shape masks. Furthermore, we introduce a controllable boundary deformation scheme equipped with a Boundary Stylization Guidance (BSG) mechanism, which learns material-aware boundary variations and enables continuous control over boundary stylization strength. Extensive experiments demonstrate that TransFont effectively learns reusable transparent typography styles from a single RGBA material, generating high-quality and style-consistent RGBA assets with flexible control over boundary deformation.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.18432" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.18432.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.21156" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.21156.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -300,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.18933</span>
+          <span class="paper-id">2612.20683</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.18933" target="_blank">There and Back Again: Higher-Order Bidirectional Consistency for Few-Step Flow Matching</a>
+        <a href="https://arxiv.org/abs/2612.20683" target="_blank">HALO: Holistic Amodal Layered Vectorization for Editable SVGs</a>
       </h3>
-      <p class="paper-title-zh">往返之间：用于少步流匹配的高阶双向一致性</p>
-      <p class="paper-authors">Krishna Srikar Durbha, Shashank Gupta, Alan C. Bovik</p>
+      <p class="paper-title-zh">HALO：面向可编辑SVG的整体非模态分层矢量化</p>
+      <p class="paper-authors">Jianhuang He, Min Lu, Yuanfeng He, Zheng Gu, Zhida Sun 等 (7 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出JBiFM，通过引入单一教师强制高阶项来对齐重建状态与真实状态的瞬时速度，从而在少步生成中同时提升重建质量和生成性能。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者首先分析BiFM在重建状态（模型自身步进到达的状态）上缺乏训练的问题，推导零阶和高阶约束以及一阶形式来训练这些状态。通过2D玩具实验发现自强制会损害生成，而将重建状态锚定到真实数据可改善重建并保持生成。据此提出JBiFM，在BiFM基础上增加一个教师强制的高阶项，使重建状态处的瞬时速度与真实状态处的瞬时速度对齐。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256×256上，JBiFM在所有模型规模下均改善重建，在较大规模下改善生成；在SiT-XL/2上4步时SSIM比BiFM高0.169（16.9点）。蒸馏SD3-Medium时，与次优学生模型相比，1步和2步的FID分别降低7.52和4.48，同时在真实图像编辑中最好地保留了背景。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出整体非模态分层矢量化任务，将场景重建为一组完整、语义一致且堆叠顺序一致的对象，并给出HALO框架实现该目标，使矢量化结果不仅外观还原，还支持有意义的对象级编辑。</div>
+        <div class="summary-section"><strong>方法:</strong> HALO先将图像分解为语义对象及其内部部件，并基于深度和语义线索推断场景级遮挡图。随后以该图为引导，将非模态补全建模为上下文视觉提示：生成模型以场景、直接遮挡物和可见范围为条件，独立补全每个对象，避免对象间重建相互依赖。补全后的对象按全局一致的绘制顺序组装，并转换为紧凑的矢量路径。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明，HALO在非模态补全准确性和图层排序正确性上优于现有分层矢量化方法，在包含大量重叠对象的场景中提升最大，并支持自由移除对象而不产生空洞或破碎形状。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Principled few-step generation frameworks such as MeanFlow learn the average velocity over a time interval, and Bidirectional Flow Matching (BiFM) extends them to inversion by tying the forward and backward average velocities over the same interval. However, we observe that BiFM, like MeanFlow, is trained only at states constructed from ground-truth data (i.e., teacher forcing), whereas inversion queries the model at states reached by its own steps. We derive zeroth- and higher-order constraints to train the model at these reconstructed states, along with their first-order forms. Through 2D toy experiments, we show that self-forcing degrades generation, whereas anchoring the reconstructed state to ground-truth data improves reconstruction while preserving generation. Hence, we propose JBiFM, which extends BiFM with a single teacher-forced higher-order term that aligns the instantaneous velocity at the reconstructed state with that at the true state. On ImageNet $256{\times}256$, JBiFM improves reconstruction at every model scale and generation at larger scales, achieving a 0.169 (16.9-point) higher SSIM than BiFM at 4 steps on SiT-XL/2. When distilling SD3-Medium, JBiFM reduces FID by 7.52 and 4.48 at 1 and 2 steps, respectively, compared to the next-best student, while best preserving the background in real-image editing.</p>
+        <p>Image vectorization converts raster images into scalable vector graphics, yet reproducing an image's appearance by itself does not ensure meaningful editing. Most methods vectorize only visible regions, leaving objects fragmented by occlusion: moving or deleting one exposes holes and broken shapes. Recent layer-peeling approaches recover hidden content by progressively removing foreground layers. We instead take a holistic view and introduce holistic amodal layered vectorization, which reconstructs the entire scene as a coherent set of complete, semantic objects with consistent stacking, and present HALO, a framework that realizes it. HALO decomposes the image into semantic objects and their internal parts, and organizes them in a scene-level occlusion graph inferred from depth and semantic cues. Guided by this graph, we cast amodal completion as in-context visual prompting: each object is completed independently by a generative model conditioned on the scene, its direct occluders, and its visible extent, so that the reconstruction of one object does not depend on that of others. The completed objects are then assembled in a globally consistent drawing order and converted into compact vector paths. Our experiments show that HALO outperforms state-of-the-art layered vectorization methods in amodal completion accuracy, and layer-ordering correctness, with the largest gains on scenes with many overlapping objects, and enables objects to be freely removed.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.18933" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.18933.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.20683" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.20683.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,62 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.18686</span>
+          <span class="paper-id">2612.22765</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.18686" target="_blank">Autonomous Inference-Time Scaling for Multimodal Models</a>
+        <a href="https://arxiv.org/abs/2612.22765" target="_blank">Procedural VFX Generation with AI Agents</a>
       </h3>
-      <p class="paper-title-zh">多模态模型的自主推理时扩展</p>
-      <p class="paper-authors">Lidia Troeshestova</p>
+      <p class="paper-title-zh">基于AI智能体的程序化视觉特效生成</p>
+      <p class="paper-authors">Yuekun Dai, Weifeng Chen, Yijun Li, Xinyu Gong, Dong Liu 等 (7 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种自主推理时扩展框架，使单一多模态模型无需依赖外部模型即可通过闭环自我评估与提示词优化来提升文本到图像生成和指令引导图像编辑的质量。</div>
-        <div class="summary-section"><strong>方法:</strong> 该框架让单个模型利用自身能力生成或编辑图像，随后对结果进行评估，并在闭环中迭代优化提示词。与依赖外部多模态或语言模型的现有方法不同，该方法完全自主运行，降低了计算成本并提高了可及性。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 实验表明，该方法在多个基准测试上均能持续提升生成与编辑质量，并为开发有效的多步多模态生成系统提供了实用指导。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出VFXGen智能体框架，可直接生成可编辑的Adobe After Effects项目文件（而非扁平化视频），实现细粒度控制、复用与工作流集成，并建立了首个程序化VFX生成基准。</div>
+        <div class="summary-section"><strong>方法:</strong> VFXGen通过结构化JSON表示暴露项目，将生成分解为两个阶段：规划器（Planner）将文本提示和参考图像转化为构图计划，执行器（Executor）将计划实现为操作和参数以重建有效项目。采用混合训练策略，从Unreal Engine资产学习时空结构、从在线教程学习VFX构图、从After Effects项目学习可执行操作与参数。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 与基于GUI或MCP的交互相比，结构化文件接口将token消耗降低约90%，项目复杂度降低70%至84%。微调后，VFXGen在对比智能体中获得最高视频质量分数和47.8%的top-1用户偏好，匹配或超越强通用编码智能体，同时保留完全可编辑性。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>This thesis investigates inference-time scaling for text-to-image generation and instruction-guided image editing. Advances in latent diffusion and autoregressive modeling have produced multimodal large language models (MLLMs) that can interpret, generate, and edit images with a single set of weights. Existing inference-time scaling methods often rely on external multimodal or language models, increasing computational costs and limiting accessibility. We propose an autonomous scaling framework in which a single model uses its own capabilities to generate or edit an image, evaluate the result, and refine the prompt in a closed loop. Experiments show consistent quality improvements across several benchmarks and suggest practical guidelines for developing effective multistep multimodal generation systems.</p>
+        <p>Professional visual effects (VFX) are authored as layered, procedural projects whose components, parameters, and timelines remain editable. Existing generative approaches instead synthesize flattened videos, limiting fine-grained control, reuse, and integration into authoring workflows. We introduce VFXGen, an agentic framework that generates editable 2D and 3D VFX directly as executable Adobe After Effects projects. VFXGen exposes projects through a structured JSON representation and decomposes generation into two stages: a Planner converts a text prompt and reference image into a compositional plan, and an Executor realizes the plan as operations and parameters that reconstruct a valid project. With the same base model, this structured-file interface reduces token consumption by about 90% and project complexity by 70 to 84% compared with GUI- or MCP-based interaction. Since high-quality artist-authored After Effects projects are scarce, we further introduce a hybrid training strategy that learns temporal and spatial structure from Unreal Engine assets, VFX composition from online tutorials, and executable operations and parameters from After Effects projects. We also establish, to our knowledge, the first benchmark for procedural VFX generation, comprising 120 film-compositing and 80 game-style cases, each pairing a text prompt with a reference image. After fine-tuning, VFXGen achieves the highest video-quality score among the compared agents and a 47.8% top-1 user preference, matching or surpassing strong general-purpose coding agents while retaining full editability. These results establish structured project generation as a practical alternative to flattened VFX synthesis.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.18686" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.18686.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.18495</span>
-        </div>
-        <span class="score-badge">相关性 72/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.18495" target="_blank">Don't Disconnect, Just Redirect: Rotation-Based Residual Steering for Multi-Instance Image Editing</a>
-      </h3>
-      <p class="paper-title-zh">不要断开，只需重定向：面向多实例图像编辑的基于旋转的残差引导</p>
-      <p class="paper-authors">Jing-Cheng Yang, Ling Lo, Jian-Yu Jiang-Lin, Wen-Huang Cheng</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种免训练的框架RoSIE，通过在Transformer块后对残差更新进行基于旋转的引导，在保持跨实例注意力交互的同时实现多实例图像编辑的解耦与保真度提升。</div>
-        <div class="summary-section"><strong>方法:</strong> RoSIE在每次前向传播中，从参考图像、指令和邻近实例token中提取互补的引导信号，分别用于控制源外观、引导目标语义并抑制实例融合。这些目标被组合为对每个token残差更新偏差的单一旋转操作，在保持幅值不变的同时调整其方向。该方法无需训练，直接作用于每个Transformer块后的残差更新。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在多实例编辑基准上的实验表明，RoSIE在实例解耦和编辑保真度方面优于现有方法，且感知质量退化有限，实现了更优的权衡。分析显示，在匹配平均强度下，基于旋转的引导比加性引导具有更好的编辑保真度-质量权衡。同一引导配置还可从FLUX.2 Klein 4B模型直接迁移至更深的9B模型而无需重新调参。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Multi-instance image editing requires a model to execute several local instructions simultaneously while preventing interference between edits and maintaining visual coherence. Existing methods commonly separate edits through independent denoising branches or attention restrictions, but often produce visually incoherent results with visible seams or artifacts. To address this tension, we propose RoSIE, Rotation-based Steering for Instance Editing, a training-free framework that steers residual updates after each transformer block, preserving cross-instance interactions during attention computation. RoSIE derives complementary steering signals from reference-image, instruction, and neighboring-instance tokens within the same forward pass to control source appearance, guide target semantics, and discourage instance fusion. It combines these objectives into a single rotation of each token's residual-update deviation, adjusting its direction while preserving its magnitude. Experiments on multi-instance editing benchmarks demonstrate improved instance disentanglement and edit fidelity with limited perceptual quality degradation, yielding a more favorable trade-off than existing approaches. Further analyses show that rotation-based steering offers a better edit-fidelity--quality trade-off than additive steering under matched average strength. The same steering configuration also transfers from FLUX.2 Klein 4B to the deeper 9B model without retuning.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.18495" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.18495.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.22765" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.22765.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
