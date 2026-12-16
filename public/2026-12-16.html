@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-16</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.24780</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.24780" target="_blank">Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything</a>
+      </h3>
+      <p class="paper-title-zh">无限SVG：追踪开启——将视觉世界投影为任意SVG</p>
+      <p class="paper-authors">Fanfan Liu, Youyang Yin, Mingxin Huang, Jinyue Chen, Xin Zhao 等 (11 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Unlimited SVG，一个3B参数的混合专家（MoE）模型（激活参数0.5B），能够将复杂视觉世界投影为结构化SVG表示，并同时具备细粒度视觉感知与显式视觉逻辑两项核心能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 模型通过细粒度视觉感知精确定位拥挤场景中的视觉元素（形状、颜色、文本和细线），再借助显式视觉逻辑将元素组织为可解释的图形基元和组合图层，使属性与空间关系显式化。训练上采用质量引导的递归改进框架，结合基于渲染的验证、正负反馈学习和强化学习。此外构建了Unlimited SVG Bench基准，涵盖15个视觉类别的500张图像和22,796个细粒度评测问题。</div>
+        <div class="summary-section"><strong>关键发现:</strong> Unlimited SVG在Unlimited SVG Bench上取得68.6的总分，优于Claude Opus 5.5（46.6）和Qwen4 Max（45.8），仅落后于GPT-6.2 Astra（77.7）和Gemini 4 Carbon（76.4）。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>We introduce Unlimited SVG, a 3B Mixture-of-Experts (MoE) model with 0.5B active parameters that projects complex visual worlds into structured SVG representations. To achieve this, our approach delivers two core capabilities: fine-grained visual perception and explicit visual logic. Through fine-grained visual perception, Unlimited SVG accurately localizes visual elements even in crowded scenes, capturing shapes, colors, text, and fine lines across the canvas. Building on this perception, explicit visual logic organizes visual elements into interpretable graphical primitives and compositional layers, making their attributes and spatial relationships explicit. To develop these capabilities, we employ a quality-guided recursive improvement framework that combines rendering-based verification, positive-negative feedback learning, and reinforcement learning. We further introduce Unlimited SVG Bench, covering 500 images across 15 visual categories with 22,796 fine-grained evaluation questions. Unlimited SVG achieves an overall score of 68.6, outperforming Claude Opus 5.5 (46.6) and Qwen4 Max (45.8) and ranking behind only GPT-6.2 Astra (77.7) and Gemini 4 Carbon (76.4). The project page is available at~https://unlimited-svg.github.io.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.24780" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.24780.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.23492</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.23492" target="_blank">C-Looped-DiTs: Compressed Looped Diffusion Transformers for Efficient Text-to-Image Synthesis</a>
+      </h3>
+      <p class="paper-title-zh">C-Looped-DiTs：用于高效文本到图像合成的压缩循环扩散Transformer</p>
+      <p class="paper-authors">Shufan Li, Akash Gokul, Konstantinos Kallidromitis, Aditya Grover</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出C-Looped-DiTs，通过在循环操作前后对图像token进行压缩与解压缩，大幅降低循环扩散Transformer的额外计算开销，在保持生成质量的同时实现高效文本到图像合成。</div>
+        <div class="summary-section"><strong>方法:</strong> 在循环操作前压缩图像token、循环后解压缩，以减少每次额外循环的计算量；压缩模块采用基于熵的区域分组策略，优先压缩对额外循环细化收益较小的低复杂度区域；以Looped-DiT-B/16为基础模型进行验证。</div>
+        <div class="summary-section"><strong>关键发现:</strong> C-Looped-DiT-B/16在GenEval、DPG和SpatialGenEval等文本到图像生成基准上取得与基线相当的性能，同时将采样阶段的总计算量降低40%，表明该方法在效率与效果之间取得了良好平衡。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Looped Diffusion Transformers (Looped-DiTs) have shown considerable potential in text-to-image generation tasks. By iteratively applying the same transformer blocks in a recurrent manner, a looped diffusion transformer can generate higher-quality images than vanilla diffusion transformers by progressively refining its own internal representations before making a final prediction. Despite their strong performance, Looped-DiTs are inefficient, as each extra loop adds new compute overheads. To address this challenge, we propose Compressed Looped Diffusion Transformers (C-Looped-DiTs). Instead of looping all tokens directly, C-Looped-DiTs compress the image tokens before the loop operation and decompress them after the loop operation, greatly reducing the computational overhead of each additional loop. The compression modules employ an entropy-based region grouping policy that prioritizes compressing low-complexity regions that benefit little from extra looped refinement passes. Using Looped-DiT-B/16 as the base model, C-Looped-DiT-B/16 achieves comparable performance on text-to-image generation benchmarks such as GenEval, DPG and SpatialGenEval while reducing the total compute by 40% during sampling. These results establish C-Looped-DiT as an effective and efficient method for building image generation models.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.23492" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.23492.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.25139</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.25139" target="_blank">BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget</a>
+      </h3>
+      <p class="paper-title-zh">BanDiT：一次剪枝冻结扩散Transformer以适配任意预算</p>
+      <p class="paper-authors">Walter Simoncini, Dheeraj Varghese, Pedro M. P. Curvo, Gertjan J. Burghouts, Cees G. M. Snoek</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出BanDiT，使预训练扩散Transformer（DiT）在权重冻结的条件下具备弹性，通过一次排序即可支持任意稀疏度，并训练一个仅占0.9%参数的小型适配器来恢复剪枝带来的质量损失。</div>
+        <div class="summary-section"><strong>方法:</strong> BanDiT根据网络各组件对生成样本（采样轨迹终点）的影响进行排序，通过优先移除排名最低的单元来获得任意稀疏度，所有稀疏度共享同一组权重且可在采样步之间动态变化。为恢复剪枝损失的质量，训练一个以当前稀疏度为条件的小型适配器（仅0.9%参数）。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256x256上，单个冻结的DiT-XL/2在移除40%计算量后达到接近稠密模型的质量，并优于为每个稀疏度单独校正权重的剪枝方法。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units first. Every sparsity is thus served by the same weights, and can change from one sampling step to the next. To recover the quality lost to pruning, we train a small adapter with 0.9% of the parameters, conditioned on the current sparsity. On ImageNet 256x256, a single frozen DiT-XL/2 with 40% of its compute removed reaches near-dense quality and outperforms pruning methods that correct the weights separately for each sparsity.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.25139" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.25139.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.25137</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.25137" target="_blank">SELFPro: Single Image to Editable Element-Level Facade Programs</a>
+      </h3>
+      <p class="paper-title-zh">SELFPro：从单张图像生成可编辑的元素级立面程序</p>
+      <p class="paper-authors">Jiyeon Han, Hiroo Maruyama, Lang Sheng Yun, Ali Mahdavi-Amiri, Hao Richard Zhang</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一种逆向程序化建模方法，能够从单张图像中恢复可编辑的立面程序，同时捕捉全局布局与单个元素的细节结构，并引入结合立面级布局与元素级领域特定语言（DSL）的分层表示，以表达复杂的窗户、阳台和凸窗形式。</div>
+        <div class="summary-section"><strong>方法:</strong> SELFPro将自动结构类型识别与针对不同立面元素的专用推理方案相结合，利用建筑中的重复性和对称性进行推断。该方法将重复实例与共享的参数化程序相关联，从而支持立面元素的细粒度一致编辑以及全局结构修改。与先前局限于预定义资产或受限参数形式的参数化基线相比，该方法具有更强的表达能力和更好的结构恢复效果。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 与先前的参数化基线相比，SELFPro具有更强的表达能力和更好的结构恢复效果；与前沿模型GPT-6 Astra Light相比，SELFPro在立面元素放置上表现相当，能更准确地恢复窗格结构，同时生成的程序在每次编辑时所需修改更少，运行时间约为其九分之一。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>We present SELFPro, an inverse procedural modeling method that recovers an editable facade program from a single image, capturing both the global layout and the detailed structure of individual elements. Unlike prior approaches limited to predefined assets or restricted parametric forms, SELFPro introduces a hierarchical representation combining facade-level layouts with element-level domain-specific languages (DSLs) for expressive modeling of complex window, balcony, and oriel forms. To recover this representation, SELFPro combines automatic structural type identification with specialized inference schemes for different facade elements, leveraging architectural repetition and symmetry. By associating repeated instances with shared parametric programs, our method enables fine-grained and consistent editing of facade elements alongside global structural modifications. Compared with a prior parametric baseline, our method offers greater expressiveness and improved structure recovery. Against the frontier model GPT-6 Astra Light, SELFPro places facade elements comparably and recovers window pane structure more accurately, while producing programs that need far fewer changes per edit, at about one-ninth the runtime.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.25137" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.25137.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.24868</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.24868" target="_blank">RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs</a>
+      </h3>
+      <p class="paper-title-zh">RePair：从不完美图像对中挖掘多方向区域偏好</p>
+      <p class="paper-authors">Junchao Yi, Rui Zhao, Fengda Zhang, Jiachun Pan, Kehan Li 等 (10 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出RePair方法，利用文本到图像模型的内在随机性，将跨生成方差转化为可靠的区域级监督信号，突破了传统偏好构建中“所有区域偏好都指向目标图像”的单向偏好约束，实现了多方向区域偏好的自动挖掘。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先通过相关采样生成全局结构对齐但局部存在差异的候选图像；其次利用视觉定位直接挖掘经过验证的区域偏好，无需人工编辑；最后采用带符号的区域归一化目标函数独立优化每个区域关系，使单一图像对能够同时提供多个偏好方向。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在FLUX.2和Ideogram 4上的大量实验表明，RePair仅使用5K个自动挖掘的图像对进行训练，即可在组合性基准测试上取得显著提升。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Post-training plays a crucial role in advancing generative models, yet acquiring reliable reward signals is costly and sparse.Conventional approaches evaluate an entire image with a global reward, implicitly assuming that artifacts are evenly distributed. However, modern text-to-image models usually produce localized failures rather than global degradation.To supervise local errors, recent preference construction heavily rely on manually designed contrasts, which inherently assume that all regional preferences point toward a target image, imposing a restriction we term the unidirectional preference constraint. Instead, we explore a different source of supervision by leveraging the intrinsic stochasticity of text-to-image models, where local successes and failures are often mixed, formalizing this rich signal as multi-directional regional preferences.Building on this insight, we introduce RePair, which transforms cross-generation variance into reliable regional supervision.First, correlated sampling creates candidate images where global structures remain aligned while local differences are preserved.Second, visual grounding directly mines verified regional preferences without requiring artificial editing. Finally, we optimize each regional relation independently using a signed, region-normalized objective, allowing a single image pair to simultaneously provide multiple preference directions. Extensive experiments on FLUX.2 and Ideogram 4 demonstrate that RePair, trained on only 5K automatically mined pairs, achieves substantial improvements across compositional benchmarks.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.24868" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.24868.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>

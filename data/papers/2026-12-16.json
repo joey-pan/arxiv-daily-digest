@@ -1,0 +1,149 @@
+[
+  {
+    "id": "2612.24780",
+    "title": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything",
+    "abstract": "We introduce Unlimited SVG, a 3B Mixture-of-Experts (MoE) model with 0.5B active parameters that projects complex visual worlds into structured SVG representations. To achieve this, our approach delivers two core capabilities: fine-grained visual perception and explicit visual logic. Through fine-grained visual perception, Unlimited SVG accurately localizes visual elements even in crowded scenes, capturing shapes, colors, text, and fine lines across the canvas. Building on this perception, explicit visual logic organizes visual elements into interpretable graphical primitives and compositional layers, making their attributes and spatial relationships explicit. To develop these capabilities, we employ a quality-guided recursive improvement framework that combines rendering-based verification, positive-negative feedback learning, and reinforcement learning. We further introduce Unlimited SVG Bench, covering 500 images across 15 visual categories with 22,796 fine-grained evaluation questions. Unlimited SVG achieves an overall score of 68.6, outperforming Claude Opus 5.5 (46.6) and Qwen4 Max (45.8) and ranking behind only GPT-6.2 Astra (77.7) and Gemini 4 Carbon (76.4). The project page is available at~https://unlimited-svg.github.io.",
+    "authors": [
+      "Fanfan Liu",
+      "Youyang Yin",
+      "Mingxin Huang",
+      "Jinyue Chen",
+      "Xin Zhao",
+      "Kangheng Lin",
+      "Yichen Zhang",
+      "Zefeng Zhang",
+      "Shuaiyi Nie",
+      "Zhenyu Zhang",
+      " YY"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.24780.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.24780",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "无限SVG：追踪开启——将视觉世界投影为任意SVG",
+      "core_contribution": "提出Unlimited SVG，一个3B参数的混合专家（MoE）模型（激活参数0.5B），能够将复杂视觉世界投影为结构化SVG表示，并同时具备细粒度视觉感知与显式视觉逻辑两项核心能力。",
+      "method": "模型通过细粒度视觉感知精确定位拥挤场景中的视觉元素（形状、颜色、文本和细线），再借助显式视觉逻辑将元素组织为可解释的图形基元和组合图层，使属性与空间关系显式化。训练上采用质量引导的递归改进框架，结合基于渲染的验证、正负反馈学习和强化学习。此外构建了Unlimited SVG Bench基准，涵盖15个视觉类别的500张图像和22,796个细粒度评测问题。",
+      "findings": "Unlimited SVG在Unlimited SVG Bench上取得68.6的总分，优于Claude Opus 5.5（46.6）和Qwen4 Max（45.8），仅落后于GPT-6.2 Astra（77.7）和Gemini 4 Carbon（76.4）。"
+    }
+  },
+  {
+    "id": "2612.23492",
+    "title": "C-Looped-DiTs: Compressed Looped Diffusion Transformers for Efficient Text-to-Image Synthesis",
+    "abstract": "Looped Diffusion Transformers (Looped-DiTs) have shown considerable potential in text-to-image generation tasks. By iteratively applying the same transformer blocks in a recurrent manner, a looped diffusion transformer can generate higher-quality images than vanilla diffusion transformers by progressively refining its own internal representations before making a final prediction. Despite their strong performance, Looped-DiTs are inefficient, as each extra loop adds new compute overheads. To address this challenge, we propose Compressed Looped Diffusion Transformers (C-Looped-DiTs). Instead of looping all tokens directly, C-Looped-DiTs compress the image tokens before the loop operation and decompress them after the loop operation, greatly reducing the computational overhead of each additional loop. The compression modules employ an entropy-based region grouping policy that prioritizes compressing low-complexity regions that benefit little from extra looped refinement passes. Using Looped-DiT-B/16 as the base model, C-Looped-DiT-B/16 achieves comparable performance on text-to-image generation benchmarks such as GenEval, DPG and SpatialGenEval while reducing the total compute by 40% during sampling. These results establish C-Looped-DiT as an effective and efficient method for building image generation models.",
+    "authors": [
+      "Shufan Li",
+      "Akash Gokul",
+      "Konstantinos Kallidromitis",
+      "Aditya Grover"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.23492.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.23492",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "C-Looped-DiTs：用于高效文本到图像合成的压缩循环扩散Transformer",
+      "core_contribution": "提出C-Looped-DiTs，通过在循环操作前后对图像token进行压缩与解压缩，大幅降低循环扩散Transformer的额外计算开销，在保持生成质量的同时实现高效文本到图像合成。",
+      "method": "在循环操作前压缩图像token、循环后解压缩，以减少每次额外循环的计算量；压缩模块采用基于熵的区域分组策略，优先压缩对额外循环细化收益较小的低复杂度区域；以Looped-DiT-B/16为基础模型进行验证。",
+      "findings": "C-Looped-DiT-B/16在GenEval、DPG和SpatialGenEval等文本到图像生成基准上取得与基线相当的性能，同时将采样阶段的总计算量降低40%，表明该方法在效率与效果之间取得了良好平衡。"
+    }
+  },
+  {
+    "id": "2612.25139",
+    "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
+    "abstract": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units first. Every sparsity is thus served by the same weights, and can change from one sampling step to the next. To recover the quality lost to pruning, we train a small adapter with 0.9% of the parameters, conditioned on the current sparsity. On ImageNet 256x256, a single frozen DiT-XL/2 with 40% of its compute removed reaches near-dense quality and outperforms pruning methods that correct the weights separately for each sparsity.",
+    "authors": [
+      "Walter Simoncini",
+      "Dheeraj Varghese",
+      "Pedro M. P. Curvo",
+      "Gertjan J. Burghouts",
+      "Cees G. M. Snoek"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.25139.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.25139",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "BanDiT：一次剪枝冻结扩散Transformer以适配任意预算",
+      "core_contribution": "提出BanDiT，使预训练扩散Transformer（DiT）在权重冻结的条件下具备弹性，通过一次排序即可支持任意稀疏度，并训练一个仅占0.9%参数的小型适配器来恢复剪枝带来的质量损失。",
+      "method": "BanDiT根据网络各组件对生成样本（采样轨迹终点）的影响进行排序，通过优先移除排名最低的单元来获得任意稀疏度，所有稀疏度共享同一组权重且可在采样步之间动态变化。为恢复剪枝损失的质量，训练一个以当前稀疏度为条件的小型适配器（仅0.9%参数）。",
+      "findings": "在ImageNet 256x256上，单个冻结的DiT-XL/2在移除40%计算量后达到接近稠密模型的质量，并优于为每个稀疏度单独校正权重的剪枝方法。"
+    }
+  },
+  {
+    "id": "2612.25137",
+    "title": "SELFPro: Single Image to Editable Element-Level Facade Programs",
+    "abstract": "We present SELFPro, an inverse procedural modeling method that recovers an editable facade program from a single image, capturing both the global layout and the detailed structure of individual elements. Unlike prior approaches limited to predefined assets or restricted parametric forms, SELFPro introduces a hierarchical representation combining facade-level layouts with element-level domain-specific languages (DSLs) for expressive modeling of complex window, balcony, and oriel forms. To recover this representation, SELFPro combines automatic structural type identification with specialized inference schemes for different facade elements, leveraging architectural repetition and symmetry. By associating repeated instances with shared parametric programs, our method enables fine-grained and consistent editing of facade elements alongside global structural modifications. Compared with a prior parametric baseline, our method offers greater expressiveness and improved structure recovery. Against the frontier model GPT-6 Astra Light, SELFPro places facade elements comparably and recovers window pane structure more accurately, while producing programs that need far fewer changes per edit, at about one-ninth the runtime.",
+    "authors": [
+      "Jiyeon Han",
+      "Hiroo Maruyama",
+      "Lang Sheng Yun",
+      "Ali Mahdavi-Amiri",
+      "Hao Richard Zhang"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.25137.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.25137",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "SELFPro：从单张图像生成可编辑的元素级立面程序",
+      "core_contribution": "提出一种逆向程序化建模方法，能够从单张图像中恢复可编辑的立面程序，同时捕捉全局布局与单个元素的细节结构，并引入结合立面级布局与元素级领域特定语言（DSL）的分层表示，以表达复杂的窗户、阳台和凸窗形式。",
+      "method": "SELFPro将自动结构类型识别与针对不同立面元素的专用推理方案相结合，利用建筑中的重复性和对称性进行推断。该方法将重复实例与共享的参数化程序相关联，从而支持立面元素的细粒度一致编辑以及全局结构修改。与先前局限于预定义资产或受限参数形式的参数化基线相比，该方法具有更强的表达能力和更好的结构恢复效果。",
+      "findings": "与先前的参数化基线相比，SELFPro具有更强的表达能力和更好的结构恢复效果；与前沿模型GPT-6 Astra Light相比，SELFPro在立面元素放置上表现相当，能更准确地恢复窗格结构，同时生成的程序在每次编辑时所需修改更少，运行时间约为其九分之一。"
+    }
+  },
+  {
+    "id": "2612.24868",
+    "title": "RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs",
+    "abstract": "Post-training plays a crucial role in advancing generative models, yet acquiring reliable reward signals is costly and sparse.Conventional approaches evaluate an entire image with a global reward, implicitly assuming that artifacts are evenly distributed. However, modern text-to-image models usually produce localized failures rather than global degradation.To supervise local errors, recent preference construction heavily rely on manually designed contrasts, which inherently assume that all regional preferences point toward a target image, imposing a restriction we term the unidirectional preference constraint. Instead, we explore a different source of supervision by leveraging the intrinsic stochasticity of text-to-image models, where local successes and failures are often mixed, formalizing this rich signal as multi-directional regional preferences.Building on this insight, we introduce RePair, which transforms cross-generation variance into reliable regional supervision.First, correlated sampling creates candidate images where global structures remain aligned while local differences are preserved.Second, visual grounding directly mines verified regional preferences without requiring artificial editing. Finally, we optimize each regional relation independently using a signed, region-normalized objective, allowing a single image pair to simultaneously provide multiple preference directions. Extensive experiments on FLUX.2 and Ideogram 4 demonstrate that RePair, trained on only 5K automatically mined pairs, achieves substantial improvements across compositional benchmarks.",
+    "authors": [
+      "Junchao Yi",
+      "Rui Zhao",
+      "Fengda Zhang",
+      "Jiachun Pan",
+      "Kehan Li",
+      "Tingrui Han",
+      "Ping Hu",
+      "Xiaofeng Zhu",
+      "Weijia Wu",
+      "Alex Jinpeng Wang"
+    ],
+    "published": "2026-12-15",
+    "updated": "2026-12-15",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.24868.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.24868",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "RePair：从不完美图像对中挖掘多方向区域偏好",
+      "core_contribution": "论文提出RePair方法，利用文本到图像模型的内在随机性，将跨生成方差转化为可靠的区域级监督信号，突破了传统偏好构建中“所有区域偏好都指向目标图像”的单向偏好约束，实现了多方向区域偏好的自动挖掘。",
+      "method": "首先通过相关采样生成全局结构对齐但局部存在差异的候选图像；其次利用视觉定位直接挖掘经过验证的区域偏好，无需人工编辑；最后采用带符号的区域归一化目标函数独立优化每个区域关系，使单一图像对能够同时提供多个偏好方向。",
+      "findings": "在FLUX.2和Ideogram 4上的大量实验表明，RePair仅使用5K个自动挖掘的图像对进行训练，即可在组合性基准测试上取得显著提升。"
+    }
+  }
+]
