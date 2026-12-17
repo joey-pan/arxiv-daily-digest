@@ -225,7 +225,7 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-16</p>
+        <p class="date">📅 2026-12-17</p>
         <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
@@ -236,94 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.24780</span>
-        </div>
-        <span class="score-badge">相关性 88/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.24780" target="_blank">Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything</a>
-      </h3>
-      <p class="paper-title-zh">无限SVG：追踪开启——将视觉世界投影为任意SVG</p>
-      <p class="paper-authors">Fanfan Liu, Youyang Yin, Mingxin Huang, Jinyue Chen, Xin Zhao 等 (11 位作者)</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出Unlimited SVG，一个3B参数的混合专家（MoE）模型（激活参数0.5B），能够将复杂视觉世界投影为结构化SVG表示，并同时具备细粒度视觉感知与显式视觉逻辑两项核心能力。</div>
-        <div class="summary-section"><strong>方法:</strong> 模型通过细粒度视觉感知精确定位拥挤场景中的视觉元素（形状、颜色、文本和细线），再借助显式视觉逻辑将元素组织为可解释的图形基元和组合图层，使属性与空间关系显式化。训练上采用质量引导的递归改进框架，结合基于渲染的验证、正负反馈学习和强化学习。此外构建了Unlimited SVG Bench基准，涵盖15个视觉类别的500张图像和22,796个细粒度评测问题。</div>
-        <div class="summary-section"><strong>关键发现:</strong> Unlimited SVG在Unlimited SVG Bench上取得68.6的总分，优于Claude Opus 5.5（46.6）和Qwen4 Max（45.8），仅落后于GPT-6.2 Astra（77.7）和Gemini 4 Carbon（76.4）。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>We introduce Unlimited SVG, a 3B Mixture-of-Experts (MoE) model with 0.5B active parameters that projects complex visual worlds into structured SVG representations. To achieve this, our approach delivers two core capabilities: fine-grained visual perception and explicit visual logic. Through fine-grained visual perception, Unlimited SVG accurately localizes visual elements even in crowded scenes, capturing shapes, colors, text, and fine lines across the canvas. Building on this perception, explicit visual logic organizes visual elements into interpretable graphical primitives and compositional layers, making their attributes and spatial relationships explicit. To develop these capabilities, we employ a quality-guided recursive improvement framework that combines rendering-based verification, positive-negative feedback learning, and reinforcement learning. We further introduce Unlimited SVG Bench, covering 500 images across 15 visual categories with 22,796 fine-grained evaluation questions. Unlimited SVG achieves an overall score of 68.6, outperforming Claude Opus 5.5 (46.6) and Qwen4 Max (45.8) and ranking behind only GPT-6.2 Astra (77.7) and Gemini 4 Carbon (76.4). The project page is available at~https://unlimited-svg.github.io.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.24780" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.24780.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.23492</span>
-        </div>
-        <span class="score-badge">相关性 88/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.23492" target="_blank">C-Looped-DiTs: Compressed Looped Diffusion Transformers for Efficient Text-to-Image Synthesis</a>
-      </h3>
-      <p class="paper-title-zh">C-Looped-DiTs：用于高效文本到图像合成的压缩循环扩散Transformer</p>
-      <p class="paper-authors">Shufan Li, Akash Gokul, Konstantinos Kallidromitis, Aditya Grover</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出C-Looped-DiTs，通过在循环操作前后对图像token进行压缩与解压缩，大幅降低循环扩散Transformer的额外计算开销，在保持生成质量的同时实现高效文本到图像合成。</div>
-        <div class="summary-section"><strong>方法:</strong> 在循环操作前压缩图像token、循环后解压缩，以减少每次额外循环的计算量；压缩模块采用基于熵的区域分组策略，优先压缩对额外循环细化收益较小的低复杂度区域；以Looped-DiT-B/16为基础模型进行验证。</div>
-        <div class="summary-section"><strong>关键发现:</strong> C-Looped-DiT-B/16在GenEval、DPG和SpatialGenEval等文本到图像生成基准上取得与基线相当的性能，同时将采样阶段的总计算量降低40%，表明该方法在效率与效果之间取得了良好平衡。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Looped Diffusion Transformers (Looped-DiTs) have shown considerable potential in text-to-image generation tasks. By iteratively applying the same transformer blocks in a recurrent manner, a looped diffusion transformer can generate higher-quality images than vanilla diffusion transformers by progressively refining its own internal representations before making a final prediction. Despite their strong performance, Looped-DiTs are inefficient, as each extra loop adds new compute overheads. To address this challenge, we propose Compressed Looped Diffusion Transformers (C-Looped-DiTs). Instead of looping all tokens directly, C-Looped-DiTs compress the image tokens before the loop operation and decompress them after the loop operation, greatly reducing the computational overhead of each additional loop. The compression modules employ an entropy-based region grouping policy that prioritizes compressing low-complexity regions that benefit little from extra looped refinement passes. Using Looped-DiT-B/16 as the base model, C-Looped-DiT-B/16 achieves comparable performance on text-to-image generation benchmarks such as GenEval, DPG and SpatialGenEval while reducing the total compute by 40% during sampling. These results establish C-Looped-DiT as an effective and efficient method for building image generation models.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.23492" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.23492.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.25139</span>
+          <span class="paper-id">2612.27231</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.25139" target="_blank">BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget</a>
+        <a href="https://arxiv.org/abs/2612.27231" target="_blank">Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis</a>
       </h3>
-      <p class="paper-title-zh">BanDiT：一次剪枝冻结扩散Transformer以适配任意预算</p>
-      <p class="paper-authors">Walter Simoncini, Dheeraj Varghese, Pedro M. P. Curvo, Gertjan J. Burghouts, Cees G. M. Snoek</p>
+      <p class="paper-title-zh">噪声潜在语义至关重要：推动VAE在多模态合成中重建-可扩散性前沿</p>
+      <p class="paper-authors">Shilong Zhang, Shoufa Chen, Yatai Ji, Hui Ding, Wei Peng 等 (10 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出BanDiT，使预训练扩散Transformer（DiT）在权重冻结的条件下具备弹性，通过一次排序即可支持任意稀疏度，并训练一个仅占0.9%参数的小型适配器来恢复剪枝带来的质量损失。</div>
-        <div class="summary-section"><strong>方法:</strong> BanDiT根据网络各组件对生成样本（采样轨迹终点）的影响进行排序，通过优先移除排名最低的单元来获得任意稀疏度，所有稀疏度共享同一组权重且可在采样步之间动态变化。为恢复剪枝损失的质量，训练一个以当前稀疏度为条件的小型适配器（仅0.9%参数）。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256x256上，单个冻结的DiT-XL/2在移除40%计算量后达到接近稠密模型的质量，并优于为每个稀疏度单独校正权重的剪枝方法。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出噪声语义学习策略，通过对齐噪声潜在表示与预训练表示来突破VAE的重建-可扩散性困境，并设计了NoLA VAE在图像、视频和语音等多模态合成中显著提升了重建-可扩散性上界。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者设计了一个语义去噪器，将噪声潜在变量与预训练表示对齐，并识别和克服了信息窃取、高噪声偏差、干净目标混淆和通道不平衡四个障碍。此外，他们建立了选择乃至组合表示目标的原则：在理解任务（如文本、运动、人脸或手部）上表现优异的目标有助于提升相应的可扩散性。基于这些设计，构建了NoLA（噪声潜在对齐）VAE。</div>
+        <div class="summary-section"><strong>关键发现:</strong> NoLA VAE在图像和视频上相对于社区发布的VAE大幅提升了重建-可扩散性上界，且该方法自然扩展到语音等其他模态。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities. We propose BanDiT (Budget-adaptive nested DiT), which makes a pretrained DiT elastic while keeping its weights frozen. BanDiT ranks the components of the network by their effect on the generated sample, the endpoint of the sampling trajectory, and obtains any sparsity by removing the lowest-ranked units first. Every sparsity is thus served by the same weights, and can change from one sampling step to the next. To recover the quality lost to pruning, we train a small adapter with 0.9% of the parameters, conditioned on the current sparsity. On ImageNet 256x256, a single frozen DiT-XL/2 with 40% of its compute removed reaches near-dense quality and outperforms pruning methods that correct the weights separately for each sparsity.</p>
+        <p>The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean latents with pretrained representations mitigates this tension. We further argue that improving the representations of noisy latents is the key to pushing the reconstruction-diffusability frontier. Guided by this insight, we design noisy semantic learning, which uses a semantic denoiser to align noisy latents with pretrained representations. We identify and overcome four obstacles (information hacking, high-noise bias, clean-target confusion, and channel imbalance), unlocking its potential to shift the trade-off. Moreover, we establish a principle for choosing and even combining representation targets: a target that excels at an understanding task (e.g., text, motion, faces, or hands) helps improve the corresponding diffusability. With these designs, our NoLA (Noisy Latent Alignment) VAEs substantially raise the reconstruction-diffusability upper bound for both images and videos against community-released VAEs. The approach also extends naturally to other modalities such as speech.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.25139" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.25139.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.27231" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.27231.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.25137</span>
+          <span class="paper-id">2612.26631</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.25137" target="_blank">SELFPro: Single Image to Editable Element-Level Facade Programs</a>
+        <a href="https://arxiv.org/abs/2612.26631" target="_blank">Panova 1.0: A Foundation Model for Panoramic Image Generation</a>
       </h3>
-      <p class="paper-title-zh">SELFPro：从单张图像生成可编辑的元素级立面程序</p>
-      <p class="paper-authors">Jiyeon Han, Hiroo Maruyama, Lang Sheng Yun, Ali Mahdavi-Amiri, Hao Richard Zhang</p>
+      <p class="paper-title-zh">Panova 1.0：全景图像生成的基础模型</p>
+      <p class="paper-authors">Xinliang Wang, Yifeng Shi, Mingwei Xing, Weiwei Tan, Zhenjia Li 等 (6 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出一种逆向程序化建模方法，能够从单张图像中恢复可编辑的立面程序，同时捕捉全局布局与单个元素的细节结构，并引入结合立面级布局与元素级领域特定语言（DSL）的分层表示，以表达复杂的窗户、阳台和凸窗形式。</div>
-        <div class="summary-section"><strong>方法:</strong> SELFPro将自动结构类型识别与针对不同立面元素的专用推理方案相结合，利用建筑中的重复性和对称性进行推断。该方法将重复实例与共享的参数化程序相关联，从而支持立面元素的细粒度一致编辑以及全局结构修改。与先前局限于预定义资产或受限参数形式的参数化基线相比，该方法具有更强的表达能力和更好的结构恢复效果。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 与先前的参数化基线相比，SELFPro具有更强的表达能力和更好的结构恢复效果；与前沿模型GPT-6 Astra Light相比，SELFPro在立面元素放置上表现相当，能更准确地恢复窗格结构，同时生成的程序在每次编辑时所需修改更少，运行时间约为其九分之一。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了Panova 1.0全景图像生成基础模型，并配套构建了可扩展的数据筛选、ERP感知后训练和多维评估框架，在全景图像生成的文本对齐、细粒度指令遵循、视觉质量和风格控制等方面达到领先水平。</div>
+        <div class="summary-section"><strong>方法:</strong> 从12,201,444个多源候选数据中，通过ERP感知流程筛选出约100万张带标注的训练全景图。基于FLUX.2-klein-base-9B，结合循环位置编码、循环潜空间编解码和投影感知流匹配构建强基线，再引入球面感知细节LoRA和步数与区域感知的在线策略蒸馏（SR-OPD），在迁移预训练视觉细节的同时更好地保持球面一致性。此外提出Panobench基准，从八个维度评估全景生成质量，并支持8步采样、全景修复与外扩及高分辨率细节增强。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在Panobench基准上，Panova 1.0在文本对齐、细粒度指令遵循、视觉质量、美学表现和风格控制方面领先于对比的全景生成器，在接缝连续性方面保持竞争力；框架还支持8步快速采样、全景图像修复与外扩以及高分辨率细节增强等功能。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>We present SELFPro, an inverse procedural modeling method that recovers an editable facade program from a single image, capturing both the global layout and the detailed structure of individual elements. Unlike prior approaches limited to predefined assets or restricted parametric forms, SELFPro introduces a hierarchical representation combining facade-level layouts with element-level domain-specific languages (DSLs) for expressive modeling of complex window, balcony, and oriel forms. To recover this representation, SELFPro combines automatic structural type identification with specialized inference schemes for different facade elements, leveraging architectural repetition and symmetry. By associating repeated instances with shared parametric programs, our method enables fine-grained and consistent editing of facade elements alongside global structural modifications. Compared with a prior parametric baseline, our method offers greater expressiveness and improved structure recovery. Against the frontier model GPT-6 Astra Light, SELFPro places facade elements comparably and recovers window pane structure more accurately, while producing programs that need far fewer changes per edit, at about one-ninth the runtime.</p>
+        <p>A full-sphere panorama captures the complete 360° horizontal and 180° vertical field of view from a single viewpoint and is typically stored as an equirectangular projection (ERP). ERP images must keep the left and right boundaries periodic, absorb latitude-dependent scale distortion, and stay coherent across viewing directions. We present Panova 1.0, a foundation model for panoramic image generation, together with a framework for scalable data curation, ERP-aware post-training, and multidimensional evaluation. From 12,201,444 multi-source candidates, an ERP-aware pipeline selects approximately one million captioned training panoramas. Building on FLUX.2-klein-base-9B, we combine circular positional encoding, circular latent encoding and decoding, and projection-aware flow matching into a strong baseline, then add Sphere-aware Detail LoRA and Step- and Region-aware On-Policy Distillation (SR-OPD) so that pretrained visual detail can be transferred while better preserving spherical consistency. Panobench scores eight objectives: global image-text alignment, fine-grained question answering, target-style adherence, visual quality, aesthetics, seam continuity, cross-seed diversity, and agreement with a real-world panorama distribution, and it checks those metrics with controlled diagnostics. On this benchmark Panova 1.0 leads the compared panoramic generators in text alignment, fine-grained instruction following, visual quality, aesthetic performance, and style control, while remaining competitive in seam continuity. The Panova framework further supports 8-step sampling for faster generation, panorama inpainting and outpainting, and high-resolution detail enhancement. The project page is available at https://fyting.github.io/Panova-1.0.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.25137" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.25137.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.26631" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.26631.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +300,94 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.24868</span>
+          <span class="paper-id">2612.26518</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.24868" target="_blank">RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs</a>
+        <a href="https://arxiv.org/abs/2612.26518" target="_blank">GlyphTune: Controlling Stroke Deformation for Chinese Semantic Typography</a>
       </h3>
-      <p class="paper-title-zh">RePair：从不完美图像对中挖掘多方向区域偏好</p>
-      <p class="paper-authors">Junchao Yi, Rui Zhao, Fengda Zhang, Jiachun Pan, Kehan Li 等 (10 位作者)</p>
+      <p class="paper-title-zh">GlyphTune：面向中文语义排版的笔画形变控制</p>
+      <p class="paper-authors">Kunchong Shi, Jing Zhang</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出RePair方法，利用文本到图像模型的内在随机性，将跨生成方差转化为可靠的区域级监督信号，突破了传统偏好构建中“所有区域偏好都指向目标图像”的单向偏好约束，实现了多方向区域偏好的自动挖掘。</div>
-        <div class="summary-section"><strong>方法:</strong> 首先通过相关采样生成全局结构对齐但局部存在差异的候选图像；其次利用视觉定位直接挖掘经过验证的区域偏好，无需人工编辑；最后采用带符号的区域归一化目标函数独立优化每个区域关系，使单一图像对能够同时提供多个偏好方向。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在FLUX.2和Ideogram 4上的大量实验表明，RePair仅使用5K个自动挖掘的图像对进行训练，即可在组合性基准测试上取得显著提升。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出GlyphTune矢量优化框架，在共享可编辑贝塞尔路径上耦合基于参考的几何正则化与基于扩散的语义引导，实现场景级中文语义排版中笔画形变与字符可识别性的平衡。</div>
+        <div class="summary-section"><strong>方法:</strong> 结构保持形变正则化（SPDR）结合点级、骨架级和区域级几何正则化，分别约束控制点布局、笔画核心覆盖和区域前景占用；路径选择性分数蒸馏（PSSD）利用给定的角色-笔画关联选择并独立渲染路径子集，进行角色条件掩码蒸馏，将每个局部分支的直接梯度限制在所选路径上；通过场景级扩散引导的联合优化生成可编辑SVG组件。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 消融实验支持核心覆盖与占用控制的互补作用，并表明PSSD带来角色级对齐的增量提升；GlyphTune在评估方法中取得最高的平均场景级和角色级图文对齐分数，并将OCR准确率较ScDiff提升7.40个百分点。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Post-training plays a crucial role in advancing generative models, yet acquiring reliable reward signals is costly and sparse.Conventional approaches evaluate an entire image with a global reward, implicitly assuming that artifacts are evenly distributed. However, modern text-to-image models usually produce localized failures rather than global degradation.To supervise local errors, recent preference construction heavily rely on manually designed contrasts, which inherently assume that all regional preferences point toward a target image, imposing a restriction we term the unidirectional preference constraint. Instead, we explore a different source of supervision by leveraging the intrinsic stochasticity of text-to-image models, where local successes and failures are often mixed, formalizing this rich signal as multi-directional regional preferences.Building on this insight, we introduce RePair, which transforms cross-generation variance into reliable regional supervision.First, correlated sampling creates candidate images where global structures remain aligned while local differences are preserved.Second, visual grounding directly mines verified regional preferences without requiring artificial editing. Finally, we optimize each regional relation independently using a signed, region-normalized objective, allowing a single image pair to simultaneously provide multiple preference directions. Extensive experiments on FLUX.2 and Ideogram 4 demonstrate that RePair, trained on only 5K automatically mined pairs, achieves substantial improvements across compositional benchmarks.</p>
+        <p>Scene-level Chinese semantic typography requires strokes to depict objects while retaining the structural cues for character recognition. We present GlyphTune, a vector optimization framework that couples reference-based geometric regularization with diffusion-based semantic guidance on shared editable Bezier paths. Structure-Preserving Deformation Regularization (SPDR) combines point-, skeleton-, and region-level geometric regularization to regulate control-point placement, stroke-core coverage, and regional foreground occupancy, respectively. Path-Selective Score Distillation (PSSD) uses supplied role--stroke associations to select and independently render path subsets for role-conditioned masked distillation, restricting each local branch's direct gradients to its selected paths. Joint optimization with scene-level diffusion guidance produces editable SVG components. Ablations support complementary roles for core coverage and occupancy control and show an incremental role-level alignment gain from PSSD. GlyphTune achieves the highest mean scene- and role-level image--text alignment scores among the evaluated methods and improves OCR accuracy over ScDiff by 7.40 percentage points. The code of GlyphTune is available at the following address: https://github.com/JingVIPLab/GlyphTune.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.24868" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.24868.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.26518" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.26518.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.25388</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.25388" target="_blank">Magnitude-preserving Discriminators Enable Efficient GANs</a>
+      </h3>
+      <p class="paper-title-zh">幅度保持判别器实现高效GAN</p>
+      <p class="paper-authors">Nick Yiwen Huang, Jackson Woodleigh, Aaron Gokaslan, Xinjie Yi, James Tompkin</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文识别出判别器激活幅度急剧增长是导致GAN训练中FID停滞的隐藏病理，并通过重新设计判别器网络组件来统计性地保持激活幅度，从而在FID与参数效率上达到新的最优水平。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者分析了对抗训练中判别器通过放大已有判别性响应来增加真实-虚假样本分离度而不改进底层表示的现象。基于此，他们重新设计了R3GAN的网络组件以保持激活幅度的统计特性，并通过一系列配置的诊断性消融实验验证增益主要来自判别器重设计。所有生成器和判别器均从头训练，不使用预训练判别器特征。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在类别条件ImageNet-256上，R3GAN2模型以17M、61M和131M参数分别达到FID 2.12、1.60和1.52，在1 NFE下比竞争扩散和自回归方法及先前GAN基线更高效（例如相似FID下参数比StyleGAN-XL少10倍）。在像素空间直接训练时，CIFAR-10上FID为1.65，FFHQ 256x256上FID为2.19，生成器以不到StyleGAN-XL一半的参数达到可比FID。识别并消除判别器幅度病理为GAN的FID/参数效率树立了新SOTA。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>GANs are appealing because they generate sharp images with a single forward execution. Recent works have stabilized GAN training, but FID may still plateau on diverse datasets like ImageNet-256 even as training remains stable. We identify severe growth of discriminator activation magnitudes as a hidden pathology accompanying this plateau. Our analysis shows that adversarial training permits the discriminator to increase empirical real-fake separation by amplifying already-discriminative responses, without necessarily improving the underlying representation. Motivated by this observation, we redesign R3GAN's network components to preserve activation magnitudes statistically. Across a roadmap of configurations, we perform diagnostic ablations showing that the gains depend primarily on the discriminator redesign. We train all generators and discriminators from scratch, without pretrained discriminator features. The resulting R3GAN2 models reach FIDs of 2.12 with 17M parameters, 1.60 with 61M, and 1.52 with 131M on class-conditional ImageNet-256. At 1 NFE, this is substantially more efficient than competing diffusion and autoregressive methods, and than prior GAN baselines too (e.g., 10x fewer parameters than StyleGAN-XL for similar FID). We also train directly in pixel space, achieving FIDs of 1.65 on CIFAR-10 and 2.19 on FFHQ 256x256, where our generator achieves comparable FID to StyleGAN-XL with fewer than half as many parameters. In sum, identifying and removing this discriminator magnitude pathology yields a new SOTA in FID/parameter efficiency for GANs. Code: https://github.com/brownvc/R3GAN2</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.25388" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.25388.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.24569</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.24569" target="_blank">Design2Real: Programmable Indoor Walkthrough Video Generation from Floor Plans</a>
+      </h3>
+      <p class="paper-title-zh">Design2Real：从户型图生成可编程室内漫游视频</p>
+      <p class="paper-authors">Chenxi Song, YuJie Yan, Jiuyun Zhang, Zirui Li, Minghui Hu 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Design2Real框架，通过将编码智能体与预训练参考到视频模型围绕可验证、可编辑的3D场景程序耦合，实现从2D户型图、风格提示和可选家具参考生成视角一致、可定制且重访一致的室内漫游视频。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先，智能体驱动的3D场景编程将2D户型图转换为确定性验证的3D盒体程序，渲染为深度-UV-正面（DUVF）代理视频，实现精确的相机/布局控制和局部编辑。其次，区域路由参考条件通过LoRA适配骨干网络，在区域监督下将每个对象的文本行和参考绑定路由到其2D投影区域，避免多参考条件下的跨对象干扰。最后，无训练的对象中心重访记忆按持久3D ID缓存生成的家具外观，并在重访时作为参考重新注入，防止跨片段外观漂移。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在真实室内捕获和36个户型设计上，Design2Real相比最先进的布局条件生成器LIFT将相机位姿误差降低42%至46%，3D布局mIoU翻倍（0.400 vs. 0.199），户型布局mIoU提升高达48%，并显著改善了多对象参考保真度和重访一致性。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Video generation models show strong potential for architectural visualization and interior design, motivating floor-plan-conditioned indoor walkthrough generation from 2D layouts, style prompts, and optional furniture references. However, existing layout- and reference-conditioned generators rely on sparse 2D cues that suffer 3D layout drift under large viewpoint changes, incur cross-object interference under multi-reference conditioning, and lose historical object appearances beyond finite context windows. To address these challenges jointly, we present Design2Real, coupling a coding agent with a pretrained reference-to-video model around a verifiable, editable 3D scene program. First, to enforce view-consistent 3D geometry, agent-driven 3D scene programming converts 2D floor plans into deterministically verified 3D box programs rendered into Depth-UV-Front (DUVF) proxy videos (depth, surface semantics, and front-face orientations), enabling accurate camera/layout control and localized edits. Second, to customize furniture appearances without cross-object interference, region-routed reference conditioning adapts the backbone via LoRA, keeping reference image tokens globally readable while routing each object's text line and reference binding to its 2D projected region under regional supervision. Third, to prevent cross-clip appearance drift, a training-free object-centric revisit memory caches generated furniture appearances by persistent 3D IDs and re-injects them as references upon revisit. Across real indoor captures and 36 floor-plan designs, Design2Real cuts camera pose errors by 42% to 46% and doubles 3D layout mIoU (0.400 vs. 0.199) over the state-of-the-art layout-conditioned generator LIFT, raises floor-plan layout mIoU by up to 48%, and substantially improves multi-object reference fidelity and revisit consistency.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.24569" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.24569.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
