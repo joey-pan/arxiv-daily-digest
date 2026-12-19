@@ -1,0 +1,154 @@
+[
+  {
+    "id": "2612.27804",
+    "title": "Vector Graphics Generation: Structured Visual Program Synthesis, Editing, and Evaluations",
+    "abstract": "Scalable Vector Graphics (SVG) and related vector formats encode images as editable, resolution-independent programs used across digital design, scientific communication, document authoring, and user interfaces. Generative models have changed how such programs are produced, from differentiable inverse rendering and diffusion-guided optimization to language models that write SVG code and agents that plan, render, inspect, and revise their own output. This survey treats SVG generation as structured visual program synthesis. A generated SVG is useful only if it parses, renders the intended content, keeps a compact and editable source, and meets the needs of its target domain. We classify the reviewed methods along four axes, namely task, generation mechanism, feedback loop, and application domain. Using this classification, we review the main method families across generation, recovery, editing, and animation, alongside the datasets and benchmarks of the field. We describe the evaluation metrics in current use together with what each can and cannot detect, and we organize recurring failure modes into a minimum reporting standard. We close with open problems in long-context SVG modeling, scientific figure generation, editability evaluation, and animation.",
+    "authors": [
+      "Meng Lou",
+      "Linwei Chen",
+      "Qijia Tian",
+      "Yizhou Yu",
+      "Hong-Yu Zhou"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.27804.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.27804",
+    "primary_category": "cs.CV",
+    "score": 92,
+    "summary": {
+      "title_zh": "矢量图形生成：结构化视觉程序合成、编辑与评估",
+      "core_contribution": "该综述将SVG生成视为结构化视觉程序合成，提出了一个沿任务、生成机制、反馈回路和应用领域四个维度的方法分类体系，并系统梳理了生成、恢复、编辑和动画等主要方法族、数据集、基准及评估指标。",
+      "method": "论文采用综述方法，首先将SVG生成形式化为结构化视觉程序合成问题，强调生成结果需满足可解析、正确渲染、紧凑可编辑及领域适配等要求。随后沿任务、生成机制、反馈回路和应用领域四个轴对现有方法进行分类，覆盖从可微逆渲染、扩散引导优化到语言模型写代码及智能体规划-渲染-检查-修正的各类技术路线。在此基础上，综述了生成、恢复、编辑与动画等任务的方法族及配套数据集和基准，并分析了当前评估指标的检测能力与局限。最后将常见失败模式归纳为最低报告标准，并指出长上下文SVG建模、科学图表生成、可编辑性评估和动画等开放问题。",
+      "findings": "综述发现SVG生成方法已从可微逆渲染和扩散优化扩展到基于语言模型和智能体的程序合成范式，但评估体系仍不完善，现有指标无法全面检测生成质量、可编辑性和领域适配性。论文将反复出现的失败模式整理为最低报告标准，并识别出长上下文SVG建模、科学图表生成、可编辑性评估和动画生成是该领域的主要开放挑战。"
+    }
+  },
+  {
+    "id": "2612.27478",
+    "title": "PixelPrism: Efficient High-Res Pixel Diffusion with High-Fidelity Preview",
+    "abstract": "Pixel diffusion models are strong text-to-image generators with high pixel-level fidelity. However, most of them have not sufficiently addressed efficient high-resolution generation, and this inefficiency is more severe in practice, as a user may try several prompts and seeds but intend to keep only the most desirable image. Existing solutions either use larger image patches, which lose fine detail, or upsample a low-resolution sample in a separate stage, which changes the desired content or adds little detail. We observe that pixel space allows high-resolution generation to be decoupled across resolutions. Accordingly, we present PixelPrism, a unified denoising framework with two branches. Specifically, the coarse branch, a frozen pretrained pixel diffusion model, denoises the semantic structure at low resolution, and its sample is a generation preview. The following lightweight prism branch then adds the fine detail at high resolution, and closed-form timestep matching lets both branches denoise the same image in one sampling loop. With DeCo and PRX-Pixel as the coarse branch, PixelPrism samples $2.1\\times$ faster than DeCo at 1K and $7.3\\times$ faster than PRX-Pixel at 4K, while its output stays consistent with the preview.",
+    "authors": [
+      "Lehan Yang",
+      "Haitian Zheng",
+      "Zhifei Zhang",
+      "Daniel Lin",
+      "Yiwei Hu",
+      "Xin Lin",
+      "Zhe Lin",
+      "Sheng Li"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-16",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.27478.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.27478",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "PixelPrism：高效高分辨率像素扩散与高保真预览",
+      "core_contribution": "提出PixelPrism，一种统一的双分支去噪框架，将高分辨率像素扩散生成解耦为低分辨率语义结构生成与高分辨率细节添加两个阶段，在保持与预览一致性的同时显著提升高分辨率生成效率。",
+      "method": "采用两个分支：粗分支为冻结的预训练像素扩散模型，在低分辨率下对语义结构进行去噪，其采样结果作为生成预览；随后的轻量级棱镜分支在高分辨率下添加精细细节。通过闭式时间步匹配，使两个分支在同一采样循环中对同一图像进行去噪。",
+      "findings": "以DeCo和PRX-Pixel作为粗分支时，PixelPrism在1K分辨率下采样速度比DeCo快2.1倍，在4K分辨率下比PRX-Pixel快7.3倍，同时输出与预览保持一致。"
+    }
+  },
+  {
+    "id": "2612.29356",
+    "title": "PACE: Phase-Dispersion-Aware Cache Scheduling for Accelerating Diffusion Models",
+    "abstract": "Feature caching accelerates Diffusion Transformers (DiTs) by reusing or forecasting internal features across denoising steps, but the placement of the few steps that are still fully computed, the cache schedule, is usually set by fixed intervals or by generic feature distances. Both criteria are blind to what is changing in the image and can skip the brief window in which global structure first forms; the resulting errors are never repaired by later steps. We identify this window spectrally: phase-swap and perturbation analyses show that cache-induced structural corruption is carried by the Fourier phase, not the amplitude, of the model's predicted clean signal. Building on this, we propose PACE, a scheduler that calibrates, once per backbone and without training, a phase-dispersion profile measuring how fast the in-band spectral coefficients bend along the trajectory, and places computation anchors at equal quantiles of its cumulative mass. This equal-mass rule is the minimax- and convex-cost-optimal partition of the calibrated profile, is prompt-invariant after normalization, and plugs into reuse- and prediction-based caches with an anchor lookup and no runtime cost. Under identical numbers of function evaluations, PACE improves fidelity to full sampling on FLUX.1-dev, SiT-XL/2, Wan2.1-1.3B, and HunyuanVideo-13B; on video generation it raises PSNR over the strongest baseline, SeaCache, by 6.5-13.6 dB while matching its latency, and it is the only schedule that recovers the motion dynamics of full sampling.",
+    "authors": [
+      "Zhongjing Du",
+      "Xuehan Hou",
+      "Lei Zhu",
+      "Xiao Chen",
+      "Yuxuan Chen",
+      "Zhihao Li",
+      "Hongbo Jin",
+      "Chang Liu",
+      "Jie Chen"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.29356.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.29356",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "PACE：相位色散感知的缓存调度加速扩散模型",
+      "core_contribution": "论文识别出扩散模型中缓存导致结构损坏的关键窗口由傅里叶相位而非幅度承载，并提出一种无需训练、基于相位色散轮廓等质量分位放置计算锚点的缓存调度器PACE，在相同函数评估次数下显著提升生成保真度。",
+      "method": "通过相位交换和扰动分析，发现缓存引起的结构损坏主要体现在模型预测干净信号的傅里叶相位上。基于此，PACE对每个骨干网络一次性校准一个相位色散轮廓，衡量带内频谱系数沿轨迹弯曲的速度，并在其累积质量的等分位处放置计算锚点。该等质量规则是校准轮廓的极小极大和凸代价最优划分，归一化后具有提示不变性，可通过锚点查找接入基于复用和预测的缓存，且无运行时开销。",
+      "findings": "在相同函数评估次数下，PACE在FLUX.1-dev、SiT-XL/2、Wan2.1-1.3B和HunyuanVideo-13B上均提升了对全采样的保真度；在视频生成中，相比最强基线SeaCache，PSNR提升6.5-13.6 dB且延迟相当，并且是唯一能恢复全采样运动动态的调度方案。"
+    }
+  },
+  {
+    "id": "2612.28881",
+    "title": "AdMuse Video: A Video Agent for End-to-End Advertising Video Production",
+    "abstract": "We present AdMuse Video, an agentic system for automated advertising video production. Given multimodal information about the promoted product, the system aims to generate a comprehensive creative narrative and a set of marketing assets, then compose them into an engaging advertising video. While existing video agents primarily focus on general-purpose video creation, we propose to learn from the collection of real-world advertisements and develop effective advertising practices as a library of marketing skills and creative examples, thus maximizing campaign performance via domain-specific knowledge. Equipped with this knowledge, the agent can effectively translate a creative concept into an executable and reusable project through a declarative canvas with multimedia components. Moreover, the agent can also draw inspiration from high-performing samples and adapt their creative skeleton to a target product, achieved through a novel reference-guided replication framework. To broadly evaluate the quality of the generated advertising videos, we construct a challenging benchmark named AdMuse-Replica, spanning 10 different creative categories across 14 marketing industries. Extensive experiments show that AdMuse Video outperforms general-purpose video creation baselines, receiving 62.3% of the votes in a head-to-head human preference, and achieves a 2.6$\\times$ speedup over general agentic frameworks.",
+    "authors": [
+      "Yuang Zhang",
+      "Haoran Wang",
+      "Junqi Cheng",
+      "Tianyi Wang",
+      "Rong Wang",
+      "Lingxiao Lu",
+      "Zeyu Chen",
+      "Jiaxi Gu",
+      "Qiyao Wang",
+      "Chunhao Tian",
+      "Hongyi Yang",
+      "Zixun Zhan",
+      "Yihang Li",
+      "Qinglin Lu"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.28881.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.28881",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "AdMuse Video：端到端广告视频制作的视频智能体",
+      "core_contribution": "提出一个面向自动化广告视频制作的智能体系统，通过从真实广告中学习营销技能与创意范例，将创意概念转化为可执行、可复用的多媒体项目，并支持参考引导的创意骨架迁移。",
+      "method": "系统以多模态产品信息为输入，构建营销技能库和创意范例库作为领域知识；利用声明式画布与多媒体组件将创意概念转化为可执行项目；通过参考引导的复制框架从高表现样本中提取创意骨架并适配目标产品；同时构建了覆盖10个创意类别、14个营销行业的AdMuse-Replica基准用于评估。",
+      "findings": "AdMuse Video在与人偏好对比中获得62.3%的投票，优于通用视频创作基线，并在通用智能体框架基础上实现2.6倍加速。"
+    }
+  },
+  {
+    "id": "2612.28420",
+    "title": "OptLoop: Joint Step-and-Loop Allocation for Looped Diffusion Transformers",
+    "abstract": "Looped diffusion transformers repeat shared blocks at each denoising step, so acceleration can either skip steps via velocity reuse or reduce loop counts. Profiling Looped-DiT shows that fixed overhead outside the loop and straight middle trajectories make skipping incur far less error per millisecond than truncating loops at moderate budgets. Mixed loop counts help when tight budgets leave few active steps. We introduce OptLoop, a training-free offline scheduler guided by a discrete ODE error bound. Specifically, it profiles latencies and velocity errors from 12 unlabeled prompts and solves an exact Markov dynamic program over skipping and trained loop counts, producing a static $O(1)$ lookup table without online computation. On Looped-DiT, OptLoop matches full depth on GenEval at $4.1\\times$ speedup and outperforms uniform, analytic, and caching baselines up to $10\\times$. The same schedule transfers zero-shot to DPG-Bench and unseen guidance scales, and OptLoop extends to Surjo-Image and SDXSv3.",
+    "authors": [
+      "Jin Li",
+      "Yueye Yang",
+      "Tao Chen",
+      "Saikun Sun",
+      "Chenhui Wu"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.28420.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.28420",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "OptLoop：面向循环扩散Transformer的步与循环联合分配",
+      "core_contribution": "提出了一种无需训练的离线调度器OptLoop，通过联合优化去噪步跳过与循环次数分配，在循环扩散Transformer上实现显著加速且保持生成质量。",
+      "method": "该方法基于离散ODE误差界，利用12个无标签提示词分析延迟与速度误差，构建精确的马尔可夫动态规划，在跳过步和训练循环次数上进行联合求解，生成静态O(1)查找表，无需在线计算。",
+      "findings": "在Looped-DiT上，OptLoop在GenEval上以4.1倍加速匹配全深度性能，并在高达10倍加速下优于均匀、解析和缓存基线；该调度可零样本迁移至DPG-Bench和未见引导尺度，并可扩展至Surjo-Image和SDXSv3。"
+    }
+  }
+]
