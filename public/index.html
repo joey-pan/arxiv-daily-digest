@@ -225,8 +225,8 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-19</p>
-        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="date">📅 2026-12-20</p>
+        <p class="stats">共 5 篇论文 | 人工智能: 1 | 计算机视觉: 4</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
     
@@ -236,94 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.27804</span>
-        </div>
-        <span class="score-badge">相关性 92/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.27804" target="_blank">Vector Graphics Generation: Structured Visual Program Synthesis, Editing, and Evaluations</a>
-      </h3>
-      <p class="paper-title-zh">矢量图形生成：结构化视觉程序合成、编辑与评估</p>
-      <p class="paper-authors">Meng Lou, Linwei Chen, Qijia Tian, Yizhou Yu, Hong-Yu Zhou</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 该综述将SVG生成视为结构化视觉程序合成，提出了一个沿任务、生成机制、反馈回路和应用领域四个维度的方法分类体系，并系统梳理了生成、恢复、编辑和动画等主要方法族、数据集、基准及评估指标。</div>
-        <div class="summary-section"><strong>方法:</strong> 论文采用综述方法，首先将SVG生成形式化为结构化视觉程序合成问题，强调生成结果需满足可解析、正确渲染、紧凑可编辑及领域适配等要求。随后沿任务、生成机制、反馈回路和应用领域四个轴对现有方法进行分类，覆盖从可微逆渲染、扩散引导优化到语言模型写代码及智能体规划-渲染-检查-修正的各类技术路线。在此基础上，综述了生成、恢复、编辑与动画等任务的方法族及配套数据集和基准，并分析了当前评估指标的检测能力与局限。最后将常见失败模式归纳为最低报告标准，并指出长上下文SVG建模、科学图表生成、可编辑性评估和动画等开放问题。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 综述发现SVG生成方法已从可微逆渲染和扩散优化扩展到基于语言模型和智能体的程序合成范式，但评估体系仍不完善，现有指标无法全面检测生成质量、可编辑性和领域适配性。论文将反复出现的失败模式整理为最低报告标准，并识别出长上下文SVG建模、科学图表生成、可编辑性评估和动画生成是该领域的主要开放挑战。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Scalable Vector Graphics (SVG) and related vector formats encode images as editable, resolution-independent programs used across digital design, scientific communication, document authoring, and user interfaces. Generative models have changed how such programs are produced, from differentiable inverse rendering and diffusion-guided optimization to language models that write SVG code and agents that plan, render, inspect, and revise their own output. This survey treats SVG generation as structured visual program synthesis. A generated SVG is useful only if it parses, renders the intended content, keeps a compact and editable source, and meets the needs of its target domain. We classify the reviewed methods along four axes, namely task, generation mechanism, feedback loop, and application domain. Using this classification, we review the main method families across generation, recovery, editing, and animation, alongside the datasets and benchmarks of the field. We describe the evaluation metrics in current use together with what each can and cannot detect, and we organize recurring failure modes into a minimum reporting standard. We close with open problems in long-context SVG modeling, scientific figure generation, editability evaluation, and animation.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.27804" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.27804.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.27478</span>
-        </div>
-        <span class="score-badge">相关性 88/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.27478" target="_blank">PixelPrism: Efficient High-Res Pixel Diffusion with High-Fidelity Preview</a>
-      </h3>
-      <p class="paper-title-zh">PixelPrism：高效高分辨率像素扩散与高保真预览</p>
-      <p class="paper-authors">Lehan Yang, Haitian Zheng, Zhifei Zhang, Daniel Lin, Yiwei Hu 等 (8 位作者)</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出PixelPrism，一种统一的双分支去噪框架，将高分辨率像素扩散生成解耦为低分辨率语义结构生成与高分辨率细节添加两个阶段，在保持与预览一致性的同时显著提升高分辨率生成效率。</div>
-        <div class="summary-section"><strong>方法:</strong> 采用两个分支：粗分支为冻结的预训练像素扩散模型，在低分辨率下对语义结构进行去噪，其采样结果作为生成预览；随后的轻量级棱镜分支在高分辨率下添加精细细节。通过闭式时间步匹配，使两个分支在同一采样循环中对同一图像进行去噪。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 以DeCo和PRX-Pixel作为粗分支时，PixelPrism在1K分辨率下采样速度比DeCo快2.1倍，在4K分辨率下比PRX-Pixel快7.3倍，同时输出与预览保持一致。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Pixel diffusion models are strong text-to-image generators with high pixel-level fidelity. However, most of them have not sufficiently addressed efficient high-resolution generation, and this inefficiency is more severe in practice, as a user may try several prompts and seeds but intend to keep only the most desirable image. Existing solutions either use larger image patches, which lose fine detail, or upsample a low-resolution sample in a separate stage, which changes the desired content or adds little detail. We observe that pixel space allows high-resolution generation to be decoupled across resolutions. Accordingly, we present PixelPrism, a unified denoising framework with two branches. Specifically, the coarse branch, a frozen pretrained pixel diffusion model, denoises the semantic structure at low resolution, and its sample is a generation preview. The following lightweight prism branch then adds the fine detail at high resolution, and closed-form timestep matching lets both branches denoise the same image in one sampling loop. With DeCo and PRX-Pixel as the coarse branch, PixelPrism samples $2.1\times$ faster than DeCo at 1K and $7.3\times$ faster than PRX-Pixel at 4K, while its output stays consistent with the preview.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.27478" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.27478.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.29356</span>
+          <span class="paper-id">2612.28260</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.29356" target="_blank">PACE: Phase-Dispersion-Aware Cache Scheduling for Accelerating Diffusion Models</a>
+        <a href="https://arxiv.org/abs/2612.28260" target="_blank">Rollout Endpoint Supervision for Image and Video Generation with Flow Matching</a>
       </h3>
-      <p class="paper-title-zh">PACE：相位色散感知的缓存调度加速扩散模型</p>
-      <p class="paper-authors">Zhongjing Du, Xuehan Hou, Lei Zhu, Xiao Chen, Yuxuan Chen 等 (9 位作者)</p>
+      <p class="paper-title-zh">面向图像与视频生成的流匹配模型展开端点监督</p>
+      <p class="paper-authors">Zhihan Gao, Jiaqing Hu, Yaowu Hu, Peng Chen, Zhenyu Gao 等 (7 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文识别出扩散模型中缓存导致结构损坏的关键窗口由傅里叶相位而非幅度承载，并提出一种无需训练、基于相位色散轮廓等质量分位放置计算锚点的缓存调度器PACE，在相同函数评估次数下显著提升生成保真度。</div>
-        <div class="summary-section"><strong>方法:</strong> 通过相位交换和扰动分析，发现缓存引起的结构损坏主要体现在模型预测干净信号的傅里叶相位上。基于此，PACE对每个骨干网络一次性校准一个相位色散轮廓，衡量带内频谱系数沿轨迹弯曲的速度，并在其累积质量的等分位处放置计算锚点。该等质量规则是校准轮廓的极小极大和凸代价最优划分，归一化后具有提示不变性，可通过锚点查找接入基于复用和预测的缓存，且无运行时开销。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在相同函数评估次数下，PACE在FLUX.1-dev、SiT-XL/2、Wan2.1-1.3B和HunyuanVideo-13B上均提升了对全采样的保真度；在视频生成中，相比最强基线SeaCache，PSNR提升6.5-13.6 dB且延迟相当，并且是唯一能恢复全采样运动动态的调度方案。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一种在流匹配模型微调中引入展开端点监督的方法，通过在训练时模拟采样过程中的两步欧拉更新并比较预测端点与解析端点，降低采样误差累积，从而在固定采样步数下提升图像与视频生成质量。</div>
+        <div class="summary-section"><strong>方法:</strong> 在标准逐点速度损失之外增加端点损失：训练时从基础采样计划中选取一个区间，按噪声强度在中点附近拆分，模型在该区间内执行两个欧拉子步，用第一次更新预测第二步的速度，并将所得端点与同一干净样本和噪声实现下的解析端点比较；反向传播时重新计算第一次预测。推理时沿用原始采样器并保持每步预算的速度评估次数不变，同时独立变化逐维度离散度加权。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在四个图像模型、8/12/16/20步欧拉采样和200个训练集提示上，展开训练在全部16个模型-预算组合中均降低Clean-FID，两种误差缩减方案平均降低6.03点；离散度加权在16个组合中的12个降低Clean-FID，平均降低0.53点。在两个视频模型（100个固定提示与首帧对）上，Wan2.2-TI2V-5B中两种展开配置在各预算下均改善一致性、平滑度和美学并降低运动强度；LTX-2中离散度加权展开在各预算下改善背景一致性但降低运动平滑度。由于每种配置仅使用一个训练种子，各因素（时间步采样、中间状态暴露、端点监督和训练计算）对增益的贡献仍待进一步厘清。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Feature caching accelerates Diffusion Transformers (DiTs) by reusing or forecasting internal features across denoising steps, but the placement of the few steps that are still fully computed, the cache schedule, is usually set by fixed intervals or by generic feature distances. Both criteria are blind to what is changing in the image and can skip the brief window in which global structure first forms; the resulting errors are never repaired by later steps. We identify this window spectrally: phase-swap and perturbation analyses show that cache-induced structural corruption is carried by the Fourier phase, not the amplitude, of the model's predicted clean signal. Building on this, we propose PACE, a scheduler that calibrates, once per backbone and without training, a phase-dispersion profile measuring how fast the in-band spectral coefficients bend along the trajectory, and places computation anchors at equal quantiles of its cumulative mass. This equal-mass rule is the minimax- and convex-cost-optimal partition of the calibrated profile, is prompt-invariant after normalization, and plugs into reuse- and prediction-based caches with an anchor lookup and no runtime cost. Under identical numbers of function evaluations, PACE improves fidelity to full sampling on FLUX.1-dev, SiT-XL/2, Wan2.1-1.3B, and HunyuanVideo-13B; on video generation it raises PSNR over the strongest baseline, SeaCache, by 6.5-13.6 dB while matching its latency, and it is the only schedule that recovers the motion dynamics of full sampling.</p>
+        <p>During sampling, an error in the predicted velocity changes the latent used for the next prediction. We fine-tune flow-matching models with an endpoint loss alongside the standard pointwise velocity loss. During training, we select one interval of a base sampling schedule and split it near its midpoint in noise strength. The model takes two Euler substeps within that interval, using the first update to predict the velocity for the second. We compare the resulting endpoint with the analytical endpoint from the same clean sample and noise realization. We recompute the first prediction during backpropagation. At inference, we use the original sampler and keep the number of velocity evaluations fixed for each step budget. We vary dimension-wise dispersion weighting independently. Across four image models evaluated at 8, 12, 16, and 20 Euler steps on 200 training-set prompts, rollout training lowers Clean-FID in all 16 model-budget pairs with either reduction. The gain averages 6.03 points across the two error-reduction schemes. Averaged over pointwise and rollout training, dispersion weighting lowers Clean-FID in 12 of 16 pairs, by 0.53 points on average across all 16. We evaluate two video models on 100 fixed prompt and first-frame pairs. On Wan2.2-TI2V-5B, both rollout configurations improve consistency, smoothness, and aesthetics relative to standard flow matching at every budget while reducing motion intensity. On LTX-2, dispersion-weighted rollout improves background consistency at every budget while reducing motion smoothness. With one training seed per configuration, these comparisons leave open how much timestep sampling, intermediate-state exposure, endpoint supervision, and training computation each contribute to the gains.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.29356" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.29356.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.28260" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.28260.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.28881</span>
+          <span class="paper-id">2612.27729</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.28881" target="_blank">AdMuse Video: A Video Agent for End-to-End Advertising Video Production</a>
+        <a href="https://arxiv.org/abs/2612.27729" target="_blank">The Jacobian Energy Deficit in Generative Modeling</a>
       </h3>
-      <p class="paper-title-zh">AdMuse Video：端到端广告视频制作的视频智能体</p>
-      <p class="paper-authors">Yuang Zhang, Haoran Wang, Junqi Cheng, Tianyi Wang, Rong Wang 等 (14 位作者)</p>
+      <p class="paper-title-zh">生成建模中的雅可比能量亏缺</p>
+      <p class="paper-authors">Konpat Preechakul, Jorge Diaz Chao, Donghoon Ahn, Runqian Wang, A. Sophia Koepke 等 (7 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出一个面向自动化广告视频制作的智能体系统，通过从真实广告中学习营销技能与创意范例，将创意概念转化为可执行、可复用的多媒体项目，并支持参考引导的创意骨架迁移。</div>
-        <div class="summary-section"><strong>方法:</strong> 系统以多模态产品信息为输入，构建营销技能库和创意范例库作为领域知识；利用声明式画布与多媒体组件将创意概念转化为可执行项目；通过参考引导的复制框架从高表现样本中提取创意骨架并适配目标产品；同时构建了覆盖10个创意类别、14个营销行业的AdMuse-Replica基准用于评估。</div>
-        <div class="summary-section"><strong>关键发现:</strong> AdMuse Video在与人偏好对比中获得62.3%的投票，优于通用视频创作基线，并在通用智能体框架基础上实现2.6倍加速。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出雅可比能量（JE）这一统一量，用以解释噪声到图像生成模型训练困难、需要多步采样以及引导有效的原因，并指出神经网络因平滑性偏置而存在JE亏缺，即任务所需JE与网络提供JE之间的差距。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者通过理论分析定义JE为噪声到图像映射的拉伸程度，并在一步和多步扩散模型、GAN以及Drifting模型上观测JE与模型质量的关系。他们进一步通过选择低JE噪声、使用能提供更多JE的模型以及使用需求更低JE的数据来验证减少JE亏缺可改善生成，并利用潜在空间所需拉伸量的估计预测FID。</div>
+        <div class="summary-section"><strong>关键发现:</strong> JE随训练时间增长、模型增大、采样步数增加和引导使用而上升，且与模型质量正相关；JE亏缺普遍存在于各类推前生成模型中；选择低JE噪声可修复破损图像，提供更多JE的模型生成更好图像，需求更低JE的数据更易生成；通过估计潜在空间所需拉伸量可在训练生成器前预测其FID表现。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>We present AdMuse Video, an agentic system for automated advertising video production. Given multimodal information about the promoted product, the system aims to generate a comprehensive creative narrative and a set of marketing assets, then compose them into an engaging advertising video. While existing video agents primarily focus on general-purpose video creation, we propose to learn from the collection of real-world advertisements and develop effective advertising practices as a library of marketing skills and creative examples, thus maximizing campaign performance via domain-specific knowledge. Equipped with this knowledge, the agent can effectively translate a creative concept into an executable and reusable project through a declarative canvas with multimedia components. Moreover, the agent can also draw inspiration from high-performing samples and adapt their creative skeleton to a target product, achieved through a novel reference-guided replication framework. To broadly evaluate the quality of the generated advertising videos, we construct a challenging benchmark named AdMuse-Replica, spanning 10 different creative categories across 14 marketing industries. Extensive experiments show that AdMuse Video outperforms general-purpose video creation baselines, receiving 62.3% of the votes in a head-to-head human preference, and achieves a 2.6$\times$ speedup over general agentic frameworks.</p>
+        <p>Why are noise-to-image generative models hard to train? Why do the best ones need many sampling steps? Why does guidance help so much? We argue that these questions are connected through a single quantity, the Jacobian Energy (JE), which measures how much the noise-to-image map stretches. For a given noise, JE indicates how typical (close to the training set) the resulting image will be. Measured across many noises, a model's JE tracks how good the model is. JE rises when a model is trained for longer, made larger, sampled with more steps or guided. A model's JE also indicates how difficult one generative task is relative to another. The reason behind these connections is that generative modeling demands high JE. Turning a smooth, typically unimodal noise distribution into a multimodal data distribution demands a map that stretches sharply, such that nearby noises may need to map to very different images. The neural network that implements this map must meet that demand, but due to their smoothness bias, neural networks tend to prefer solutions with low JE. In other words, neural networks have a JE deficit, the difference between the JE the task demands and the JE the network supplies. This JE deficit applies to all push-forward generative models, and we observe it across one-step and multi-step diffusion, GANs, and Drifting models. We demonstrate that one can reduce the JE deficit and improve generation by 1) choosing low-JE noises, which repairs broken images; 2) using models that supply more JE, which generate better images; and 3) using data that demands less JE, which is easier to generate. Finally, by estimating how much stretch a latent space demands, we can predict which latent spaces will give better FID before any generator is trained.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.28881" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.28881.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.27729" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.27729.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +300,94 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.28420</span>
+          <span class="paper-id">2612.27258</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.28420" target="_blank">OptLoop: Joint Step-and-Loop Allocation for Looped Diffusion Transformers</a>
+        <a href="https://arxiv.org/abs/2612.27258" target="_blank">Understudy: Training-Free IP Protection for Text-to-Image Generation by Reference-Based Early Audit and Escalating Repair</a>
       </h3>
-      <p class="paper-title-zh">OptLoop：面向循环扩散Transformer的步与循环联合分配</p>
-      <p class="paper-authors">Jin Li, Yueye Yang, Tao Chen, Saikun Sun, Chenhui Wu</p>
+      <p class="paper-title-zh">Understudy：通过基于参考的早期审计与升级修复实现文本到图像生成的免训练知识产权保护</p>
+      <p class="paper-authors">Akio Hayakawa, Masato Ishii, Takashi Shibuya, Yuki Mitsufuji</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种无需训练的离线调度器OptLoop，通过联合优化去噪步跳过与循环次数分配，在循环扩散Transformer上实现显著加速且保持生成质量。</div>
-        <div class="summary-section"><strong>方法:</strong> 该方法基于离散ODE误差界，利用12个无标签提示词分析延迟与速度误差，构建精确的马尔可夫动态规划，在跳过步和训练循环次数上进行联合求解，生成静态O(1)查找表，无需在线计算。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在Looped-DiT上，OptLoop在GenEval上以4.1倍加速匹配全深度性能，并在高达10倍加速下优于均匀、解析和缓存基线；该调度可零样本迁移至DPG-Bench和未见引导尺度，并可扩展至Surjo-Image和SDXSv3。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种免训练的方法Understudy，能够在保留用户请求其余部分和与知识产权无关输出的同时，防止文本到图像模型生成受保护的知识产权（如版权角色）。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法首先识别“饱和提示”（无论是否命名或仅描述属性，几乎每个随机种子都会生成该知识产权的提示）。对于这些提示，Understudy仅在必要时修改提示：在生成早期步骤将每个候选图像与少量知识产权参考图像进行审计，仅对未通过的候选进行重新生成，先使用重写提示，再使用指定替代外观的图像锚点。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在FLUX.1-dev上的实验表明，Understudy在饱和提示上的知识产权检测率比最佳基线低2.5至5.5倍，同时保留了大部分请求和与知识产权无关的输出。它还能保护那些任何LLM或VLM都无法命名的角色，而所有基线在这些角色上更频繁地留下知识产权。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Looped diffusion transformers repeat shared blocks at each denoising step, so acceleration can either skip steps via velocity reuse or reduce loop counts. Profiling Looped-DiT shows that fixed overhead outside the loop and straight middle trajectories make skipping incur far less error per millisecond than truncating loops at moderate budgets. Mixed loop counts help when tight budgets leave few active steps. We introduce OptLoop, a training-free offline scheduler guided by a discrete ODE error bound. Specifically, it profiles latencies and velocity errors from 12 unlabeled prompts and solves an exact Markov dynamic program over skipping and trained loop counts, producing a static $O(1)$ lookup table without online computation. On Looped-DiT, OptLoop matches full depth on GenEval at $4.1\times$ speedup and outperforms uniform, analytic, and caching baselines up to $10\times$. The same schedule transfers zero-shot to DPG-Bench and unseen guidance scales, and OptLoop extends to Surjo-Image and SDXSv3.</p>
+        <p>We propose Understudy, a training-free method that prevents text-to-image models from generating a protected IP, such as a copyrighted character, while preserving the rest of the user's request and IP-unrelated outputs. We identify saturated prompts, which produce the IP for nearly every seed, whether they name it (named) or only describe its attributes (attribute-based). On these prompts, steering the generation away from the IP is not enough to avoid it, and a protection must provide an alternative condition that specifies what should appear in place of the IP. Prompt rewriting and anchor-based concept erasure provide such a condition, but rewriting often leaves the IP on attribute-based prompts, and erasure can degrade IP-unrelated outputs. Understudy instead modifies each prompt only as much as needed to avoid the IP. It audits each candidate image at an early generation step against a few reference images of the IP. It regenerates only the rejected candidates, first with a rewritten prompt and then with image anchors that specify an alternative appearance. Experiments with FLUX.1-dev show that Understudy achieves IP detection rates 2.5 to 5.5 times lower than the best baseline on saturated prompts, while preserving most of the request and IP-unrelated outputs. It also protects characters that no LLM or VLM can name, on which every baseline leaves the IP far more often. Code and demo are available at: https://ahykw.github.io/understudy/</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.28420" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.28420.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.27258" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.27258.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.29435</span>
+        </div>
+        <span class="score-badge">相关性 62/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.29435" target="_blank">Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes</a>
+      </h3>
+      <p class="paper-title-zh">深入视觉Token内部：用Walsh振幅建模比特依赖关系</p>
+      <p class="paper-authors">Zehao Chen, Guojun Liu</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出WalshDeg2模型，通过对学习到的乘积分布进行二阶Walsh振幅平方重加权并加入正尾部项来联合建模比特依赖，从而更准确地估计常见视觉token的概率，同时支持精确似然计算和高效采样。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法在乘积分布基础上，用二阶Walsh振幅的平方对分布进行重加权，并引入一个正尾部项以保持概率有效性。每个上下文分支只需一次网络前向传播即可获得精确似然，并支持对M个通道、k个比特进行O(Mk^2)复杂度的采样。作者在冻结的Imagenette上下文以及BitDance-B和H模型上进行了验证，并与参数匹配的伯努利混合模型及官方扩散采样进行对比。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在两个冻结的Imagenette上下文上，四个通道即可恢复从独立比特到比特自回归约74%的验证NLL增益，而参数匹配的伯努利混合模型仅恢复28%。在冻结的BitDance-B和H上，门控八通道头在RTX 4090上生成单张图像的速度约为官方20步扩散的4倍，代价是ImageNet-1k FID约下降1个点。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits. On two frozen Imagenette contexts, four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture. On frozen BitDance-B and H, the gated eight-channel head generates single images about four times as fast as official 20-step diffusion on an RTX 4090 at a cost of about one ImageNet-1k FID point.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.29435" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.29435.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">人工智能</span>
+          <span class="paper-id">2612.29152</span>
+        </div>
+        <span class="score-badge">相关性 62/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.29152" target="_blank">AutoFlow: Autoregressive Normalizing Flows for Next Vector Prediction</a>
+      </h3>
+      <p class="paper-title-zh">AutoFlow：用于下一向量预测的自回归归一化流</p>
+      <p class="paper-authors">Zirui Zhang, Litao Liu, Zilin Yuan, Jingjin Yu, Lijun Yu 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出AutoFlow框架，通过为语言模型配备条件归一化流头来实现连续向量的下一向量预测，在不改变自回归骨干的情况下统一离散与连续数据的建模。</div>
+        <div class="summary-section"><strong>方法:</strong> 在自回归语言模型骨干上附加一个条件归一化流头，用于预测下一个连续向量而非离散token。该框架保持骨干网络不变，通过归一化流直接建模连续输出的条件分布，并支持单次前向评估生成连续输出及其似然。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明，与基于扩散的替代方案相比，AutoFlow更好地连接了生成与理解：为图像生成训练的模型能更有效地迁移到视觉理解任务，同时支持图文交错推理和机器人动作预测，且能单次前向生成连续输出并直接提供其似然，为离散与连续数据的联合自回归建模提供了简单有效的方案。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Next-token prediction gives language models a simple interface for both understanding and generation. Extending this idea to continuous signals such as images and robot actions is challenging because these signals are continuous vectors rather than discrete tokens. We introduce AutoFlow, a framework for next-vector prediction in autoregressive foundation models. Our key idea is to equip a language model with a conditional normalizing flow head that predicts the next continuous vector while leaving the autoregressive backbone unchanged. We find that this simple formulation better connects generation and understanding than diffusion-based alternatives: models trained for image generation transfer more effectively to visual understanding, while also supporting interleaved image-text reasoning and robot action prediction. AutoFlow further generates continuous outputs in a single forward evaluation and provides their likelihood directly. Our results suggest that next-vector prediction via AutoFlow is a simple and effective formulation for joint autoregressive modeling of discrete and continuous data, which provides a new path towards omnimodal generative models.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.29152" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.29152.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     

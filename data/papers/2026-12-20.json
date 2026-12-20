@@ -1,0 +1,143 @@
+[
+  {
+    "id": "2612.28260",
+    "title": "Rollout Endpoint Supervision for Image and Video Generation with Flow Matching",
+    "abstract": "During sampling, an error in the predicted velocity changes the latent used for the next prediction. We fine-tune flow-matching models with an endpoint loss alongside the standard pointwise velocity loss. During training, we select one interval of a base sampling schedule and split it near its midpoint in noise strength. The model takes two Euler substeps within that interval, using the first update to predict the velocity for the second. We compare the resulting endpoint with the analytical endpoint from the same clean sample and noise realization. We recompute the first prediction during backpropagation. At inference, we use the original sampler and keep the number of velocity evaluations fixed for each step budget. We vary dimension-wise dispersion weighting independently. Across four image models evaluated at 8, 12, 16, and 20 Euler steps on 200 training-set prompts, rollout training lowers Clean-FID in all 16 model-budget pairs with either reduction. The gain averages 6.03 points across the two error-reduction schemes. Averaged over pointwise and rollout training, dispersion weighting lowers Clean-FID in 12 of 16 pairs, by 0.53 points on average across all 16. We evaluate two video models on 100 fixed prompt and first-frame pairs. On Wan2.2-TI2V-5B, both rollout configurations improve consistency, smoothness, and aesthetics relative to standard flow matching at every budget while reducing motion intensity. On LTX-2, dispersion-weighted rollout improves background consistency at every budget while reducing motion smoothness. With one training seed per configuration, these comparisons leave open how much timestep sampling, intermediate-state exposure, endpoint supervision, and training computation each contribute to the gains.",
+    "authors": [
+      "Zhihan Gao",
+      "Jiaqing Hu",
+      "Yaowu Hu",
+      "Peng Chen",
+      "Zhenyu Gao",
+      "Hongjia Wu",
+      "Hongxin Zhang"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.28260.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.28260",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "面向图像与视频生成的流匹配模型展开端点监督",
+      "core_contribution": "提出一种在流匹配模型微调中引入展开端点监督的方法，通过在训练时模拟采样过程中的两步欧拉更新并比较预测端点与解析端点，降低采样误差累积，从而在固定采样步数下提升图像与视频生成质量。",
+      "method": "在标准逐点速度损失之外增加端点损失：训练时从基础采样计划中选取一个区间，按噪声强度在中点附近拆分，模型在该区间内执行两个欧拉子步，用第一次更新预测第二步的速度，并将所得端点与同一干净样本和噪声实现下的解析端点比较；反向传播时重新计算第一次预测。推理时沿用原始采样器并保持每步预算的速度评估次数不变，同时独立变化逐维度离散度加权。",
+      "findings": "在四个图像模型、8/12/16/20步欧拉采样和200个训练集提示上，展开训练在全部16个模型-预算组合中均降低Clean-FID，两种误差缩减方案平均降低6.03点；离散度加权在16个组合中的12个降低Clean-FID，平均降低0.53点。在两个视频模型（100个固定提示与首帧对）上，Wan2.2-TI2V-5B中两种展开配置在各预算下均改善一致性、平滑度和美学并降低运动强度；LTX-2中离散度加权展开在各预算下改善背景一致性但降低运动平滑度。由于每种配置仅使用一个训练种子，各因素（时间步采样、中间状态暴露、端点监督和训练计算）对增益的贡献仍待进一步厘清。"
+    }
+  },
+  {
+    "id": "2612.27729",
+    "title": "The Jacobian Energy Deficit in Generative Modeling",
+    "abstract": "Why are noise-to-image generative models hard to train? Why do the best ones need many sampling steps? Why does guidance help so much? We argue that these questions are connected through a single quantity, the Jacobian Energy (JE), which measures how much the noise-to-image map stretches. For a given noise, JE indicates how typical (close to the training set) the resulting image will be. Measured across many noises, a model's JE tracks how good the model is. JE rises when a model is trained for longer, made larger, sampled with more steps or guided. A model's JE also indicates how difficult one generative task is relative to another. The reason behind these connections is that generative modeling demands high JE. Turning a smooth, typically unimodal noise distribution into a multimodal data distribution demands a map that stretches sharply, such that nearby noises may need to map to very different images. The neural network that implements this map must meet that demand, but due to their smoothness bias, neural networks tend to prefer solutions with low JE. In other words, neural networks have a JE deficit, the difference between the JE the task demands and the JE the network supplies. This JE deficit applies to all push-forward generative models, and we observe it across one-step and multi-step diffusion, GANs, and Drifting models. We demonstrate that one can reduce the JE deficit and improve generation by 1) choosing low-JE noises, which repairs broken images; 2) using models that supply more JE, which generate better images; and 3) using data that demands less JE, which is easier to generate. Finally, by estimating how much stretch a latent space demands, we can predict which latent spaces will give better FID before any generator is trained.",
+    "authors": [
+      "Konpat Preechakul",
+      "Jorge Diaz Chao",
+      "Donghoon Ahn",
+      "Runqian Wang",
+      "A. Sophia Koepke",
+      "Nicolas Dufour",
+      "Alexei A. Efros"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.27729.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.27729",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "生成建模中的雅可比能量亏缺",
+      "core_contribution": "论文提出雅可比能量（JE）这一统一量，用以解释噪声到图像生成模型训练困难、需要多步采样以及引导有效的原因，并指出神经网络因平滑性偏置而存在JE亏缺，即任务所需JE与网络提供JE之间的差距。",
+      "method": "作者通过理论分析定义JE为噪声到图像映射的拉伸程度，并在一步和多步扩散模型、GAN以及Drifting模型上观测JE与模型质量的关系。他们进一步通过选择低JE噪声、使用能提供更多JE的模型以及使用需求更低JE的数据来验证减少JE亏缺可改善生成，并利用潜在空间所需拉伸量的估计预测FID。",
+      "findings": "JE随训练时间增长、模型增大、采样步数增加和引导使用而上升，且与模型质量正相关；JE亏缺普遍存在于各类推前生成模型中；选择低JE噪声可修复破损图像，提供更多JE的模型生成更好图像，需求更低JE的数据更易生成；通过估计潜在空间所需拉伸量可在训练生成器前预测其FID表现。"
+    }
+  },
+  {
+    "id": "2612.27258",
+    "title": "Understudy: Training-Free IP Protection for Text-to-Image Generation by Reference-Based Early Audit and Escalating Repair",
+    "abstract": "We propose Understudy, a training-free method that prevents text-to-image models from generating a protected IP, such as a copyrighted character, while preserving the rest of the user's request and IP-unrelated outputs. We identify saturated prompts, which produce the IP for nearly every seed, whether they name it (named) or only describe its attributes (attribute-based). On these prompts, steering the generation away from the IP is not enough to avoid it, and a protection must provide an alternative condition that specifies what should appear in place of the IP. Prompt rewriting and anchor-based concept erasure provide such a condition, but rewriting often leaves the IP on attribute-based prompts, and erasure can degrade IP-unrelated outputs. Understudy instead modifies each prompt only as much as needed to avoid the IP. It audits each candidate image at an early generation step against a few reference images of the IP. It regenerates only the rejected candidates, first with a rewritten prompt and then with image anchors that specify an alternative appearance. Experiments with FLUX.1-dev show that Understudy achieves IP detection rates 2.5 to 5.5 times lower than the best baseline on saturated prompts, while preserving most of the request and IP-unrelated outputs. It also protects characters that no LLM or VLM can name, on which every baseline leaves the IP far more often. Code and demo are available at: https://ahykw.github.io/understudy/",
+    "authors": [
+      "Akio Hayakawa",
+      "Masato Ishii",
+      "Takashi Shibuya",
+      "Yuki Mitsufuji"
+    ],
+    "published": "2026-12-16",
+    "updated": "2026-12-16",
+    "categories": [
+      "cs.CV",
+      "cs.CR",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.27258.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.27258",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "Understudy：通过基于参考的早期审计与升级修复实现文本到图像生成的免训练知识产权保护",
+      "core_contribution": "提出了一种免训练的方法Understudy，能够在保留用户请求其余部分和与知识产权无关输出的同时，防止文本到图像模型生成受保护的知识产权（如版权角色）。",
+      "method": "该方法首先识别“饱和提示”（无论是否命名或仅描述属性，几乎每个随机种子都会生成该知识产权的提示）。对于这些提示，Understudy仅在必要时修改提示：在生成早期步骤将每个候选图像与少量知识产权参考图像进行审计，仅对未通过的候选进行重新生成，先使用重写提示，再使用指定替代外观的图像锚点。",
+      "findings": "在FLUX.1-dev上的实验表明，Understudy在饱和提示上的知识产权检测率比最佳基线低2.5至5.5倍，同时保留了大部分请求和与知识产权无关的输出。它还能保护那些任何LLM或VLM都无法命名的角色，而所有基线在这些角色上更频繁地留下知识产权。"
+    }
+  },
+  {
+    "id": "2612.29435",
+    "title": "Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes",
+    "abstract": "Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits. On two frozen Imagenette contexts, four channels recover about 74% of the validation NLL gain from independent bits to bit autoregression, versus 28% for a parameter-matched Bernoulli mixture. On frozen BitDance-B and H, the gated eight-channel head generates single images about four times as fast as official 20-step diffusion on an RTX 4090 at a cost of about one ImageNet-1k FID point.",
+    "authors": [
+      "Zehao Chen",
+      "Guojun Liu"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.29435.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.29435",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "深入视觉Token内部：用Walsh振幅建模比特依赖关系",
+      "core_contribution": "提出WalshDeg2模型，通过对学习到的乘积分布进行二阶Walsh振幅平方重加权并加入正尾部项来联合建模比特依赖，从而更准确地估计常见视觉token的概率，同时支持精确似然计算和高效采样。",
+      "method": "该方法在乘积分布基础上，用二阶Walsh振幅的平方对分布进行重加权，并引入一个正尾部项以保持概率有效性。每个上下文分支只需一次网络前向传播即可获得精确似然，并支持对M个通道、k个比特进行O(Mk^2)复杂度的采样。作者在冻结的Imagenette上下文以及BitDance-B和H模型上进行了验证，并与参数匹配的伯努利混合模型及官方扩散采样进行对比。",
+      "findings": "在两个冻结的Imagenette上下文上，四个通道即可恢复从独立比特到比特自回归约74%的验证NLL增益，而参数匹配的伯努利混合模型仅恢复28%。在冻结的BitDance-B和H上，门控八通道头在RTX 4090上生成单张图像的速度约为官方20步扩散的4倍，代价是ImageNet-1k FID约下降1个点。"
+    }
+  },
+  {
+    "id": "2612.29152",
+    "title": "AutoFlow: Autoregressive Normalizing Flows for Next Vector Prediction",
+    "abstract": "Next-token prediction gives language models a simple interface for both understanding and generation. Extending this idea to continuous signals such as images and robot actions is challenging because these signals are continuous vectors rather than discrete tokens. We introduce AutoFlow, a framework for next-vector prediction in autoregressive foundation models. Our key idea is to equip a language model with a conditional normalizing flow head that predicts the next continuous vector while leaving the autoregressive backbone unchanged. We find that this simple formulation better connects generation and understanding than diffusion-based alternatives: models trained for image generation transfer more effectively to visual understanding, while also supporting interleaved image-text reasoning and robot action prediction. AutoFlow further generates continuous outputs in a single forward evaluation and provides their likelihood directly. Our results suggest that next-vector prediction via AutoFlow is a simple and effective formulation for joint autoregressive modeling of discrete and continuous data, which provides a new path towards omnimodal generative models.",
+    "authors": [
+      "Zirui Zhang",
+      "Litao Liu",
+      "Zilin Yuan",
+      "Jingjin Yu",
+      "Lijun Yu",
+      "Chengzhi Mao"
+    ],
+    "published": "2026-12-17",
+    "updated": "2026-12-17",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.29152.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.29152",
+    "primary_category": "cs.AI",
+    "score": 62,
+    "summary": {
+      "title_zh": "AutoFlow：用于下一向量预测的自回归归一化流",
+      "core_contribution": "提出AutoFlow框架，通过为语言模型配备条件归一化流头来实现连续向量的下一向量预测，在不改变自回归骨干的情况下统一离散与连续数据的建模。",
+      "method": "在自回归语言模型骨干上附加一个条件归一化流头，用于预测下一个连续向量而非离散token。该框架保持骨干网络不变，通过归一化流直接建模连续输出的条件分布，并支持单次前向评估生成连续输出及其似然。",
+      "findings": "实验表明，与基于扩散的替代方案相比，AutoFlow更好地连接了生成与理解：为图像生成训练的模型能更有效地迁移到视觉理解任务，同时支持图文交错推理和机器人动作预测，且能单次前向生成连续输出并直接提供其似然，为离散与连续数据的联合自回归建模提供了简单有效的方案。"
+    }
+  }
+]
