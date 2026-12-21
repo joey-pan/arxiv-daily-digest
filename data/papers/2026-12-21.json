@@ -1,0 +1,143 @@
+[
+  {
+    "id": "2612.30813",
+    "title": "IterUI: Learning DOM-Grounded Local Visual Code Editing for UI-to-Code",
+    "abstract": "Vision-language models (VLMs) can generate executable webpages from UI screenshots, yet correcting their remaining visual discrepancies remains challenging. Existing full-page refinement treats each correction as another page-generation step, leaving the correspondence between a local visual error and its responsible code implicit and potentially disturbing already-correct regions. We instead formulate UI refinement as local visual code editing, where each action pairs a grounded DOM component with an executable code update whose effect is evaluated after full-page rendering. Based on this formulation, we propose IterUI, a closed-loop framework that detects discrepancies between a reference screenshot and the current rendering, grounds them to DOM components, and generates targeted patches from localized visual evidence, component code, and ancestor layout context. IterUI masks non-target pixels while preserving the original image canvas, retaining the position and scale information needed for visual correction. Each patch is reintegrated into the complete page and accepted only after render-based verification. Because the framework requires only editable source code, browser renders, and the rendered DOM, it can also refine outputs from existing VLMs without updating their parameters. We further train IterUI-Coder-8B on refinement trajectories and optimize its code-generating actions using Group-Scored Relative Policy Optimization (GSRPO), which jointly evaluates groups of rendered candidates to construct comparative visual rewards. Across four UI-to-code benchmarks, using a test-time judge distinct from the training reward model, IterUI-Coder-8B achieves the highest VLM scores among the evaluated open-source models. On UIHTML, IterUI further raises its VLM score from 66.80 to 69.12.",
+    "authors": [
+      "Guanzhong He",
+      "Yunjia Qi",
+      "Zhen Yang",
+      "Bin Xu",
+      "Lei Hou",
+      "Juanzi Li"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-18",
+    "categories": [
+      "cs.CV",
+      "cs.CL"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.30813.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.30813",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "IterUI：学习基于DOM定位的局部视觉代码编辑用于UI转代码",
+      "core_contribution": "论文提出将UI精炼重新定义为局部视觉代码编辑，并构建了IterUI闭环框架，通过检测参考截图与当前渲染之间的差异、定位到DOM组件并生成针对性补丁，实现无需更新模型参数的迭代式UI代码修正。",
+      "method": "IterUI框架检测参考截图与当前渲染之间的视觉差异，将其定位到具体DOM组件，并基于局部视觉证据、组件代码和祖先布局上下文生成可执行代码补丁。该方法在保留原始图像画布的同时遮蔽非目标像素，以维持视觉修正所需的位置和尺度信息；每个补丁重新整合到完整页面后，仅在基于渲染的验证通过后才被接受。此外，作者在精炼轨迹上训练了IterUI-Coder-8B，并使用分组评分相对策略优化（GSRPO）联合评估渲染候选组以构建比较性视觉奖励。",
+      "findings": "在四个UI转代码基准测试中，使用与训练奖励模型不同的测试时评判器，IterUI-Coder-8B在所评估的开源模型中取得了最高的VLM分数。在UIHTML基准上，IterUI将其VLM分数从66.80提升至69.12。"
+    }
+  },
+  {
+    "id": "2612.30448",
+    "title": "PITA: Unified Multimodal Flow Modeling in Raw Pixel Space",
+    "abstract": "Unified continuous multimodal flows model images and text inside a single flow-matching Transformer, yet existing methods still operate in frozen latent spaces through external visual codecs. This design imposes a single-encoder trade-off between spatial structure and semantics, adds deployment overhead, and relies on lossy fixed-resolution representations. In this work, we propose PITA, a unified continuous multimodal flow operating directly on raw pixels without external visual encoders or decoders at inference. During training, PITA internalizes complementary geometric and semantic priors into a middle Transformer layer through bidirectional dual-teacher alignment, paired with stabilized single-pass pixel-text flow modeling and confidence-gated parallel text decoding. Controlled comparisons show that training-time dual-teacher supervision breaks the single-encoder trade-off of frozen codecs with less than half the deployed parameters, improves steadily with model scale, and also boosts the weaker modality of frozen-codec backbones. Trained from scratch without pretrained language models, PITA matches or surpasses strong generation-only, LLM-initialized, and latent-flow baselines on text-to-image generation at half the sampling evaluations, while leading non-LLM unified models across most visual understanding benchmarks. Combining zero visual-codec overhead with single-pass guided generation and few-step parallel decoding, it runs 1.6$\\times$ faster on generation and 6.5$\\times$ faster on visual question answering than JUICE-2B on a single GPU with far fewer deployed parameters. Operating directly in pixel space further enables local image editing with bit-exact preservation outside edited patches, order-free coupled spatial planning, and zero-shot resolution and aspect-ratio extrapolation.",
+    "authors": [
+      "Yi Zhang",
+      "Run Luo",
+      "Xiaohao Liu",
+      "Jiaheng Wei",
+      "Lu Wang",
+      "Xiaobo Xia"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-18",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.30448.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.30448",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "PITA：原始像素空间中的统一多模态流建模",
+      "core_contribution": "提出PITA，一种直接在原始像素空间运行、无需外部视觉编解码器的统一连续多模态流匹配模型，通过训练时双教师对齐内化几何与语义先验，在生成与理解任务上以更少参数和更快速度达到或超越现有基线。",
+      "method": "PITA在单个流匹配Transformer中直接对原始像素和文本进行建模，推理时无需外部视觉编码器或解码器。训练阶段通过双向双教师对齐将互补的几何与语义先验注入Transformer中间层，并结合稳定的单次像素-文本流建模与置信度门控的并行文本解码。该方法从头训练，不依赖预训练语言模型。",
+      "findings": "受控实验表明，训练时双教师监督以不到一半的部署参数打破了冻结编解码器的单编码器权衡，并随模型规模稳定提升，同时也能增强冻结编解码器骨干中较弱模态。PITA在文本到图像生成上以一半采样评估次数匹配或超越强生成专用、LLM初始化及潜在流基线，在多数视觉理解基准上领先非LLM统一模型。相比JUICE-2B，单GPU上生成速度快1.6倍、视觉问答快6.5倍，且部署参数远少。直接在像素空间运行还支持编辑区域外比特精确保持的局部图像编辑、无序耦合空间规划以及零样本分辨率和宽高比外推。"
+    }
+  },
+  {
+    "id": "2612.30465",
+    "title": "Learning Spatial-Pyramid Visual Representations for Autoregressive Image Generation",
+    "abstract": "Autoregressive image generation relies on two coupled components: visual token representation and token distribution modeling. Many existing tokenizers preserve spatial correspondence through single-scale grids or aggregate global information with flat sequences, leaving the organization of tokens across spatial granularities largely unexplored. Although end-to-end training aligns representation learning with generation objectives, it does not by itself determine how hierarchical visual information should be organized for conditional prediction. We introduce a spatial-pyramid 1D visual representation that organizes global tokens and regional tokens at multiple spatial granularities within a single 1D sequence. The corresponding context model generates global tokens causally and predicts each regional level in parallel, conditioned on all coarser groups, yielding a global-to-local factorization. This factorization retains all latent tokens while reducing sequential decoding depth compared with token-wise prediction. We jointly optimize the tokenizer and context model so that the learned representation adapts to the proposed factorization. With distribution-alignment post-training and classifier-free guidance, our large model achieves a gFID of 1.21 on ImageNet at $256\\times256$ resolution using 19 sequential decoding steps.",
+    "authors": [
+      "Jinhua Zhang",
+      "Leheng Zhang",
+      "Wei Long",
+      "Zihong Zhang",
+      "Xinchun Ji",
+      "Xun Jiang",
+      "Shuhang Gu"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-18",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.30465.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.30465",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "学习用于自回归图像生成的空间金字塔视觉表示",
+      "core_contribution": "提出了一种空间金字塔一维视觉表示，将多空间粒度的全局与区域令牌组织在单一序列中，并配合全局到局部的因果分解上下文建模，在保持全部潜在令牌的同时显著降低顺序解码深度。",
+      "method": "设计空间金字塔1D表示，将全局令牌与多个空间粒度的区域令牌统一排列；上下文模型对全局令牌进行因果生成，并以所有更粗粒度组为条件并行预测每个区域层级，形成全局到局部的因子化；联合优化分词器与上下文模型使表示适配该因子化，并结合分布对齐后训练与无分类器引导。",
+      "findings": "在ImageNet 256×256分辨率上，大模型仅用19步顺序解码即达到gFID 1.21，表明该空间金字塔表示与全局到局部因子化在保持表示完整性的同时有效提升了生成效率与质量。"
+    }
+  },
+  {
+    "id": "2612.30390",
+    "title": "PRISM: Progressive Initial Noise Optimization on a Spherical Manifold for Training-free Inpainting",
+    "abstract": "Optimizing the initial noise of pretrained text-to-image models enables training-free inpainting with strong structural consistency, but existing approaches require full denoising trajectories at every optimization iteration, making optimization costly. We observe that Jacobian-free noise optimization primarily improves low-frequency structure, which can be captured by early partial-denoising clean estimates. Building on this insight, we propose PRISM, which efficiently optimizes initial noise using intermediate clean estimates, allocating shallow denoising depths to structural alignment and deeper ones to detail refinement. Since updates guided by these estimates can inflate the noise, PRISM suppresses this drift by constraining the noise to a fixed-norm manifold and projecting Adam updates in its own adaptive metric. Across three inpainting benchmarks, PRISM achieves the lowest LPIPS and FID among the evaluated training-free methods while reducing the cost of noise optimization by more than half.",
+    "authors": [
+      "Jiwon Jeong",
+      "Sungjoon Choi"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-18",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.30390.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.30390",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "PRISM：球面流形上的渐进式初始噪声优化用于免训练图像修复",
+      "core_contribution": "论文提出PRISM方法，通过利用早期部分去噪的干净估计来高效优化初始噪声，在免训练图像修复中实现强结构一致性，同时将噪声优化成本降低一半以上。",
+      "method": "PRISM观察到无雅可比噪声优化主要改善低频结构，可由早期部分去噪的干净估计捕获。基于此，方法使用中间干净估计优化初始噪声，浅层去噪深度用于结构对齐，深层用于细节精炼。为抑制估计引导更新导致的噪声膨胀，PRISM将噪声约束在固定范数流形上，并在其自适应度量中投影Adam更新。",
+      "findings": "在三个图像修复基准上，PRISM在评估的免训练方法中取得了最低的LPIPS和FID，同时将噪声优化成本降低了超过一半。"
+    }
+  },
+  {
+    "id": "2612.30338",
+    "title": "Semantic Compass: Directional Self-Check Test-Time Scaling for Prompt-Faithful Image Generation",
+    "abstract": "Unified multimodal diffusion models (UMDMs) have been advancing rapidly, yet their image generation still struggles to maintain semantic faithfulness to the prompt. Since the understanding branch of a UMDM can analyze semantics and verify results, test-time scaling (TTS) offers a training-free remedy. However, existing TTS methods return the verification feedback either as a score, which can only rank candidates, or as a rewritten prompt, which risks semantic drift and lacks strength control. We therefore ask: for TTS on UMDMs, is there a better form in which to return this feedback? We propose Semantic Compass, a self-check TTS framework for UMDMs that returns the feedback as a direction in the conditioning space. Semantic Compass leverages the understanding branch to check the semantic attribute consistency between the decoded intermediate image and the original prompt. It then constructs a contrastive prompt from the inconsistent attributes, which describes what the image actually shows, and takes the difference between the original and the contrastive prompt in the conditioning space to obtain a semantic attribute residual. This residual is scaled and injected into the early timesteps of the next generation attempt, providing a targeted correction of adjustable strength while leaving the original prompt intact. Extensive experiments and analysis validate the effectiveness and efficiency of Semantic Compass.",
+    "authors": [
+      "Yu Zhang",
+      "Jialei Zhou",
+      "Jiankai Zuo",
+      "Tianyu Wang",
+      "Yu Zhang",
+      "Zhiqiang Kou",
+      "Qi Zhang",
+      "Lei Zhu",
+      "Changwei Wang"
+    ],
+    "published": "2026-12-18",
+    "updated": "2026-12-18",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.30338.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.30338",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "语义罗盘：面向提示忠实图像生成的方向性自检测试时缩放",
+      "core_contribution": "提出Semantic Compass，一种用于统一多模态扩散模型（UMDM）的自检测试时缩放框架，将验证反馈以条件空间中的方向（语义属性残差）形式返回，而非传统的分数或重写提示，从而在保持原始提示不变的前提下实现可调强度的定向修正，提升图像生成的语义忠实度。",
+      "method": "利用UMDM的理解分支检查解码后的中间图像与原始提示之间的语义属性一致性；针对不一致的属性构建描述图像实际内容的对比提示；在条件空间中取原始提示与对比提示之差，得到语义属性残差；将该残差缩放后注入下一次生成尝试的早期时间步，实现有针对性的强度可调修正，同时保持原始提示完整不变。",
+      "findings": "大量实验与分析验证了Semantic Compass的有效性和高效性，表明以方向形式返回验证反馈能够比基于分数排序或提示重写的方法更有效地提升生成图像对原始提示的语义忠实度，同时避免语义漂移并支持修正强度的灵活控制。"
+    }
+  }
+]
