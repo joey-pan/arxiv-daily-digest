@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-22</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | 机器学习: 1</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">机器学习</span>
+          <span class="paper-id">2612.32883</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.32883" target="_blank">VeriWeb-RL: Agentic Reinforcement Learning for Multimodal Web Generation with Verifiable Rewards</a>
+      </h3>
+      <p class="paper-title-zh">VeriWeb-RL：基于可验证奖励的多模态网页生成智能体强化学习</p>
+      <p class="paper-authors">Xingjian Tao, Yifan Song, Yiwei Wang, Yujun Cai, Xinghua Qu 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出VeriWeb-RL框架，用基于浏览器几何与截图视觉结构的确定性可验证奖励替代昂贵的VLM评判，通过GRPO联合优化规划与HTML生成，实现多模态网页生成的智能体强化学习。</div>
+        <div class="summary-section"><strong>方法:</strong> 该框架将浏览器渲染的几何信息与截图级视觉结构相结合，对固定渲染页面和评分配置计算确定性奖励，无需VLM奖励模型。采用共享的最终页面奖励，通过GRPO算法同时优化规划与HTML生成两个阶段。奖励消融实验用于验证几何反馈与截图反馈的互补作用。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在MM-WebGen-Bench上，VeriWeb-RL在全部六个评估维度上均优于Qwen3.5-9B基座模型；奖励消融实验支持几何与截图反馈的互补性。在WebGen-Bench上的补充评估显示，基座模型的通用网页生成能力未出现退化。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Multimodal web generation is inherently an agentic task that requires models to coordinate structure, visual design, and diverse media elements. While reinforcement learning offers a promising way to improve such agents beyond supervised imitation, its effectiveness depends on the quality of the reward signals. Existing approaches often rely on costly VLM-based judgments, which can be noisy, difficult to reproduce, and inefficient for large-scale online optimization. Simple handcrafted rules, in turn, provide only limited feedback on visual quality. We propose VeriWeb-RL, an agentic reinforcement learning framework for multimodal web generation with verifiable rewards. VeriWeb-RL combines browser-grounded geometry with screenshot-level visual structure to compute deterministic rewards for a fixed rendered page and scoring configuration, without a VLM reward judge. A shared final-page reward jointly optimizes planning and HTML generation through GRPO. Experiments on MM-WebGen-Bench show improvements over the Qwen3.5-9B base model across all six evaluated dimensions, with reward ablations supporting the complementary roles of geometry and screenshot feedback. Supplementary evaluation on WebGen-Bench shows no observed degradation in the base model's general webpage-generation capabilities.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.32883" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.32883.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.35009</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.35009" target="_blank">Analyzing and Stabilizing Classifier Score Distillation for Text-to-Image Synthesis</a>
+      </h3>
+      <p class="paper-title-zh">分析与稳定文本到图像合成中的分类器分数蒸馏</p>
+      <p class="paper-authors">Liangyu Yuan, Dongyang Liu, Zheng Xiong</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文系统分析了分类器分数蒸馏（CSD）中CFG增强项（CA）为何有效，并重新将分类器分数定位为核心蒸馏信号，进而提出稳定该信号的训练策略。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先通过合成实验说明更细粒度的条件分组会产生更具判别性的分类器分数方向，并通过插值实验探测文本到图像模型中的分数空间机制。随后在CSD框架下比较分布匹配（含fake侧与学生侧跟踪策略）与过渡锚定方法，后者利用冻结教师动态约束学生过渡而无需在线维护fake分数模型，并为过渡锚定变体加入最终步感知损失以缓解过饱和与局部细节退化。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 保留更多细粒度条件分数信息可延长有效蒸馏阶段；在SD3.5-M/L与FLUX.2-Klein-4B/9B上的实验表明，两类方法均能提升训练稳定性，但在偏好导向质量、教师一致性与计算成本之间存在权衡。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Distribution Matching Distillation (DMD) accelerates diffusion and flow-matching models by compressing their iterative sampling process into a few steps. Recent work shows that its gradient can be decomposed into a DM term and a CFG-augmentation (CA) term, with CA providing a particularly strong distillation signal in text-to-image generation. Yet why CA is effective, and what constraints are needed to stabilize it, remain underexplored. To analyze its effectiveness, we first conduct synthetic experiments illustrating that finer condition groupings yield more discriminative classifier-score directions. We then probe the corresponding score-space mechanism in text-to-image models through interpolation, where retaining more fine-condition score information prolongs the effective distillation phase. These findings further support repositioning classifier score as the central distillation signal, motivating a reconsideration of stabilization within the classifier score distillation (CSD) framework. Within this framing, we ask whether sustaining CA necessarily requires online estimation of the evolving student distribution. We compare distribution matching, including fake and student side tracking strategies, with transition anchoring, which instead constrains student transitions using frozen teacher dynamics without maintaining an online fake-score model. We further equip transition-anchoring variants with a final-step perceptual loss to alleviate CA-induced oversaturation and local-detail degradation. Empirical analysis across SD3.5-M/L and FLUX.2-Klein-4B/9B demonstrates that both families improve training stability, while revealing trade-offs among preference-oriented quality, teacher agreement, and computational cost. Code: https://github.com/851695e35/ASCSD.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.35009" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.35009.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.35006</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.35006" target="_blank">Imprint Learning for Few-Step Generative Modeling</a>
+      </h3>
+      <p class="paper-title-zh">印记学习：面向少步生成建模</p>
+      <p class="paper-authors">Ray Zhang, Weirui Ye</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出印记学习（Imprint Learning）后训练框架，通过为每个提示选择教师生成的目标并设计吸引场以在匹配学生样本时保留目标属性，从而在少步生成中同时提升多样性和真实感，无需参考图像或外部奖励。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法首先利用学生多样性和构图准确性与其教师生成目标一致的性质，进行逐提示的目标选择；然后引入吸引场，在教师特征空间中将完成的学生样本与所选目标匹配，以保留目标的多样性和构图属性；该过程将布局学习与学生自身生成的细化分离，无需参考图像或外部奖励信号。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在512x512分辨率下，4步SD3.5-Medium学生在评估的少步基线（包括使用真实图像或奖励训练的基线）中取得最低FID和最高多样性；印记学习在FID、多样性和GenEval上匹配或超过其教师目标，同时推理延迟降低5.2倍。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Interactive image creation demands fast generative models that produce diverse images faithful to user prompts. Compressing a multi-step teacher generator into a few-step student accelerates sampling, but often sacrifices output diversity or realism. We show that a student's diversity and compositional accuracy track those of its teacher-generated targets, enabling effective per-prompt target selection, which unlocks much larger gains when the matching loss preserves those targets. We therefore introduce Imprint Learning, a post-training framework that pairs target selection with an attraction field designed to preserve the selected targets' properties when matching completed student samples in the teacher's feature space. This method separates layout learning from refinement of the student's own generations, requiring no reference images or external rewards. At 512x512 resolution, our 4-step SD3.5-Medium student achieves the lowest FID and highest diversity among the evaluated few-step baselines, including those trained with real images or rewards. Imprint Learning matches or exceeds its teacher targets in FID, diversity, and GenEval at 5.2x lower inference latency. Our method provides a scalable objective for training fast generators of diverse, high-quality images.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.35006" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.35006.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.34608</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.34608" target="_blank">Leveraging Diffusion MLLMs for Image Editing via Dynamic Masked Generation</a>
+      </h3>
+      <p class="paper-title-zh">利用扩散多模态大语言模型通过动态掩码生成进行图像编辑</p>
+      <p class="paper-authors">Zhen Wang, Yilei Jiang, Fengda Zhang, Han-Jia Ye, Jun Xiao 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出DynEdit，一个无需训练的通用框架，通过动态掩码生成更好地利用扩散多模态大语言模型的内在生成特性，实现灵活且忠实的文本引导图像编辑。</div>
+        <div class="summary-section"><strong>方法:</strong> 采用并行双分支框架实现动态掩码生成，包含三个关键设计：动态编辑定位自动识别可编辑token；自适应源引导根据编辑区域和生成步骤调整源图像保留程度；编辑感知token解码动态优化解码调度以提高生成可靠性。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在多种图像基准上的大量实验表明，DynEdit在无掩码和外部掩码引导设置下均能持续提升编辑质量、编辑效率和源图像保留效果，并在多种编辑场景中展现出强泛化能力。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Diffusion Multimodal Large Language Models (dMLLMs) have recently emerged as a powerful paradigm for multimodal generation. Their localized and progressive masked generation property naturally provides a promising foundation for training-free text-based image editing, \ie, explicitly preserving editing-irrelevant regions from the source image, while treating regions to be edited as masked tokens for regeneration guided by the target prompt. Existing dMLLM-based editing method, however, relies on fixed edit masks, static source guidance, and pre-defined generation trajectories, resulting in inflexible edit localization and degraded source consistency. In this paper, we propose DynEdit, a general training-free framework that better exploits the intrinsic generation properties of dMLLMs for flexible and faithful image editing. Specifically, we introduce a parallel dual-branch framework that enables dynamic masked generation with three key designs: 1) Dynamic edit localization to automatically identify editable tokens throughout generation. 2) Adaptive source guidance to adjust source preservation according to specific editing areas and generation steps. 3) Edit-aware token decoding to dynamically refine the decoding schedule for more reliable generation. Extensive experiments on diverse image benchmarks have demonstrated that DynEdit consistently improves editing quality, editing efficiency, and source preservation under both mask-free and external mask-grounded settings, exhibiting strong generalization in various editing scenarios.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.34608" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.34608.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.34558</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.34558" target="_blank">HoltSeer: Exponential Smoothing for Robust Cache-then-Forecast in Highly Accelerated Diffusion Sampling</a>
+      </h3>
+      <p class="paper-title-zh">HoltSeer：面向高度加速扩散采样中鲁棒“缓存-预测”的指数平滑方法</p>
+      <p class="paper-authors">Bukun Huang, Benlei Cui, Zhizeng Ye, Xuemei Dong, Jingqun Tang 等 (9 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种无需训练的缓存-预测方法HoltSeer，通过受Holt指数平滑启发的平滑水平-趋势状态来建模局部扩散特征演化，在高加速比下实现了更鲁棒的缓存预测。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法将缓存特征分解为水平分量（总结近期缓存特征）和趋势分量（追踪局部方向变化），并引入趋势缩放系数控制外推。预测器通过有界递归预测序列实现，并周期性执行完整网络评估，预测特征与计算特征进入相同的状态更新流程。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在FLUX.1-dev、Qwen-Image和Wan2.1上的实验表明，在大缓存间隔下，HoltSeer相比所评估的缓存基线在基于参考的保真度上有所提升，同时保持了有竞争力的延迟。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Feature caching offers training-free acceleration for diffusion models by skipping selected network evaluations. Cache-then-reuse methods substitute cached features, whereas cache-then-forecast methods predict their temporal evolution. At high acceleration ratios, computed features become sparse, making forecasts over the intervening timesteps increasingly sensitive to local modeling errors. The challenge is to represent local feature evolution accurately with a lightweight predictor under this limited computation budget. We propose HoltSeer, a training-free cache-then-forecast method that models local diffusion feature evolution through a smoothed level--trend state inspired by Holt's exponential smoothing. The level component summarizes recent cached features, the trend component tracks local directional changes, and a trend-scaling coefficient controls extrapolation. We implement this predictor through a bounded sequence of recursive forecasts with periodic full network evaluations; predicted features enter the same state update as computed features. Experiments on FLUX.1-dev, Qwen-Image, and Wan2.1 show improved reference-based fidelity over the evaluated caching baselines at large cache intervals while retaining competitive latency. Our code is available at https://github.com/Alibaba-VELLDEPTH/HoltSeer.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.34558" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.34558.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
