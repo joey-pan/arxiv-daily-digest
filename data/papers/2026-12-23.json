@@ -1,0 +1,140 @@
+[
+  {
+    "id": "2612.36434",
+    "title": "Make Room for the Text: Self-Evolving Agentic Text-Scene Co-Design for Informative Video Generation",
+    "abstract": "Informative videos, such as tutorials, advertisements, and public-service videos, combine visual content and on-screen text to deliver specific messages. Generating such videos requires exact text to appear at the requested times and locations without obscuring the main subject. However, current methods often produce incorrect or poorly placed text and fail to coordinate it with the generated scene. To systematically study this problem, we introduce IVBench, a benchmark across five domains that jointly evaluates on-screen text, scene content and layout, and text-scene coordination. To improve text-scene coordination, we propose ACT, an agentic framework for text-scene co-design that plans text and scene together but renders them separately. ACT uses a shared layout contract to reserve space for text and guide subject placement before scene generation. It then adapts text placement to the generated scene, renders the required strings, and uses verification feedback for targeted repair. To reduce recurring errors and enable persistent system improvement, we further make ACT self-evolving through verifier-guided dual evolution, which uses shared execution feedback to update both the harness and the video generator. Experiments on IVBench show that ACT consistently improves text control and text-scene coordination over strong commercial and open-weight baselines, with further gains from dual evolution. Compared with the best competing methods, ACT raises timing from 0.831 to 0.933 and text-subject separation from 0.805 to 0.918. Our project page is at https://zhenbangdu.github.io/ACT-project-page/.",
+    "authors": [
+      "Zhenbang Du",
+      "Yang Jiao",
+      "Manan Biyani",
+      "Wenke Lee",
+      "Yan Gao"
+    ],
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.36434.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.36434",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "为文本留出空间：面向信息型视频生成的自进化智能体文本-场景协同设计",
+      "core_contribution": "论文提出了IVBench基准和ACT框架，用于系统评估并改进信息型视频中屏幕文本与生成场景的协同设计，并通过自进化机制持续提升系统性能。",
+      "method": "ACT采用智能体框架，将文本与场景联合规划但分开渲染：先通过共享布局契约预留文本空间并引导主体放置，再根据生成场景自适应调整文本位置并渲染所需字符串，最后利用验证反馈进行针对性修复。此外，通过验证器引导的双重进化机制，利用共享执行反馈同时更新执行框架和视频生成器，实现系统自进化。",
+      "findings": "在IVBench上的实验表明，ACT在文本控制和文本-场景协同方面持续优于强商业和开源基线，双重进化带来进一步提升。与最佳竞争方法相比，ACT将时间准确性从0.831提升至0.933，文本-主体分离度从0.805提升至0.918。"
+    }
+  },
+  {
+    "id": "2612.36844",
+    "title": "Erase Where It Matters: Spatially Targeted Concept Unlearning",
+    "abstract": "Flow-based text-to-image models can generate highly realistic images, including legally protected content such as trademarks. Existing concept-erasure methods can remove unwanted concepts, but their modifications can also affect unrelated image content. This is particularly important for tasks such as brand removal, which requires removing brand-specific features while preserving the rest of the image. To address this, we introduce EWiM (Erase Where It Matters), a spatially targeted concept-unlearning method that uses spatial masks to balance concept erasure and preservation during training. Our approach encourages the removal of the target concept within the masked region while preserving the original model's predictions outside it. It further incorporates targeted attention suppression and object-region regularization to minimize unintended changes. On the UNBRANDING benchmark, our method achieves the highest unbranding score among reported methods and improves over a same-pipeline unmasked baseline. These results show that spatially targeted unlearning improves the trade-off between erasure and preservation, and additional experiments on nudity and celebrity erasure suggest that it extends to other spatially localized concepts.",
+    "authors": [
+      "Mateusz Zbrocki",
+      "Maciej Zięba",
+      "Przemysław Spurek"
+    ],
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.36844.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.36844",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "在关键处擦除：空间定向的概念遗忘",
+      "core_contribution": "提出EWiM方法，通过空间掩码在训练中平衡概念擦除与图像内容保留，实现空间定向的概念遗忘，特别适用于品牌移除等需要仅删除特定区域特征的任务。",
+      "method": "该方法利用空间掩码引导训练，在掩码区域内鼓励移除目标概念，同时在区域外保持原始模型的预测不变；并引入定向注意力抑制和对象区域正则化，以最小化对无关内容的意外修改。",
+      "findings": "在UNBRANDING基准上，EWiM取得了所报告方法中最高的去品牌化分数，并优于同流程的无掩码基线；在裸体和名人擦除等额外实验中也表明该方法可扩展到其他空间局部化概念，改善了擦除与保留之间的权衡。"
+    }
+  },
+  {
+    "id": "2612.36704",
+    "title": "UniColorEdit: Unified Image Color Editing with Task-Routed Experts and Color-Aware Policy Optimization",
+    "abstract": "Photographic color grading plays a crucial role in visual aesthetics and stylistic expression, yet achieving professional-quality results requires substantial editing expertise. Recent diffusion models have made color editing more accessible through instruction-based color retouching and reference-based color transfer. However, these tasks are typically addressed separately, while naive joint training may introduce cross-task interference. To address these challenges, we propose UniColorEdit, a unified image editing framework built on a shared diffusion transformer (DiT) for both tasks. Specifically, we introduce Task-Routed Experts (TRE), combining shared expert to learn transferable color priors with task-specific experts to capture distinct editing behaviors, enabling cross-task knowledge sharing while mitigating interference during supervised fine-tuning (SFT). Furthermore, we propose a color-aware extension of Group Relative Policy Optimization (GRPO), termed Color-GRPO, which constructs controlled color contrasts in a calibrated latent color subspace and assigns separate advantage estimates to color-related and residual directions. This enables targeted color optimization, improving color fidelity and perceptual quality while enhancing alignment with human preferences. We also construct UniColor-300K, a large-scale training dataset, and introduce UniColorEval-2K, a benchmark covering both tasks. Extensive experiments demonstrate that UniColorEdit achieves state-of-the-art overall performance across instruction-based color retouching and reference-based color transfer. Both datasets will be publicly released to facilitate future research.",
+    "authors": [
+      "Zhongyuan Zhang",
+      "Chenxi Xia",
+      "Zeyu Liu",
+      "Yifei Zhao",
+      "Yiwei Xie",
+      "Bahetiyaer Bare",
+      "Wansen Feng",
+      "Han Zhang",
+      "Yinsheng Li"
+    ],
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.36704.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.36704",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "UniColorEdit：基于任务路由专家与颜色感知策略优化的统一图像颜色编辑",
+      "core_contribution": "提出统一图像颜色编辑框架UniColorEdit，在同一扩散Transformer上同时处理基于指令的颜色修饰与基于参考的颜色迁移，并通过任务路由专家和颜色感知策略优化缓解跨任务干扰、提升颜色保真度与人类偏好对齐。",
+      "method": "基于共享扩散Transformer构建统一框架，引入任务路由专家（TRE），将共享专家（学习可迁移颜色先验）与任务特定专家（捕捉不同编辑行为）结合，在监督微调阶段实现跨任务知识共享并减轻干扰。提出Color-GRPO，在校准的潜在颜色子空间中构造受控颜色对比，并对颜色相关方向与残差方向分别分配优势估计，实现针对性颜色优化。同时构建大规模训练数据集UniColor-300K和涵盖两项任务的基准UniColorEval-2K。",
+      "findings": "大量实验表明，UniColorEdit在基于指令的颜色修饰和基于参考的颜色迁移两项任务上均取得最先进的整体性能，提升了颜色保真度、感知质量及与人类偏好的一致性；两个数据集将公开以促进后续研究。"
+    }
+  },
+  {
+    "id": "2612.36551",
+    "title": "Unifying Latent Denoiser with Decoder Makes Robust Image Generation",
+    "abstract": "Despite the substantial progress of latent diffusion models, the gap between generated latents and those encoded from real data remains, posing a fundamental tension between reconstruction fidelity and generative modeling. In this study, we explore a simple-yet-effective approach that jointly learns denoising and image reconstruction from encoded image latents, termed the Denoise-decode Joint Transformer (DJT). During training, the denoising and reconstruction objectives shape the shared backbone together, while each task-specific head specializes in its corresponding task. At inference time, the model acts like a recursive transformer: it first operates as a denoiser to iteratively produce a final latent sample and then as a decoder to map the latent into an image. Experiments on ImageNet show that DJT-XL achieves gFID=0.97, with 30% less parameters than the counterpart pipeline. Representation analysis further shows that the joint training strategy strengthens the alignment between denoising and decoding representations and improves their functional compatibility. The code and models are publicly available at https://djt-gen.github.io/.",
+    "authors": [
+      "Lu Wang",
+      "Tianren Ma",
+      "Mu Zhang",
+      "Qixiang Ye"
+    ],
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.36551.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.36551",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "统一潜在去噪器与解码器实现鲁棒图像生成",
+      "core_contribution": "论文提出了一种简单而有效的方法——去噪-解码联合Transformer（DJT），通过联合学习去噪和图像重建来弥合生成潜在表示与真实数据编码潜在表示之间的差距，在减少30%参数的情况下实现了更优的生成质量。",
+      "method": "DJT在训练阶段让去噪和重建两个任务共享同一个主干网络，同时各自拥有专门的任务头分别处理对应任务；在推理阶段，模型以递归Transformer的方式工作，先作为去噪器迭代生成最终的潜在样本，再作为解码器将潜在表示映射为图像。",
+      "findings": "在ImageNet上的实验表明，DJT-XL达到了gFID=0.97，且参数量比对应流程少30%；表示分析进一步显示，联合训练策略增强了去噪表示与解码表示之间的对齐，并提升了它们的功能兼容性。"
+    }
+  },
+  {
+    "id": "2612.36179",
+    "title": "Fisherprint: Exploring the Structure behind Controllable Image Generation",
+    "abstract": "Text prompts often lack the precision a user needs, so a growing ecosystem of adapters now steers image generation with depth maps, edges, reference images, styles, and more. Yet, we know little about how these control tasks relate to one another. We introduce Fisherprint, a training-free representation of generative control tasks based on the empirical Fisher information of a frozen diffusion transformer. Fisherprint provides a common space for comparing diverse controls, from spatial conditioning and reference-image personalization to text-only styles. Across 75 controls, it groups related tasks across datasets and reveals structure in the space of control tasks. With only 20 labeled examples, selecting an expert adapter to finetune using Fisherprint similarity gives a mean normalized gain of 0.47, versus 0.36 for the strongest baseline. Training one multitask model on four tasks chosen by Fisherprint gives 0.40 zero-shot gain on 11 held-out controls, versus 0.02 for random choices. Together, these results show that Fisherprint offers a practical way to navigate the space of image-generation adapters.",
+    "authors": [
+      "Rangel Daroya",
+      "Oindrila Saha",
+      "Kevin Blackburn-Matzen",
+      "Subhransu Maji",
+      "Matheus Gadelha"
+    ],
+    "published": "2026-12-22",
+    "updated": "2026-12-22",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.36179.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.36179",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "Fisherprint：探索可控图像生成背后的结构",
+      "core_contribution": "论文提出了Fisherprint，一种基于冻结扩散Transformer的经验Fisher信息的免训练表示方法，为比较和导航多样化的图像生成控制任务提供了统一空间，并展示了其在适配器选择和 multitask 模型训练中的实用价值。",
+      "method": "Fisherprint利用冻结扩散Transformer的经验Fisher信息来表征生成控制任务，构建一个公共空间以比较空间条件、参考图像个性化和纯文本风格等不同控制。该方法无需训练，通过计算控制任务在Fisher信息空间中的相似性来组织任务结构。实验涉及75种控制任务，并评估了基于相似性的适配器选择和 multitask 模型训练。",
+      "findings": "在75种控制任务上，Fisherprint能够跨数据集分组相关任务并揭示控制任务空间的结构。仅用20个标注样本，基于Fisherprint相似性选择专家适配器进行微调，平均归一化增益为0.47，优于最强基线的0.36。使用Fisherprint选择的四个任务训练一个 multitask 模型，在11个留出控制任务上获得0.40的零样本增益，而随机选择仅为0.02。"
+    }
+  }
+]
