@@ -1,0 +1,147 @@
+[
+  {
+    "id": "2612.38695",
+    "title": "CacheFlow: Unifying Step Distillation and Feature Caching for Few-Step Generation",
+    "abstract": "Step distillation and feature caching accelerate diffusion models by reducing sampling steps and per-step computation, respectively. Under extreme acceleration, distillation struggles to approximate teacher trajectories, sacrificing semantic fidelity and fine details; training-free feature caching degrades on the resulting sparse trajectories, amplifying error propagation when combined with distillation. We introduce CacheFlow, which addresses extreme few-step acceleration from a frequency-aware perspective. We identify asynchronous frequency evolution as the primary source of quality degradation: low-frequency semantics stabilize rapidly, while high-frequency details suffer trajectory collapse and cross-step distortion. We therefore propose frequency-aware policy distillation to provide adaptive multi-band supervision for faithful trajectory approximation and detail preservation. A lightweight, learnable cache policy captures rapid cross-step feature dynamics, overcoming rigid extrapolation in sparse regimes. Jointly optimizing the few-step student and cache policy suppresses caching errors. Experiments on widely used image generation models demonstrate better visual quality across text-to-image generation and image editing with 1.20-1.27$\\times$ faster inference than state-of-the-art ArcFlow. Code will be released.",
+    "authors": [
+      "Jinshan Liu",
+      "Zhuofan Xia",
+      "Chang Zou",
+      "Haoran Qin",
+      "Yipeng Sun",
+      "Simiu Gu",
+      "Zheng Li"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.38695.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.38695",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "CacheFlow：统一步数蒸馏与特征缓存实现少步生成",
+      "core_contribution": "提出CacheFlow框架，从频率感知视角统一步数蒸馏与特征缓存，解决极端少步加速下的语义保真度与细节退化问题，实现高质量少步图像生成。",
+      "method": "识别异步频率演化为质量退化的主因（低频语义快速稳定，高频细节轨迹崩溃与跨步失真），提出频率感知策略蒸馏提供自适应多频带监督以忠实近似轨迹并保留细节；设计轻量可学习缓存策略捕捉跨步特征动态，克服稀疏场景下的刚性外推；联合优化少步学生模型与缓存策略以抑制缓存误差。",
+      "findings": "在常用图像生成模型上，文本到图像生成与图像编辑任务均取得更优视觉质量，推理速度比最先进的ArcFlow快1.20-1.27倍。"
+    }
+  },
+  {
+    "id": "2612.39266",
+    "title": "Rethinking Inference Acceleration for Instruction-Based Image Editing: Disentangling Quality, Fidelity, and Computational Cost",
+    "abstract": "Editing a photo from a written instruction with Qwen-Image-Edit-2511 takes about 80s on one A800 GPU. Four families of training-free methods reduce this computation: fewer steps, caching, fewer guidance branches and fewer tokens. A speedup over the full sampler alone, however, does not show whether a method improves on simply taking fewer steps at the same latency. We compare these methods with the original sampler at fewer steps and similar measured latency on Qwen-Image-Edit-2511 and FLUX.2-klein-base-9B. We repeat a subset of the comparisons on Qwen-Image-2.1 and FLUX 3 Image Klein. On the two main models, retaining about a quarter of the steps gives a roughly 4x speedup. The overall score of the automatic judge EditScore still meets the prespecified equivalence criterion, despite warnings on secondary quality measures. For most individual settings, the paired interval for the overall score difference from the latency-matched control includes zero. On Qwen-Image-Edit-2511, several methods improve peak signal-to-noise ratio by up to 6.3dB over their controls when measured against the full-step output. On FLUX.2-klein-base-9B, this advantage shrinks or reverses. Combining all four families with compilation and INT8 quantization on one A800 accelerates Qwen-Image-Edit-2511 by 9.6x relative to the uncompiled full-step model. Relative to the full-step model with the same compilation and quantization, the speedup is about 6.3x. The stack meets the equivalence criterion without warnings on both sampling seeds. Step reduction in this execution setting already draws warnings at about 5x. No step-reduction run matches the stack's latency. Both EditScore and a pairwise preference judge miss visible failures on individual edits. Distillation replaces the weights and is faster, but returns different images. We release the toolkit and all per-image results at https://github.com/aman-mussa/EditPace",
+    "authors": [
+      "Aman Mussa",
+      "Yuan Gao",
+      "Jiawen Wu",
+      "Pengfei Zhang",
+      "Bo Xin",
+      "Madina Mansurova",
+      "Yanwei Fu"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.39266.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.39266",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "重新思考基于指令的图像编辑推理加速：解耦质量、保真度与计算成本",
+      "core_contribution": "本文系统比较了四类免训练推理加速方法（减少步数、缓存、减少引导分支和减少token）与原始采样器在相同延迟下的表现，揭示了仅凭加速比无法判断方法是否优于简单减少步数，并提出了结合编译与INT8量化的综合加速方案。",
+      "method": "在Qwen-Image-Edit-2511和FLUX.2-klein-base-9B两个主模型上，将四类免训练加速方法与原始采样器在减少步数和相似实测延迟条件下进行对比，并在Qwen-Image-2.1和FLUX 3 Image Klein上重复部分实验。使用自动评判指标EditScore、峰值信噪比（PSNR）和成对偏好评判来评估质量与保真度，同时测量实际延迟和加速比。",
+      "findings": "在主要模型上，保留约四分之一步数可获得约4倍加速，EditScore总体分数仍满足预设等效标准，但次要质量指标出现警告；多数单独设置下与延迟匹配对照的总体分数差异配对区间包含零。在Qwen-Image-Edit-2511上，部分方法相对对照可将PSNR提升最高6.3dB，但在FLUX.2-klein-base-9B上该优势缩小或反转。结合四类方法与编译及INT8量化后，在单张A800上相对未编译全步模型加速9.6倍，相对同编译量化全步模型加速约6.3倍，且两个采样种子均满足等效标准无警告；而在此执行设置下，约5倍加速的步数减少已触发警告，且没有步数减少运行能匹配该综合方案的延迟。EditScore和成对偏好评判均会遗漏个别编辑中的可见失败；蒸馏虽更快但会改变输出图像。"
+    }
+  },
+  {
+    "id": "2612.39090",
+    "title": "StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render",
+    "abstract": "Interactive worlds must maintain deterministic state transitions under user input while synthesizing coherent, photorealistic video in real time. Purely neural world models offer flexible visual appearance, while struggling with exact geometry, physics, and persistent map consistency over long play sessions. Conventional game engines enforce executable rules and reliable state, though visual fidelity still relies on bespoke 3D assets and shaders. We present StreamRender-H3, a real-time interactive rendering framework that decouples world simulation from visual synthesis across a flat semantic map interface. A code game engine maintains maps, physics, collisions, and camera poses, sending semantic maps for every frame to a streaming video diffusion renderer fine-tuned from MiniMax-H3 Ref2VA. Visual appearance is controlled independently through a single opening reference image and a structured text prompt held fixed throughout the session. For real-time streaming generation, the renderer denoises each chunk bidirectionally inside a sliding window containing a persistent sink and recent history. We pre-train the model with teacher forcing, Resampling Forcing, and three-branch guidance fitting over text and semantic inputs, then apply streaming distribution matching distillation (DMD) with short-span native bidirectional critics so the deployed generator produces each chunk in two denoising steps. To remove decoding bottlenecks, we build Fast Causal H3 VAE through an automated coding-agent loop and kernel optimization, decoding two latent frames at 720p in 23.8ms on one NVIDIA GB200 GPU, a 13.7x speedup over the released decoder at 33.04dB PSNR. Served on Sol-Engine across eight GB200 GPUs with static-context KV caching, AdaLN projection caching, and Blackwell-tuned FlashAttention-4, the two-step diffusion renderer reaches 218ms per streaming step, achieving a 3.67x speedup over the...",
+    "authors": [
+      "Yanzuo Lu",
+      "Tian Ye",
+      "Yitong Li",
+      "Shuchen Xue",
+      "Haozhe Liu",
+      "Jiankang Deng",
+      "Song Han",
+      "Enze Xie"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.39090.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.39090",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "StreamRender-H3：基于实时流式扩散渲染的交互式编码世界",
+      "core_contribution": "提出StreamRender-H3框架，将世界模拟与视觉合成通过扁平语义地图接口解耦，实现用户输入下确定性状态转换与实时逼真视频合成的兼顾。",
+      "method": "由代码游戏引擎维护地图、物理、碰撞和相机位姿，每帧向基于MiniMax-H3 Ref2VA微调的流式视频扩散渲染器发送语义地图；视觉外观通过单张参考图和固定结构化文本提示独立控制；渲染器在含持久sink和近期历史的滑动窗口内双向去噪，经教师强制、Resampling Forcing和三支引导拟合预训练后，采用流式分布匹配蒸馏（DMD）与短跨度原生双向critic实现两步去噪；并通过自动化编码代理循环和内核优化构建Fast Causal H3 VAE以消除解码瓶颈。",
+      "findings": "Fast Causal H3 VAE在单张NVIDIA GB200 GPU上以23.8ms解码两帧720p潜变量帧，较发布版解码器提速13.7倍且PSNR达33.04dB；在Sol-Engine上使用八张GB200 GPU，结合静态上下文KV缓存、AdaLN投影缓存和Blackwell调优的FlashAttention-4，两步扩散渲染器每流式步耗时218ms，实现3.67倍加速。"
+    }
+  },
+  {
+    "id": "2612.38176",
+    "title": "LACo: A Lightweight Adapter for Data-Efficient Line Art Colorization with Foundation Models",
+    "abstract": "In cel animation, line art colorization fills each line-enclosed segment with a single palette color, still largely by hand with paint bucket tools. Recent methods automate this process by matching segments between colorized reference and target frames with frozen foundation models, but we identify two opportunities for more efficient adaptation. First, color-guide lines, a production convention absent from natural images, are learned implicitly from raw line art, often requiring more data than early-stage production can provide. Second, although frozen features already provide general correspondence, existing methods train a heavy U-Net from scratch to learn line art priors. We thus propose LACo, a data-efficient framework whose lightweight adapter supplies these task-specific priors to frozen DINOv2 and Stable Diffusion features: the Line-Color Prior Module (LCPM) encodes segment types indicated by color-guide lines as an inductive bias for data-efficient learning, and the Spatial Prior Module (SPM) restores fine spatial details. Even with identical foundation features, our adapter outperforms DACoN with only about 2% of its trainable parameters, and LACo matches the fully trained DACoN using 10% of the training data on both synthetic and industrial animation. Code is available at https://github.com/tobby-cpu/LACo_code",
+    "authors": [
+      "Yuxin Zhao",
+      "Zihao Zhu",
+      "Zhiheng Zhang",
+      "Akinobu Maejima",
+      "Yuki Koyama"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.38176.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.38176",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "LACo：一种基于基础模型的数据高效线稿上色轻量级适配器",
+      "core_contribution": "论文提出LACo框架，通过轻量级适配器为冻结的DINOv2和Stable Diffusion特征提供任务特定先验，实现数据高效的线稿上色，仅用约2%的可训练参数即超越DACoN，并用10%的训练数据达到全量训练DACoN的性能。",
+      "method": "LACo包含两个模块：线-色先验模块（LCPM）将色导线指示的线段类型编码为归纳偏置，以实现数据高效学习；空间先验模块（SPM）恢复精细空间细节。两者共同为冻结的基础模型特征补充任务特定先验，避免从零训练重型U-Net。",
+      "findings": "在合成和工业动画数据上，即使使用相同的基础特征，LACo的适配器仅用约2%的可训练参数就优于DACoN；LACo仅用10%的训练数据即可匹配完全训练的DACoN性能。"
+    }
+  },
+  {
+    "id": "2612.39026",
+    "title": "TES-Attn: Sparse Attention via Spatial Tessellation and Moment Matching",
+    "abstract": "Diffusion transformers enable detailed 3D and video generation, but long token sequences make dense attention a major inference bottleneck. Training-free sparse attention reduces computation by retaining selected interactions, yet existing methods face a tradeoff between selection cost and granularity, while coarse approximations of discarded tokens lose query-dependent value responses. We introduce TES-Attn, a training-free sparse attention framework that combines spatial token tessellation with joint key-value (KV) moment matching. Spatial tessellation organizes queries and keys into local groups and cells, enabling inexpensive global candidate retrieval followed by fine-grained token selection. For unselected tokens, joint K-V moment matching constructs two paired nodes per cell that capture key variation and its associated value variation, recovering a nonlinear, query-dependent response. Selected tokens and paired nodes share a single softmax, combining exact interactions with compact approximations of the remaining contributions. To reduce search cost, we reuse selected KV indices across denoising steps while recomputing attention weights and paired nodes from current features. Across the evaluated 3D and video generation settings, TES-Attn improves fidelity and reduces denoising latency relative to the compared sparse attention methods, achieving up to $1.61\\times$ speedup over dense attention. Integrating block caching increases denoising speedup to $3.31\\times$ on the same hardware, while eight-GPU parallel execution reaches up to $17.82\\times$ relative to single-GPU dense inference.",
+    "authors": [
+      "Hanxiao Sun",
+      "Mingxin Yang",
+      "Zebin He",
+      "Xintong Han",
+      "Chunchao Guo",
+      "Wenhan Luo"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "categories": [
+      "cs.CV",
+      "cs.GR"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.39026.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.39026",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "TES-Attn：通过空间镶嵌与矩匹配的稀疏注意力",
+      "core_contribution": "提出了一种免训练的稀疏注意力框架TES-Attn，通过空间令牌镶嵌与联合键值矩匹配，在降低计算成本的同时保持查询相关的值响应，从而提升3D和视频生成的保真度并加速推理。",
+      "method": "该方法将查询和键组织成局部组和单元，实现低成本的全局候选检索与细粒度令牌选择；对未选中的令牌，通过联合键值矩匹配为每个单元构建两个配对节点，以捕获键变化及其关联的值变化，恢复非线性、查询相关的响应；选中的令牌与配对节点共享单个softmax，结合精确交互与紧凑近似；此外，跨去噪步骤复用选中的KV索引以降低搜索成本，同时从当前特征重新计算注意力权重和配对节点。",
+      "findings": "在评估的3D和视频生成设置中，TES-Attn相比对比的稀疏注意力方法提高了保真度并降低了去噪延迟，相比稠密注意力最高实现1.61倍加速；结合块缓存后，在相同硬件上去噪加速比达到3.31倍；八GPU并行执行相比单GPU稠密推理最高达到17.82倍加速。"
+    }
+  }
+]

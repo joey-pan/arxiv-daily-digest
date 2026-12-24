@@ -225,7 +225,7 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-23</p>
+        <p class="date">📅 2026-12-24</p>
         <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
@@ -236,30 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.36434</span>
+          <span class="paper-id">2612.38695</span>
         </div>
         <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.36434" target="_blank">Make Room for the Text: Self-Evolving Agentic Text-Scene Co-Design for Informative Video Generation</a>
+        <a href="https://arxiv.org/abs/2612.38695" target="_blank">CacheFlow: Unifying Step Distillation and Feature Caching for Few-Step Generation</a>
       </h3>
-      <p class="paper-title-zh">为文本留出空间：面向信息型视频生成的自进化智能体文本-场景协同设计</p>
-      <p class="paper-authors">Zhenbang Du, Yang Jiao, Manan Biyani, Wenke Lee, Yan Gao</p>
+      <p class="paper-title-zh">CacheFlow：统一步数蒸馏与特征缓存实现少步生成</p>
+      <p class="paper-authors">Jinshan Liu, Zhuofan Xia, Chang Zou, Haoran Qin, Yipeng Sun 等 (7 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了IVBench基准和ACT框架，用于系统评估并改进信息型视频中屏幕文本与生成场景的协同设计，并通过自进化机制持续提升系统性能。</div>
-        <div class="summary-section"><strong>方法:</strong> ACT采用智能体框架，将文本与场景联合规划但分开渲染：先通过共享布局契约预留文本空间并引导主体放置，再根据生成场景自适应调整文本位置并渲染所需字符串，最后利用验证反馈进行针对性修复。此外，通过验证器引导的双重进化机制，利用共享执行反馈同时更新执行框架和视频生成器，实现系统自进化。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在IVBench上的实验表明，ACT在文本控制和文本-场景协同方面持续优于强商业和开源基线，双重进化带来进一步提升。与最佳竞争方法相比，ACT将时间准确性从0.831提升至0.933，文本-主体分离度从0.805提升至0.918。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出CacheFlow框架，从频率感知视角统一步数蒸馏与特征缓存，解决极端少步加速下的语义保真度与细节退化问题，实现高质量少步图像生成。</div>
+        <div class="summary-section"><strong>方法:</strong> 识别异步频率演化为质量退化的主因（低频语义快速稳定，高频细节轨迹崩溃与跨步失真），提出频率感知策略蒸馏提供自适应多频带监督以忠实近似轨迹并保留细节；设计轻量可学习缓存策略捕捉跨步特征动态，克服稀疏场景下的刚性外推；联合优化少步学生模型与缓存策略以抑制缓存误差。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在常用图像生成模型上，文本到图像生成与图像编辑任务均取得更优视觉质量，推理速度比最先进的ArcFlow快1.20-1.27倍。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Informative videos, such as tutorials, advertisements, and public-service videos, combine visual content and on-screen text to deliver specific messages. Generating such videos requires exact text to appear at the requested times and locations without obscuring the main subject. However, current methods often produce incorrect or poorly placed text and fail to coordinate it with the generated scene. To systematically study this problem, we introduce IVBench, a benchmark across five domains that jointly evaluates on-screen text, scene content and layout, and text-scene coordination. To improve text-scene coordination, we propose ACT, an agentic framework for text-scene co-design that plans text and scene together but renders them separately. ACT uses a shared layout contract to reserve space for text and guide subject placement before scene generation. It then adapts text placement to the generated scene, renders the required strings, and uses verification feedback for targeted repair. To reduce recurring errors and enable persistent system improvement, we further make ACT self-evolving through verifier-guided dual evolution, which uses shared execution feedback to update both the harness and the video generator. Experiments on IVBench show that ACT consistently improves text control and text-scene coordination over strong commercial and open-weight baselines, with further gains from dual evolution. Compared with the best competing methods, ACT raises timing from 0.831 to 0.933 and text-subject separation from 0.805 to 0.918. Our project page is at https://zhenbangdu.github.io/ACT-project-page/.</p>
+        <p>Step distillation and feature caching accelerate diffusion models by reducing sampling steps and per-step computation, respectively. Under extreme acceleration, distillation struggles to approximate teacher trajectories, sacrificing semantic fidelity and fine details; training-free feature caching degrades on the resulting sparse trajectories, amplifying error propagation when combined with distillation. We introduce CacheFlow, which addresses extreme few-step acceleration from a frequency-aware perspective. We identify asynchronous frequency evolution as the primary source of quality degradation: low-frequency semantics stabilize rapidly, while high-frequency details suffer trajectory collapse and cross-step distortion. We therefore propose frequency-aware policy distillation to provide adaptive multi-band supervision for faithful trajectory approximation and detail preservation. A lightweight, learnable cache policy captures rapid cross-step feature dynamics, overcoming rigid extrapolation in sparse regimes. Jointly optimizing the few-step student and cache policy suppresses caching errors. Experiments on widely used image generation models demonstrate better visual quality across text-to-image generation and image editing with 1.20-1.27$\times$ faster inference than state-of-the-art ArcFlow. Code will be released.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.36434" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.36434.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.38695" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.38695.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.36844</span>
+          <span class="paper-id">2612.39266</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.36844" target="_blank">Erase Where It Matters: Spatially Targeted Concept Unlearning</a>
+        <a href="https://arxiv.org/abs/2612.39266" target="_blank">Rethinking Inference Acceleration for Instruction-Based Image Editing: Disentangling Quality, Fidelity, and Computational Cost</a>
       </h3>
-      <p class="paper-title-zh">在关键处擦除：空间定向的概念遗忘</p>
-      <p class="paper-authors">Mateusz Zbrocki, Maciej Zięba, Przemysław Spurek</p>
+      <p class="paper-title-zh">重新思考基于指令的图像编辑推理加速：解耦质量、保真度与计算成本</p>
+      <p class="paper-authors">Aman Mussa, Yuan Gao, Jiawen Wu, Pengfei Zhang, Bo Xin 等 (7 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出EWiM方法，通过空间掩码在训练中平衡概念擦除与图像内容保留，实现空间定向的概念遗忘，特别适用于品牌移除等需要仅删除特定区域特征的任务。</div>
-        <div class="summary-section"><strong>方法:</strong> 该方法利用空间掩码引导训练，在掩码区域内鼓励移除目标概念，同时在区域外保持原始模型的预测不变；并引入定向注意力抑制和对象区域正则化，以最小化对无关内容的意外修改。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在UNBRANDING基准上，EWiM取得了所报告方法中最高的去品牌化分数，并优于同流程的无掩码基线；在裸体和名人擦除等额外实验中也表明该方法可扩展到其他空间局部化概念，改善了擦除与保留之间的权衡。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 本文系统比较了四类免训练推理加速方法（减少步数、缓存、减少引导分支和减少token）与原始采样器在相同延迟下的表现，揭示了仅凭加速比无法判断方法是否优于简单减少步数，并提出了结合编译与INT8量化的综合加速方案。</div>
+        <div class="summary-section"><strong>方法:</strong> 在Qwen-Image-Edit-2511和FLUX.2-klein-base-9B两个主模型上，将四类免训练加速方法与原始采样器在减少步数和相似实测延迟条件下进行对比，并在Qwen-Image-2.1和FLUX 3 Image Klein上重复部分实验。使用自动评判指标EditScore、峰值信噪比（PSNR）和成对偏好评判来评估质量与保真度，同时测量实际延迟和加速比。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在主要模型上，保留约四分之一步数可获得约4倍加速，EditScore总体分数仍满足预设等效标准，但次要质量指标出现警告；多数单独设置下与延迟匹配对照的总体分数差异配对区间包含零。在Qwen-Image-Edit-2511上，部分方法相对对照可将PSNR提升最高6.3dB，但在FLUX.2-klein-base-9B上该优势缩小或反转。结合四类方法与编译及INT8量化后，在单张A800上相对未编译全步模型加速9.6倍，相对同编译量化全步模型加速约6.3倍，且两个采样种子均满足等效标准无警告；而在此执行设置下，约5倍加速的步数减少已触发警告，且没有步数减少运行能匹配该综合方案的延迟。EditScore和成对偏好评判均会遗漏个别编辑中的可见失败；蒸馏虽更快但会改变输出图像。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Flow-based text-to-image models can generate highly realistic images, including legally protected content such as trademarks. Existing concept-erasure methods can remove unwanted concepts, but their modifications can also affect unrelated image content. This is particularly important for tasks such as brand removal, which requires removing brand-specific features while preserving the rest of the image. To address this, we introduce EWiM (Erase Where It Matters), a spatially targeted concept-unlearning method that uses spatial masks to balance concept erasure and preservation during training. Our approach encourages the removal of the target concept within the masked region while preserving the original model's predictions outside it. It further incorporates targeted attention suppression and object-region regularization to minimize unintended changes. On the UNBRANDING benchmark, our method achieves the highest unbranding score among reported methods and improves over a same-pipeline unmasked baseline. These results show that spatially targeted unlearning improves the trade-off between erasure and preservation, and additional experiments on nudity and celebrity erasure suggest that it extends to other spatially localized concepts.</p>
+        <p>Editing a photo from a written instruction with Qwen-Image-Edit-2511 takes about 80s on one A800 GPU. Four families of training-free methods reduce this computation: fewer steps, caching, fewer guidance branches and fewer tokens. A speedup over the full sampler alone, however, does not show whether a method improves on simply taking fewer steps at the same latency. We compare these methods with the original sampler at fewer steps and similar measured latency on Qwen-Image-Edit-2511 and FLUX.2-klein-base-9B. We repeat a subset of the comparisons on Qwen-Image-2.1 and FLUX 3 Image Klein. On the two main models, retaining about a quarter of the steps gives a roughly 4x speedup. The overall score of the automatic judge EditScore still meets the prespecified equivalence criterion, despite warnings on secondary quality measures. For most individual settings, the paired interval for the overall score difference from the latency-matched control includes zero. On Qwen-Image-Edit-2511, several methods improve peak signal-to-noise ratio by up to 6.3dB over their controls when measured against the full-step output. On FLUX.2-klein-base-9B, this advantage shrinks or reverses. Combining all four families with compilation and INT8 quantization on one A800 accelerates Qwen-Image-Edit-2511 by 9.6x relative to the uncompiled full-step model. Relative to the full-step model with the same compilation and quantization, the speedup is about 6.3x. The stack meets the equivalence criterion without warnings on both sampling seeds. Step reduction in this execution setting already draws warnings at about 5x. No step-reduction run matches the stack's latency. Both EditScore and a pairwise preference judge miss visible failures on individual edits. Distillation replaces the weights and is faster, but returns different images. We release the toolkit and all per-image results at https://github.com/aman-mussa/EditPace</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.36844" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.36844.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.39266" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.39266.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -300,30 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.36704</span>
+          <span class="paper-id">2612.39090</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.36704" target="_blank">UniColorEdit: Unified Image Color Editing with Task-Routed Experts and Color-Aware Policy Optimization</a>
+        <a href="https://arxiv.org/abs/2612.39090" target="_blank">StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render</a>
       </h3>
-      <p class="paper-title-zh">UniColorEdit：基于任务路由专家与颜色感知策略优化的统一图像颜色编辑</p>
-      <p class="paper-authors">Zhongyuan Zhang, Chenxi Xia, Zeyu Liu, Yifei Zhao, Yiwei Xie 等 (9 位作者)</p>
+      <p class="paper-title-zh">StreamRender-H3：基于实时流式扩散渲染的交互式编码世界</p>
+      <p class="paper-authors">Yanzuo Lu, Tian Ye, Yitong Li, Shuchen Xue, Haozhe Liu 等 (8 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出统一图像颜色编辑框架UniColorEdit，在同一扩散Transformer上同时处理基于指令的颜色修饰与基于参考的颜色迁移，并通过任务路由专家和颜色感知策略优化缓解跨任务干扰、提升颜色保真度与人类偏好对齐。</div>
-        <div class="summary-section"><strong>方法:</strong> 基于共享扩散Transformer构建统一框架，引入任务路由专家（TRE），将共享专家（学习可迁移颜色先验）与任务特定专家（捕捉不同编辑行为）结合，在监督微调阶段实现跨任务知识共享并减轻干扰。提出Color-GRPO，在校准的潜在颜色子空间中构造受控颜色对比，并对颜色相关方向与残差方向分别分配优势估计，实现针对性颜色优化。同时构建大规模训练数据集UniColor-300K和涵盖两项任务的基准UniColorEval-2K。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 大量实验表明，UniColorEdit在基于指令的颜色修饰和基于参考的颜色迁移两项任务上均取得最先进的整体性能，提升了颜色保真度、感知质量及与人类偏好的一致性；两个数据集将公开以促进后续研究。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出StreamRender-H3框架，将世界模拟与视觉合成通过扁平语义地图接口解耦，实现用户输入下确定性状态转换与实时逼真视频合成的兼顾。</div>
+        <div class="summary-section"><strong>方法:</strong> 由代码游戏引擎维护地图、物理、碰撞和相机位姿，每帧向基于MiniMax-H3 Ref2VA微调的流式视频扩散渲染器发送语义地图；视觉外观通过单张参考图和固定结构化文本提示独立控制；渲染器在含持久sink和近期历史的滑动窗口内双向去噪，经教师强制、Resampling Forcing和三支引导拟合预训练后，采用流式分布匹配蒸馏（DMD）与短跨度原生双向critic实现两步去噪；并通过自动化编码代理循环和内核优化构建Fast Causal H3 VAE以消除解码瓶颈。</div>
+        <div class="summary-section"><strong>关键发现:</strong> Fast Causal H3 VAE在单张NVIDIA GB200 GPU上以23.8ms解码两帧720p潜变量帧，较发布版解码器提速13.7倍且PSNR达33.04dB；在Sol-Engine上使用八张GB200 GPU，结合静态上下文KV缓存、AdaLN投影缓存和Blackwell调优的FlashAttention-4，两步扩散渲染器每流式步耗时218ms，实现3.67倍加速。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Photographic color grading plays a crucial role in visual aesthetics and stylistic expression, yet achieving professional-quality results requires substantial editing expertise. Recent diffusion models have made color editing more accessible through instruction-based color retouching and reference-based color transfer. However, these tasks are typically addressed separately, while naive joint training may introduce cross-task interference. To address these challenges, we propose UniColorEdit, a unified image editing framework built on a shared diffusion transformer (DiT) for both tasks. Specifically, we introduce Task-Routed Experts (TRE), combining shared expert to learn transferable color priors with task-specific experts to capture distinct editing behaviors, enabling cross-task knowledge sharing while mitigating interference during supervised fine-tuning (SFT). Furthermore, we propose a color-aware extension of Group Relative Policy Optimization (GRPO), termed Color-GRPO, which constructs controlled color contrasts in a calibrated latent color subspace and assigns separate advantage estimates to color-related and residual directions. This enables targeted color optimization, improving color fidelity and perceptual quality while enhancing alignment with human preferences. We also construct UniColor-300K, a large-scale training dataset, and introduce UniColorEval-2K, a benchmark covering both tasks. Extensive experiments demonstrate that UniColorEdit achieves state-of-the-art overall performance across instruction-based color retouching and reference-based color transfer. Both datasets will be publicly released to facilitate future research.</p>
+        <p>Interactive worlds must maintain deterministic state transitions under user input while synthesizing coherent, photorealistic video in real time. Purely neural world models offer flexible visual appearance, while struggling with exact geometry, physics, and persistent map consistency over long play sessions. Conventional game engines enforce executable rules and reliable state, though visual fidelity still relies on bespoke 3D assets and shaders. We present StreamRender-H3, a real-time interactive rendering framework that decouples world simulation from visual synthesis across a flat semantic map interface. A code game engine maintains maps, physics, collisions, and camera poses, sending semantic maps for every frame to a streaming video diffusion renderer fine-tuned from MiniMax-H3 Ref2VA. Visual appearance is controlled independently through a single opening reference image and a structured text prompt held fixed throughout the session. For real-time streaming generation, the renderer denoises each chunk bidirectionally inside a sliding window containing a persistent sink and recent history. We pre-train the model with teacher forcing, Resampling Forcing, and three-branch guidance fitting over text and semantic inputs, then apply streaming distribution matching distillation (DMD) with short-span native bidirectional critics so the deployed generator produces each chunk in two denoising steps. To remove decoding bottlenecks, we build Fast Causal H3 VAE through an automated coding-agent loop and kernel optimization, decoding two latent frames at 720p in 23.8ms on one NVIDIA GB200 GPU, a 13.7x speedup over the released decoder at 33.04dB PSNR. Served on Sol-Engine across eight GB200 GPUs with static-context KV caching, AdaLN projection caching, and Blackwell-tuned FlashAttention-4, the two-step diffusion renderer reaches 218ms per streaming step, achieving a 3.67x speedup over the...</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.36704" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.36704.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.39090" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.39090.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.36551</span>
+          <span class="paper-id">2612.38176</span>
         </div>
         <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.36551" target="_blank">Unifying Latent Denoiser with Decoder Makes Robust Image Generation</a>
+        <a href="https://arxiv.org/abs/2612.38176" target="_blank">LACo: A Lightweight Adapter for Data-Efficient Line Art Colorization with Foundation Models</a>
       </h3>
-      <p class="paper-title-zh">统一潜在去噪器与解码器实现鲁棒图像生成</p>
-      <p class="paper-authors">Lu Wang, Tianren Ma, Mu Zhang, Qixiang Ye</p>
+      <p class="paper-title-zh">LACo：一种基于基础模型的数据高效线稿上色轻量级适配器</p>
+      <p class="paper-authors">Yuxin Zhao, Zihao Zhu, Zhiheng Zhang, Akinobu Maejima, Yuki Koyama</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了一种简单而有效的方法——去噪-解码联合Transformer（DJT），通过联合学习去噪和图像重建来弥合生成潜在表示与真实数据编码潜在表示之间的差距，在减少30%参数的情况下实现了更优的生成质量。</div>
-        <div class="summary-section"><strong>方法:</strong> DJT在训练阶段让去噪和重建两个任务共享同一个主干网络，同时各自拥有专门的任务头分别处理对应任务；在推理阶段，模型以递归Transformer的方式工作，先作为去噪器迭代生成最终的潜在样本，再作为解码器将潜在表示映射为图像。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet上的实验表明，DJT-XL达到了gFID=0.97，且参数量比对应流程少30%；表示分析进一步显示，联合训练策略增强了去噪表示与解码表示之间的对齐，并提升了它们的功能兼容性。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出LACo框架，通过轻量级适配器为冻结的DINOv2和Stable Diffusion特征提供任务特定先验，实现数据高效的线稿上色，仅用约2%的可训练参数即超越DACoN，并用10%的训练数据达到全量训练DACoN的性能。</div>
+        <div class="summary-section"><strong>方法:</strong> LACo包含两个模块：线-色先验模块（LCPM）将色导线指示的线段类型编码为归纳偏置，以实现数据高效学习；空间先验模块（SPM）恢复精细空间细节。两者共同为冻结的基础模型特征补充任务特定先验，避免从零训练重型U-Net。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在合成和工业动画数据上，即使使用相同的基础特征，LACo的适配器仅用约2%的可训练参数就优于DACoN；LACo仅用10%的训练数据即可匹配完全训练的DACoN性能。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Despite the substantial progress of latent diffusion models, the gap between generated latents and those encoded from real data remains, posing a fundamental tension between reconstruction fidelity and generative modeling. In this study, we explore a simple-yet-effective approach that jointly learns denoising and image reconstruction from encoded image latents, termed the Denoise-decode Joint Transformer (DJT). During training, the denoising and reconstruction objectives shape the shared backbone together, while each task-specific head specializes in its corresponding task. At inference time, the model acts like a recursive transformer: it first operates as a denoiser to iteratively produce a final latent sample and then as a decoder to map the latent into an image. Experiments on ImageNet show that DJT-XL achieves gFID=0.97, with 30% less parameters than the counterpart pipeline. Representation analysis further shows that the joint training strategy strengthens the alignment between denoising and decoding representations and improves their functional compatibility. The code and models are publicly available at https://djt-gen.github.io/.</p>
+        <p>In cel animation, line art colorization fills each line-enclosed segment with a single palette color, still largely by hand with paint bucket tools. Recent methods automate this process by matching segments between colorized reference and target frames with frozen foundation models, but we identify two opportunities for more efficient adaptation. First, color-guide lines, a production convention absent from natural images, are learned implicitly from raw line art, often requiring more data than early-stage production can provide. Second, although frozen features already provide general correspondence, existing methods train a heavy U-Net from scratch to learn line art priors. We thus propose LACo, a data-efficient framework whose lightweight adapter supplies these task-specific priors to frozen DINOv2 and Stable Diffusion features: the Line-Color Prior Module (LCPM) encodes segment types indicated by color-guide lines as an inductive bias for data-efficient learning, and the Spatial Prior Module (SPM) restores fine spatial details. Even with identical foundation features, our adapter outperforms DACoN with only about 2% of its trainable parameters, and LACo matches the fully trained DACoN using 10% of the training data on both synthetic and industrial animation. Code is available at https://github.com/tobby-cpu/LACo_code</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.36551" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.36551.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.38176" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.38176.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.36179</span>
+          <span class="paper-id">2612.39026</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 62/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.36179" target="_blank">Fisherprint: Exploring the Structure behind Controllable Image Generation</a>
+        <a href="https://arxiv.org/abs/2612.39026" target="_blank">TES-Attn: Sparse Attention via Spatial Tessellation and Moment Matching</a>
       </h3>
-      <p class="paper-title-zh">Fisherprint：探索可控图像生成背后的结构</p>
-      <p class="paper-authors">Rangel Daroya, Oindrila Saha, Kevin Blackburn-Matzen, Subhransu Maji, Matheus Gadelha</p>
+      <p class="paper-title-zh">TES-Attn：通过空间镶嵌与矩匹配的稀疏注意力</p>
+      <p class="paper-authors">Hanxiao Sun, Mingxin Yang, Zebin He, Xintong Han, Chunchao Guo 等 (6 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了Fisherprint，一种基于冻结扩散Transformer的经验Fisher信息的免训练表示方法，为比较和导航多样化的图像生成控制任务提供了统一空间，并展示了其在适配器选择和 multitask 模型训练中的实用价值。</div>
-        <div class="summary-section"><strong>方法:</strong> Fisherprint利用冻结扩散Transformer的经验Fisher信息来表征生成控制任务，构建一个公共空间以比较空间条件、参考图像个性化和纯文本风格等不同控制。该方法无需训练，通过计算控制任务在Fisher信息空间中的相似性来组织任务结构。实验涉及75种控制任务，并评估了基于相似性的适配器选择和 multitask 模型训练。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在75种控制任务上，Fisherprint能够跨数据集分组相关任务并揭示控制任务空间的结构。仅用20个标注样本，基于Fisherprint相似性选择专家适配器进行微调，平均归一化增益为0.47，优于最强基线的0.36。使用Fisherprint选择的四个任务训练一个 multitask 模型，在11个留出控制任务上获得0.40的零样本增益，而随机选择仅为0.02。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种免训练的稀疏注意力框架TES-Attn，通过空间令牌镶嵌与联合键值矩匹配，在降低计算成本的同时保持查询相关的值响应，从而提升3D和视频生成的保真度并加速推理。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法将查询和键组织成局部组和单元，实现低成本的全局候选检索与细粒度令牌选择；对未选中的令牌，通过联合键值矩匹配为每个单元构建两个配对节点，以捕获键变化及其关联的值变化，恢复非线性、查询相关的响应；选中的令牌与配对节点共享单个softmax，结合精确交互与紧凑近似；此外，跨去噪步骤复用选中的KV索引以降低搜索成本，同时从当前特征重新计算注意力权重和配对节点。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在评估的3D和视频生成设置中，TES-Attn相比对比的稀疏注意力方法提高了保真度并降低了去噪延迟，相比稠密注意力最高实现1.61倍加速；结合块缓存后，在相同硬件上去噪加速比达到3.31倍；八GPU并行执行相比单GPU稠密推理最高达到17.82倍加速。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Text prompts often lack the precision a user needs, so a growing ecosystem of adapters now steers image generation with depth maps, edges, reference images, styles, and more. Yet, we know little about how these control tasks relate to one another. We introduce Fisherprint, a training-free representation of generative control tasks based on the empirical Fisher information of a frozen diffusion transformer. Fisherprint provides a common space for comparing diverse controls, from spatial conditioning and reference-image personalization to text-only styles. Across 75 controls, it groups related tasks across datasets and reveals structure in the space of control tasks. With only 20 labeled examples, selecting an expert adapter to finetune using Fisherprint similarity gives a mean normalized gain of 0.47, versus 0.36 for the strongest baseline. Training one multitask model on four tasks chosen by Fisherprint gives 0.40 zero-shot gain on 11 held-out controls, versus 0.02 for random choices. Together, these results show that Fisherprint offers a practical way to navigate the space of image-generation adapters.</p>
+        <p>Diffusion transformers enable detailed 3D and video generation, but long token sequences make dense attention a major inference bottleneck. Training-free sparse attention reduces computation by retaining selected interactions, yet existing methods face a tradeoff between selection cost and granularity, while coarse approximations of discarded tokens lose query-dependent value responses. We introduce TES-Attn, a training-free sparse attention framework that combines spatial token tessellation with joint key-value (KV) moment matching. Spatial tessellation organizes queries and keys into local groups and cells, enabling inexpensive global candidate retrieval followed by fine-grained token selection. For unselected tokens, joint K-V moment matching constructs two paired nodes per cell that capture key variation and its associated value variation, recovering a nonlinear, query-dependent response. Selected tokens and paired nodes share a single softmax, combining exact interactions with compact approximations of the remaining contributions. To reduce search cost, we reuse selected KV indices across denoising steps while recomputing attention weights and paired nodes from current features. Across the evaluated 3D and video generation settings, TES-Attn improves fidelity and reduces denoising latency relative to the compared sparse attention methods, achieving up to $1.61\times$ speedup over dense attention. Integrating block caching increases denoising speedup to $3.31\times$ on the same hardware, while eight-GPU parallel execution reaches up to $17.82\times$ relative to single-GPU dense inference.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.36179" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.36179.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.39026" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.39026.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     

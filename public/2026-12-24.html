@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-24</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.38695</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.38695" target="_blank">CacheFlow: Unifying Step Distillation and Feature Caching for Few-Step Generation</a>
+      </h3>
+      <p class="paper-title-zh">CacheFlow：统一步数蒸馏与特征缓存实现少步生成</p>
+      <p class="paper-authors">Jinshan Liu, Zhuofan Xia, Chang Zou, Haoran Qin, Yipeng Sun 等 (7 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出CacheFlow框架，从频率感知视角统一步数蒸馏与特征缓存，解决极端少步加速下的语义保真度与细节退化问题，实现高质量少步图像生成。</div>
+        <div class="summary-section"><strong>方法:</strong> 识别异步频率演化为质量退化的主因（低频语义快速稳定，高频细节轨迹崩溃与跨步失真），提出频率感知策略蒸馏提供自适应多频带监督以忠实近似轨迹并保留细节；设计轻量可学习缓存策略捕捉跨步特征动态，克服稀疏场景下的刚性外推；联合优化少步学生模型与缓存策略以抑制缓存误差。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在常用图像生成模型上，文本到图像生成与图像编辑任务均取得更优视觉质量，推理速度比最先进的ArcFlow快1.20-1.27倍。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Step distillation and feature caching accelerate diffusion models by reducing sampling steps and per-step computation, respectively. Under extreme acceleration, distillation struggles to approximate teacher trajectories, sacrificing semantic fidelity and fine details; training-free feature caching degrades on the resulting sparse trajectories, amplifying error propagation when combined with distillation. We introduce CacheFlow, which addresses extreme few-step acceleration from a frequency-aware perspective. We identify asynchronous frequency evolution as the primary source of quality degradation: low-frequency semantics stabilize rapidly, while high-frequency details suffer trajectory collapse and cross-step distortion. We therefore propose frequency-aware policy distillation to provide adaptive multi-band supervision for faithful trajectory approximation and detail preservation. A lightweight, learnable cache policy captures rapid cross-step feature dynamics, overcoming rigid extrapolation in sparse regimes. Jointly optimizing the few-step student and cache policy suppresses caching errors. Experiments on widely used image generation models demonstrate better visual quality across text-to-image generation and image editing with 1.20-1.27$\times$ faster inference than state-of-the-art ArcFlow. Code will be released.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.38695" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.38695.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.39266</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.39266" target="_blank">Rethinking Inference Acceleration for Instruction-Based Image Editing: Disentangling Quality, Fidelity, and Computational Cost</a>
+      </h3>
+      <p class="paper-title-zh">重新思考基于指令的图像编辑推理加速：解耦质量、保真度与计算成本</p>
+      <p class="paper-authors">Aman Mussa, Yuan Gao, Jiawen Wu, Pengfei Zhang, Bo Xin 等 (7 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 本文系统比较了四类免训练推理加速方法（减少步数、缓存、减少引导分支和减少token）与原始采样器在相同延迟下的表现，揭示了仅凭加速比无法判断方法是否优于简单减少步数，并提出了结合编译与INT8量化的综合加速方案。</div>
+        <div class="summary-section"><strong>方法:</strong> 在Qwen-Image-Edit-2511和FLUX.2-klein-base-9B两个主模型上，将四类免训练加速方法与原始采样器在减少步数和相似实测延迟条件下进行对比，并在Qwen-Image-2.1和FLUX 3 Image Klein上重复部分实验。使用自动评判指标EditScore、峰值信噪比（PSNR）和成对偏好评判来评估质量与保真度，同时测量实际延迟和加速比。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在主要模型上，保留约四分之一步数可获得约4倍加速，EditScore总体分数仍满足预设等效标准，但次要质量指标出现警告；多数单独设置下与延迟匹配对照的总体分数差异配对区间包含零。在Qwen-Image-Edit-2511上，部分方法相对对照可将PSNR提升最高6.3dB，但在FLUX.2-klein-base-9B上该优势缩小或反转。结合四类方法与编译及INT8量化后，在单张A800上相对未编译全步模型加速9.6倍，相对同编译量化全步模型加速约6.3倍，且两个采样种子均满足等效标准无警告；而在此执行设置下，约5倍加速的步数减少已触发警告，且没有步数减少运行能匹配该综合方案的延迟。EditScore和成对偏好评判均会遗漏个别编辑中的可见失败；蒸馏虽更快但会改变输出图像。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Editing a photo from a written instruction with Qwen-Image-Edit-2511 takes about 80s on one A800 GPU. Four families of training-free methods reduce this computation: fewer steps, caching, fewer guidance branches and fewer tokens. A speedup over the full sampler alone, however, does not show whether a method improves on simply taking fewer steps at the same latency. We compare these methods with the original sampler at fewer steps and similar measured latency on Qwen-Image-Edit-2511 and FLUX.2-klein-base-9B. We repeat a subset of the comparisons on Qwen-Image-2.1 and FLUX 3 Image Klein. On the two main models, retaining about a quarter of the steps gives a roughly 4x speedup. The overall score of the automatic judge EditScore still meets the prespecified equivalence criterion, despite warnings on secondary quality measures. For most individual settings, the paired interval for the overall score difference from the latency-matched control includes zero. On Qwen-Image-Edit-2511, several methods improve peak signal-to-noise ratio by up to 6.3dB over their controls when measured against the full-step output. On FLUX.2-klein-base-9B, this advantage shrinks or reverses. Combining all four families with compilation and INT8 quantization on one A800 accelerates Qwen-Image-Edit-2511 by 9.6x relative to the uncompiled full-step model. Relative to the full-step model with the same compilation and quantization, the speedup is about 6.3x. The stack meets the equivalence criterion without warnings on both sampling seeds. Step reduction in this execution setting already draws warnings at about 5x. No step-reduction run matches the stack's latency. Both EditScore and a pairwise preference judge miss visible failures on individual edits. Distillation replaces the weights and is faster, but returns different images. We release the toolkit and all per-image results at https://github.com/aman-mussa/EditPace</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.39266" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.39266.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.39090</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.39090" target="_blank">StreamRender-H3: Interactive Coding Worlds with Real-time Streaming Diffusion Render</a>
+      </h3>
+      <p class="paper-title-zh">StreamRender-H3：基于实时流式扩散渲染的交互式编码世界</p>
+      <p class="paper-authors">Yanzuo Lu, Tian Ye, Yitong Li, Shuchen Xue, Haozhe Liu 等 (8 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出StreamRender-H3框架，将世界模拟与视觉合成通过扁平语义地图接口解耦，实现用户输入下确定性状态转换与实时逼真视频合成的兼顾。</div>
+        <div class="summary-section"><strong>方法:</strong> 由代码游戏引擎维护地图、物理、碰撞和相机位姿，每帧向基于MiniMax-H3 Ref2VA微调的流式视频扩散渲染器发送语义地图；视觉外观通过单张参考图和固定结构化文本提示独立控制；渲染器在含持久sink和近期历史的滑动窗口内双向去噪，经教师强制、Resampling Forcing和三支引导拟合预训练后，采用流式分布匹配蒸馏（DMD）与短跨度原生双向critic实现两步去噪；并通过自动化编码代理循环和内核优化构建Fast Causal H3 VAE以消除解码瓶颈。</div>
+        <div class="summary-section"><strong>关键发现:</strong> Fast Causal H3 VAE在单张NVIDIA GB200 GPU上以23.8ms解码两帧720p潜变量帧，较发布版解码器提速13.7倍且PSNR达33.04dB；在Sol-Engine上使用八张GB200 GPU，结合静态上下文KV缓存、AdaLN投影缓存和Blackwell调优的FlashAttention-4，两步扩散渲染器每流式步耗时218ms，实现3.67倍加速。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Interactive worlds must maintain deterministic state transitions under user input while synthesizing coherent, photorealistic video in real time. Purely neural world models offer flexible visual appearance, while struggling with exact geometry, physics, and persistent map consistency over long play sessions. Conventional game engines enforce executable rules and reliable state, though visual fidelity still relies on bespoke 3D assets and shaders. We present StreamRender-H3, a real-time interactive rendering framework that decouples world simulation from visual synthesis across a flat semantic map interface. A code game engine maintains maps, physics, collisions, and camera poses, sending semantic maps for every frame to a streaming video diffusion renderer fine-tuned from MiniMax-H3 Ref2VA. Visual appearance is controlled independently through a single opening reference image and a structured text prompt held fixed throughout the session. For real-time streaming generation, the renderer denoises each chunk bidirectionally inside a sliding window containing a persistent sink and recent history. We pre-train the model with teacher forcing, Resampling Forcing, and three-branch guidance fitting over text and semantic inputs, then apply streaming distribution matching distillation (DMD) with short-span native bidirectional critics so the deployed generator produces each chunk in two denoising steps. To remove decoding bottlenecks, we build Fast Causal H3 VAE through an automated coding-agent loop and kernel optimization, decoding two latent frames at 720p in 23.8ms on one NVIDIA GB200 GPU, a 13.7x speedup over the released decoder at 33.04dB PSNR. Served on Sol-Engine across eight GB200 GPUs with static-context KV caching, AdaLN projection caching, and Blackwell-tuned FlashAttention-4, the two-step diffusion renderer reaches 218ms per streaming step, achieving a 3.67x speedup over the...</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.39090" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.39090.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.38176</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.38176" target="_blank">LACo: A Lightweight Adapter for Data-Efficient Line Art Colorization with Foundation Models</a>
+      </h3>
+      <p class="paper-title-zh">LACo：一种基于基础模型的数据高效线稿上色轻量级适配器</p>
+      <p class="paper-authors">Yuxin Zhao, Zihao Zhu, Zhiheng Zhang, Akinobu Maejima, Yuki Koyama</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出LACo框架，通过轻量级适配器为冻结的DINOv2和Stable Diffusion特征提供任务特定先验，实现数据高效的线稿上色，仅用约2%的可训练参数即超越DACoN，并用10%的训练数据达到全量训练DACoN的性能。</div>
+        <div class="summary-section"><strong>方法:</strong> LACo包含两个模块：线-色先验模块（LCPM）将色导线指示的线段类型编码为归纳偏置，以实现数据高效学习；空间先验模块（SPM）恢复精细空间细节。两者共同为冻结的基础模型特征补充任务特定先验，避免从零训练重型U-Net。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在合成和工业动画数据上，即使使用相同的基础特征，LACo的适配器仅用约2%的可训练参数就优于DACoN；LACo仅用10%的训练数据即可匹配完全训练的DACoN性能。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>In cel animation, line art colorization fills each line-enclosed segment with a single palette color, still largely by hand with paint bucket tools. Recent methods automate this process by matching segments between colorized reference and target frames with frozen foundation models, but we identify two opportunities for more efficient adaptation. First, color-guide lines, a production convention absent from natural images, are learned implicitly from raw line art, often requiring more data than early-stage production can provide. Second, although frozen features already provide general correspondence, existing methods train a heavy U-Net from scratch to learn line art priors. We thus propose LACo, a data-efficient framework whose lightweight adapter supplies these task-specific priors to frozen DINOv2 and Stable Diffusion features: the Line-Color Prior Module (LCPM) encodes segment types indicated by color-guide lines as an inductive bias for data-efficient learning, and the Spatial Prior Module (SPM) restores fine spatial details. Even with identical foundation features, our adapter outperforms DACoN with only about 2% of its trainable parameters, and LACo matches the fully trained DACoN using 10% of the training data on both synthetic and industrial animation. Code is available at https://github.com/tobby-cpu/LACo_code</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.38176" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.38176.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.39026</span>
+        </div>
+        <span class="score-badge">相关性 62/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.39026" target="_blank">TES-Attn: Sparse Attention via Spatial Tessellation and Moment Matching</a>
+      </h3>
+      <p class="paper-title-zh">TES-Attn：通过空间镶嵌与矩匹配的稀疏注意力</p>
+      <p class="paper-authors">Hanxiao Sun, Mingxin Yang, Zebin He, Xintong Han, Chunchao Guo 等 (6 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种免训练的稀疏注意力框架TES-Attn，通过空间令牌镶嵌与联合键值矩匹配，在降低计算成本的同时保持查询相关的值响应，从而提升3D和视频生成的保真度并加速推理。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法将查询和键组织成局部组和单元，实现低成本的全局候选检索与细粒度令牌选择；对未选中的令牌，通过联合键值矩匹配为每个单元构建两个配对节点，以捕获键变化及其关联的值变化，恢复非线性、查询相关的响应；选中的令牌与配对节点共享单个softmax，结合精确交互与紧凑近似；此外，跨去噪步骤复用选中的KV索引以降低搜索成本，同时从当前特征重新计算注意力权重和配对节点。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在评估的3D和视频生成设置中，TES-Attn相比对比的稀疏注意力方法提高了保真度并降低了去噪延迟，相比稠密注意力最高实现1.61倍加速；结合块缓存后，在相同硬件上去噪加速比达到3.31倍；八GPU并行执行相比单GPU稠密推理最高达到17.82倍加速。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Diffusion transformers enable detailed 3D and video generation, but long token sequences make dense attention a major inference bottleneck. Training-free sparse attention reduces computation by retaining selected interactions, yet existing methods face a tradeoff between selection cost and granularity, while coarse approximations of discarded tokens lose query-dependent value responses. We introduce TES-Attn, a training-free sparse attention framework that combines spatial token tessellation with joint key-value (KV) moment matching. Spatial tessellation organizes queries and keys into local groups and cells, enabling inexpensive global candidate retrieval followed by fine-grained token selection. For unselected tokens, joint K-V moment matching constructs two paired nodes per cell that capture key variation and its associated value variation, recovering a nonlinear, query-dependent response. Selected tokens and paired nodes share a single softmax, combining exact interactions with compact approximations of the remaining contributions. To reduce search cost, we reuse selected KV indices across denoising steps while recomputing attention weights and paired nodes from current features. Across the evaluated 3D and video generation settings, TES-Attn improves fidelity and reduces denoising latency relative to the compared sparse attention methods, achieving up to $1.61\times$ speedup over dense attention. Integrating block caching increases denoising speedup to $3.31\times$ on the same hardware, while eight-GPU parallel execution reaches up to $17.82\times$ relative to single-GPU dense inference.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.39026" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.39026.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
