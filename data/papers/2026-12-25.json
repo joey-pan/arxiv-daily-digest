@@ -1,0 +1,144 @@
+[
+  {
+    "id": "2612.40242",
+    "title": "Fetch, Frame, and Focus: Retrieval-Augmented Panoramic-Spotlight Memory for Scalable Vector Graphics Generation",
+    "abstract": "Current autoregressive generation of scalable vector graphics (SVG) often struggles to maintain structural coherence and geometric fidelity, leading to part omission, layout drift, and repetitive strokes. This limitation arises from their purely text-conditioned decoders that decode SVGs directly from prompts without visual references. To address this, we present Fetch, Frame, and Focus (F$^3$SVG), a retrieval-augmented framework for decoder-side visual guidance injection in text-to-SVG generation. Specifically, given a prompt, Fetch retrieves relevant reference SVGs via CLIP-based text similarity search, decomposes each reference into ordered path groups, and extracts scene tokens and detail tokens. Frame compresses the scene tokens into a Panoramic Memory that provides persistent compositional guidance, while Focus encodes the detail tokens into Spotlight Memory slots that preserve group-specific structure and are accessed through a lightweight token-conditioned router. Both memories are injected only into the late layers of a frozen autoregressive decoder, preserving single-pass decoding and the backbone architecture. Furthermore, we conduct systematic ablations to identify principles for incorporating these memory modules into cutting-edge models like OmniSVG. Extensive experiments on MMSVGBench show that F$^3$SVG consistently improves upon OmniSVG across quality metrics while adding only 257M trainable parameters (3.3% of a frozen 7.6B backbone), and remains competitive with proprietary closed-source models like GPT-5.4. These results suggest that retrieval-guided memory injection is an effective, lightweight, and architecture-preserving route to stronger autoregressive SVG generation.",
+    "authors": [
+      "Qingman Wu",
+      "Hanhui Li",
+      "Xujie Zhang",
+      "Kun Xiang",
+      "Terry Jingchen Zhang",
+      "Xiaodan Liang"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.40242.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.40242",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "获取、构建与聚焦：面向可扩展矢量图形生成的检索增强全景-聚光灯记忆",
+      "core_contribution": "提出F³SVG框架，通过在冻结的自回归解码器后期层注入检索增强的视觉记忆（全景记忆与聚光灯记忆），在不改变骨干架构和单次解码的前提下，显著提升文本到SVG生成的结构连贯性与几何保真度。",
+      "method": "给定文本提示，首先通过基于CLIP的文本相似度检索相关参考SVG，并将其分解为有序路径组，提取场景token和细节token；随后“构建”阶段将场景token压缩为提供持久构图指导的全景记忆，“聚焦”阶段将细节token编码为保留组特定结构的聚光灯记忆槽，并通过轻量级token条件路由器访问；两类记忆仅注入冻结自回归解码器的后期层，保持单次解码与骨干架构不变。",
+      "findings": "在MMSVGBench上的大量实验表明，F³SVG在质量指标上持续优于OmniSVG，仅增加257M可训练参数（占冻结7.6B骨干的3.3%），并与GPT-5.4等闭源专有模型保持竞争力；系统性消融实验揭示了将此类记忆模块融入前沿模型的设计原则，证明检索引导的记忆注入是一种有效、轻量且保持架构的增强自回归SVG生成途径。"
+    }
+  },
+  {
+    "id": "2612.41004",
+    "title": "Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with Conformal Guarantees",
+    "abstract": "Text-to-image (T2I) diffusion and flow models spend substantial computation completing generations that may subsequently be rejected based on their quality. Early quality prediction can reduce this waste, but prediction accuracy alone provides no statistical guarantees on the quality of the retained outputs. In this paper, we propose an approach for efficient filtering and seed selection with statistical guarantees. We learn to predict a final-image quality metric from an early estimate of the clean image, using a single predictor per generative model and evaluation metric that can be reused across different tasks and user-specified reliability levels. Specifically, we develop two complementary calibration procedures: (i) a learn-then-test approach for filtering generations across prompts with 'bad-among-kept' rate control, and (ii) a conformal risk control approach for selecting seeds per prompt with guaranteed coverage of a top-scoring seed. We evaluate our approach on four different T2I models and three different quality metrics. For filtering, our approach substantially reduces the time required to obtain a large set of top-quartile images compared to conventional post-generation evaluation. For seed selection, our simple metric-prediction approach outperforms dedicated early-selection methods, while conformal calibration additionally provides statistical guarantees. Our results demonstrate that early quality prediction combined with statistical calibration enables reliable, flexible, and computationally efficient T2I generation.",
+    "authors": [
+      "Yahav Cohen",
+      "Tom Tirer"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.41004.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.41004",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "具有保形保证的文本到图像扩散输出的高效过滤与选择",
+      "core_contribution": "提出了一种在统计保证下高效过滤和选择文本到图像扩散模型生成结果的方法，通过学习早期质量预测并结合保形校准，在减少计算浪费的同时确保保留输出的质量。",
+      "method": "该方法从早期估计的干净图像中学习预测最终图像质量指标，每个生成模型和评估指标仅需一个预测器，可跨任务和用户指定的可靠性水平复用。具体开发了两种互补的校准程序：一种用于跨提示过滤生成的“学习后测试”方法，控制“保留中不良”率；另一种用于每个提示选择种子的保形风险控制方法，保证覆盖最高分种子。",
+      "findings": "在四个不同的文本到图像模型和三个质量指标上评估，过滤方法相比传统生成后评估大幅减少了获取大量前四分位图像所需的时间；种子选择方法优于专门的早期选择方法，同时保形校准提供了统计保证。结果表明，早期质量预测结合统计校准能够实现可靠、灵活且计算高效的文本到图像生成。"
+    }
+  },
+  {
+    "id": "2612.40989",
+    "title": "Correcting Stochastic Sampling in Coupled Flow Matching",
+    "abstract": "Coupling noise and data can straighten flow matching paths, yet the same operation changes the drift required for stochastic sampling. For linear interpolation from Gaussian noise, we characterize exactly when the standard velocity-to-score conversion preserves the flow marginals. Any strict reduction in mean squared pairing cost relative to independence violates this criterion. We derive a training-free correction from scale-wise moments of the flow and introduce PAIRADD, which estimates the correction with one extra velocity evaluation per sample. On two coupled Swiss roll models, PAIRADD recovers 72-77% of the reduction in squared maximum mean discrepancy achieved by numerical score transport. On a public 512 \\times 512 text-to-image reflow model, PAIRADD reduces FID from 54.86 to 26.49 on 4,329 jointly visible COCO examples using 257 velocity evaluations.",
+    "authors": [
+      "Yingzhen Zhang"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.40989.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.40989",
+    "primary_category": "cs.LG",
+    "score": 72,
+    "summary": {
+      "title_zh": "纠正耦合流匹配中的随机采样",
+      "core_contribution": "论文揭示了耦合噪声与数据虽能拉直流匹配路径，却会破坏随机采样所需的标准速度-分数转换条件，并提出了无需训练的修正方法PAIRADD来恢复正确的随机采样。",
+      "method": "作者首先从理论上刻画了线性插值下标准速度到分数转换保持流边缘分布的精确条件，证明任何相对于独立配对严格降低均方配对成本的耦合都会违反该条件。随后从流的尺度矩推导出一种无需训练的修正项，并引入PAIRADD方法，通过每个样本额外一次速度评估来估计该修正。",
+      "findings": "在两个耦合瑞士卷模型上，PAIRADD恢复了数值分数传输所实现的平方最大均值差异降低量的72-77%。在一个公开的512×512文本到图像reflow模型上，PAIRADD在4,329个联合可见的COCO样本上将FID从54.86降至26.49，仅使用257次速度评估。"
+    }
+  },
+  {
+    "id": "2612.40975",
+    "title": "DRAFT: Detail Representations as Flow-generated continuous Text-latents for Image Generation",
+    "abstract": "Prompt expansion for text-to-image generation typically decodes text first and re-encodes it for the image generator. We present DRAFT (Detail Representations As Flow-generated continuous Text-latents), which generates a detailed description $D$ directly in the continuous space of a frozen text encoder and feeds it alongside the prompt $P$ into a pixel-space image flow within one shared model, reading $D$ out as text only when needed. A single backbone with 956M trainable parameters performs continuous description generation, parallel text read-out, and pixel-space image synthesis without an external generative language model or a VAE. We train DRAFT for 400k steps on over 23M curated prompt-detail-image triples; to improve image synthesis with few-step sampled descriptions, we branch DRAFT-R for the final 50k steps by conditioning part of its image training on descriptions sampled online by the model. With 100 text steps, DRAFT scores 81.87 on DPG-Bench and 64.46 on GenEval; with eight text steps, DRAFT-R reaches 84.57 and 69.02 and cuts end-to-end latency by 32% on a single A800. At the default sampling budgets, the continuous description and its re-encoded text read-out produce closely matched prompt-following scores, allowing users to inspect and edit the description in text to steer visual details before synthesis. For DRAFT-R, more text steps can improve word retention without improving GenEval. The code and annotations for all eight source datasets are publicly available via https://github.com/wolfvoid/DRAFT.",
+    "authors": [
+      "Bingyin Mei",
+      "Alexander Ye",
+      "Aziel Huang",
+      "Kaiqi Liu",
+      "Haoqin Hong",
+      "Yuzhuo Chen",
+      "Weibang Wang",
+      "Yifan Dai",
+      "Jun Huang",
+      "Jie Huang",
+      "Chen Gong",
+      "Peiling Liu",
+      "Jiahao Yuan",
+      "Jialin Li"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.40975.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.40975",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "DRAFT：将细节表示作为流生成的连续文本潜在变量用于图像生成",
+      "core_contribution": "提出DRAFT框架，直接在冻结文本编码器的连续空间中生成详细描述，并将其与提示词一起输入共享模型中的像素空间图像流，无需外部生成语言模型或VAE即可完成描述生成、文本读出和图像合成。",
+      "method": "采用单一956M可训练参数的主干网络，在超过2300万条精选的提示-细节-图像三元组上训练40万步；其中连续描述生成、并行文本读出和像素空间图像合成共享同一模型。为改善少步采样描述下的图像合成，在最后5万步分支训练DRAFT-R，用模型在线采样的描述条件化部分图像训练。",
+      "findings": "DRAFT在100文本步下DPG-Bench得分81.87、GenEval得分64.46；DRAFT-R在8文本步下分别达到84.57和69.02，并在单张A800上端到端延迟降低32%。默认采样预算下，连续描述与其重编码文本读出的提示遵循分数高度接近，用户可在合成前以文本形式检查和编辑描述以调控视觉细节；对DRAFT-R而言，增加文本步数可提升词汇保留率但不提升GenEval。"
+    }
+  },
+  {
+    "id": "2612.39991",
+    "title": "\"Draw Me the Moon that Looks Like a Boat\": Evaluating Visual Simile Canonicity in Text-to-Image Models",
+    "abstract": "When a text-to-image (T2I) model is asked for \"a curved moon\", it will draw a crescent with ease. However, when it is prompted with a simile such as \"a moon that looks like a boat\", it often draws a plain boat, a moon beside a boat, a full moon, or a moon with apparent masts and sails. This is because what \"looks like\" implicates shifts with every pair of things being compared to in the prompt, e.g., a moon that resembles a boat takes a boat's curve, while a cherry that resembles a ruby takes a ruby's color. To bridge this gap, we formalize the Visual Simile Generation (VSG) task: given a simile in the form of \"A that look(s) like B\", a T2I model must (1) install A as the dominant subject, (2) identify and transfer the implicated attribute from the comparison object B onto A, and (3) render no concrete features of B literally. We curate VSG-Bench, consisting of 549 simile prompts spanning 13 resemblance relations over four axes. At evaluation, each prompt licenses the one attribute of B a generation is expected to transfer, and names the concrete features of B it must leave out. We also establish the composite CanonScore metric, which scores a generation on each of the three requirements separately: CS_anchor for the subject, CS_resem for the transferred attribute, and CS_bound for staying clear of B's concrete features. We benchmark 16 recent T2I systems spanning various architectures. We find no current T2I system can satisfy all three requirements simultaneously. More significantly, corroborated by human raters, our full paradigm effectively exposes the resemblance-literalization tradeoff: the T2I systems conveying the intended resemblance attribute best are also the ones literalizing the most of the comparison objects. We open-source our data and code at https://fpsluozi.github.io/VSG/",
+    "authors": [
+      "Yiran Luo",
+      "Souradeep Mukhopadhyay",
+      "Rishabh Baral",
+      "Yezhou Yang",
+      "Chitta Baral"
+    ],
+    "published": "2026-12-23",
+    "updated": "2026-12-23",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.39991.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.39991",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "“画一个像船一样的月亮”：评估文生图模型中的视觉明喻典型性",
+      "core_contribution": "该论文形式化了视觉明喻生成（VSG）任务，并构建了VSG-Bench基准和CanonScore复合指标，用于系统评估文生图模型在理解明喻提示时能否正确迁移喻体的关键属性而不字面化喻体特征。",
+      "method": "作者将“A that looks like B”形式的明喻生成任务分解为三项要求：以A为主体、识别并迁移B的隐含属性到A上、不渲染B的具体特征。为此构建了包含549条明喻提示、覆盖13种相似关系和四个维度的VSG-Bench基准，并提出CanonScore复合指标分别从主体锚定（CS_anchor）、属性迁移（CS_resem）和边界保持（CS_bound）三个维度评分，对16个近期文生图系统进行了基准测试。",
+      "findings": "研究发现当前没有任何文生图系统能同时满足三项要求；更重要的是，实验揭示了“相似性-字面化权衡”现象：最能传达预期相似属性的系统往往也是最容易将比较对象字面化的系统，这一结论得到了人类评分者的验证。"
+    }
+  }
+]
