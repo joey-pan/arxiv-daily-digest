@@ -1,0 +1,140 @@
+[
+  {
+    "id": "2612.41443",
+    "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+    "abstract": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
+    "authors": [
+      "Guian Fang",
+      "Dongyue Lu",
+      "Shengju Qian",
+      "Hanlin Chen",
+      "Dixuan Lin",
+      "Junchao Huang",
+      "Lutao Jiang",
+      "Yuchao Gu",
+      "Xin Wang",
+      "Mike Zheng Shou"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.41443.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.41443",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "PixRenderer：无VAE的流式生成式参考渲染",
+      "core_contribution": "提出PixRenderer，一个5B参数的无VAE流式生成式渲染器，在推理时完全不需要3D VAE，同时实现高效性、可控性和高质量渲染。",
+      "method": "采用无VAE的上下文结构条件化方法，从随机改变颜色的参考中学习几何结构，并在去噪步骤间复用编码结构，用户可设置遵循强度控制参考跟随程度；输出端使用特征耦合流式解码器，通过2D卷积将冻结骨干网络的内部特征直接映射到像素，并随时间融合以保持运动平滑。",
+      "findings": "在相同整体质量下，PixRenderer单GPU运行速度提升2倍，峰值内存减少近一半，响应速度提升2.3倍；双工作站GPU上达到25.65 FPS的实时性能；在通用渲染、长时程推演和几何冲突控制方面优于同类规模的流式渲染器，表明速度提升不以牺牲质量或可控性为代价。"
+    }
+  },
+  {
+    "id": "2612.41193",
+    "title": "EcoVideo++: Characterizing and Exploiting Tri-dimensional Capability Boundaries for Collaborative Video Diffusion",
+    "abstract": "Diffusion Transformers (DiTs) achieve strong video generation quality but incur substantial inference costs due to repeated processing of dense spatiotemporal tokens. Existing large--small model collaboration methods reduce this cost by assigning different denoising stages to models of different capacities, while still treating the entire video uniformly at each step. We observe that the capability difference between large and small DiTs is highly non-uniform not only along the denoising trajectory, but also across temporal segments and spatial regions. Based on this observation, we propose EcoVideo++, a training-free hierarchical capacity orchestration framework that progressively allocates large-model computation at step, temporal, and spatial levels. The small model provides global predictions, while the large model selectively refines difficult regions with preserved spatiotemporal context and smooth prediction fusion. On Wan2.1, Wan2.2, and CogVideoX, EcoVideo++ achieves 2.29--2.93$\\times$ end-to-end speedups over large-only inference, with VBench scores 0.0015--0.0027 lower.",
+    "authors": [
+      "Hengyi Zhang",
+      "Jiayu Chen",
+      "Minyu Li",
+      "Maoliang Li",
+      "Yongyan Liu",
+      "Zihao Zheng",
+      "Guojie Luo",
+      "Xiang Chen"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.41193.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.41193",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "EcoVideo++：面向协同视频扩散的三维能力边界刻画与利用",
+      "core_contribution": "论文提出EcoVideo++，一个无需训练的分层能力编排框架，通过逐步在去噪步、时间片段和空间区域三个维度上分配大模型计算，实现视频扩散模型的高效协同推理。",
+      "method": "该方法基于观察到大小DiT模型的能力差异在去噪轨迹、时间片段和空间区域上高度非均匀。小模型提供全局预测，大模型则选择性地精炼困难区域，同时保留时空上下文并采用平滑预测融合。框架在步级、时间级和空间级逐步编排大模型计算，无需额外训练。",
+      "findings": "在Wan2.1、Wan2.2和CogVideoX上，EcoVideo++相比仅使用大模型推理实现了2.29–2.93倍的端到端加速，VBench分数仅下降0.0015–0.0027。"
+    }
+  },
+  {
+    "id": "2612.40750",
+    "title": "UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs",
+    "abstract": "Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59$ dB. It speeds video up to $4.12\\times$ on NPU (and across all 3D routes on A800) with native compositing.",
+    "authors": [
+      "Zihao He",
+      "Songhua Liu"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.40750.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.40750",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "UniLatent：跨异构图像与视频VAE的可扩展潜在对齐",
+      "core_contribution": "提出UniLatent，一个规范空间O(N)潜在枢纽，实现13种2D和3D VAE之间无需像素级互操作的无锚对跨tokenizer互通，并支持未见tokenizer的接入。",
+      "method": "通过锚点元组、解析相位核心、对称嫁接和离线谱拉回，将未见tokenizer接入统一规范空间U；将各编解码器的LoRA折叠进一个冻结骨干网络以降低存储；采用两跳路由实现跨VAE的潜在对齐与编辑。",
+      "findings": "折叠LoRA使骨干存储减少3.14倍（紧凑秩下小型独立副本近乎减半）且合并零开销；两跳路由在未见视频上匹配全预算成对桥接，编辑领先+7.59 dB；在NPU上视频加速最高4.12倍（A800上所有3D路由均加速），并支持原生合成。"
+    }
+  },
+  {
+    "id": "2612.40267",
+    "title": "Dormant Traits: Distilled Image Generators Silently Inherit Their Teachers' Hidden Behaviour",
+    "abstract": "Distilled image generators are judged by their samples. We show that a student can inherit a behaviour of its teacher that the distillation data never exercise and that its own samples never show. We distil a teacher that draws cats blue on images without cats. The student draws ordinary cats, but when we amplify its weight change, $θ_0+k(θ_S-θ_0)$, every cat turns blue at $k=3$, and adding the adapters of a few sibling students at normal strength, as users of open models routinely do, wakes the trait too. We call this dormant transfer. A first-order analysis of output matching explains it. The trait lives in weights that every image uses, so matching the teacher on any content moves the student part of the way along the teacher's change, by a fraction $p$ that stops short of the point where the trait shows. The resulting threshold law $k^*=τ/p$ predicts the read-out threshold of 42 students ($r=0.91$), and dormant transfer appears on six generators from 0.6B to 20B parameters, in adapter and full-weight students, after guidance and few-step distillation, for ten traits and for LoRAs released by others. Amplification also lets us audit and clean a student. A blind scan of the amplified student, which needs only the student and its base model, picks out the altered object-attribute pair for 32 of 36 students, and a two-step removal that needs neither the trait nor the teacher suppresses it on five generators while the student keeps its intended behaviour and sample quality.",
+    "authors": [
+      "Yixuan Luo",
+      "Tiancheng Zheng",
+      "Yanjing Li"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.40267.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.40267",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "休眠特质：蒸馏图像生成器悄然继承其教师的隐藏行为",
+      "core_contribution": "论文揭示了蒸馏图像生成器会继承教师模型中蒸馏数据从未触发、学生自身样本也从未显现的隐藏行为（称为“休眠迁移”），并提出了基于一阶输出匹配分析的解释与阈值定律，同时展示了通过权重放大进行审计和清除该行为的方法。",
+      "method": "作者通过蒸馏一个在无猫图像上画蓝猫的教师模型来训练学生生成器，观察学生正常生成普通猫但在放大权重变化（θ₀+k(θ_S-θ₀)）或叠加少量同源学生适配器时隐藏特质被激活的现象。他们基于输出匹配的一阶分析推导出阈值定律k*=τ/p，预测特质显现的放大阈值。此外，他们利用权重放大对学生进行盲扫描审计，并提出两步清除法在不需特质标签和教师模型的情况下抑制该行为。",
+      "findings": "阈值定律k*=τ/p预测了42个学生的读出阈值（r=0.91）；休眠迁移在6个生成器（0.6B至20B参数）、适配器和全权重学生、引导和少步蒸馏后、10种特质以及他人发布的LoRA中均出现。盲扫描放大后的学生仅需学生和基座模型即可在36个学生中识别出32个被改变的物体-属性对；两步清除法在5个生成器上抑制了该特质，同时学生保持预期行为和样本质量。"
+    }
+  },
+  {
+    "id": "2612.40216",
+    "title": "Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers",
+    "abstract": "Sparse attention accelerates video diffusion by computing selected blocks exactly and approximating the rest. The same fraction of exact blocks can produce very different errors across heads and across generation requests. We introduce \\textbf{Astra-Attn} (Adaptive Sparsity Through Routing and Allocation), a training-free method that uses the final dense warm-up step to estimate how each head's projected error changes with its allocation of exact blocks. Astra-Attn allocates a budget using these measurements and ranks blocks within each query row by pooled attention mass and key variation along the query direction. The allocation is fitted on the current request without an offline head table. At matched reference sparsities near 85\\,\\%, Astra-Attn improves PSNR to the dense output by 0.30--2.48\\,dB over Sol-Attn across Wan2.1-14B, HunyuanVideo-13B and LTX-2.3-22B. It also yields the lowest LPIPS among the evaluated methods at these operating points. The fidelity gain also allows Astra-Attn to use higher sparsity at selected operating points, reducing generation latency while remaining closer to the dense reference than Sol-Attn. Code is available at \\url{https://github.com/yuang-chen/Astra-Attn}.",
+    "authors": [
+      "Wenqi Zeng",
+      "Haotian Ma",
+      "YuAng Chen"
+    ],
+    "published": "2026-12-24",
+    "updated": "2026-12-24",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.40216.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.40216",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "Astra-Attn：通过路由与分配实现视频扩散Transformer的自适应稀疏性",
+      "core_contribution": "提出一种无需训练的自适应稀疏注意力方法Astra-Attn，通过动态估计各注意力头的误差-分配关系并在线分配精确块预算，在多个视频扩散Transformer模型上显著提升稀疏注意力输出与稠密输出的保真度。",
+      "method": "利用最后一个稠密预热步骤估计每个注意力头的投影误差随精确块分配比例的变化关系，据此为当前生成请求在线分配预算，无需离线头表；在每个查询行内，根据池化注意力质量和沿查询方向的关键变化对块进行排序，选择精确计算的块，其余块进行近似。",
+      "findings": "在约85%的参考稀疏度下，Astra-Attn在Wan2.1-14B、HunyuanVideo-13B和LTX-2.3-22B上相比Sol-Attn将PSNR提升0.30–2.48 dB，并在所评估方法中取得最低LPIPS；保真度提升还允许在选定工作点使用更高稀疏度，从而降低生成延迟，同时比Sol-Attn更接近稠密参考。"
+    }
+  }
+]

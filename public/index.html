@@ -225,8 +225,8 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-25</p>
-        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | 机器学习: 1</p>
+        <p class="date">📅 2026-12-26</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
     
@@ -236,30 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.40242</span>
+          <span class="paper-id">2612.41443</span>
         </div>
-        <span class="score-badge">相关性 88/100</span>
+        <span class="score-badge">相关性 62/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.40242" target="_blank">Fetch, Frame, and Focus: Retrieval-Augmented Panoramic-Spotlight Memory for Scalable Vector Graphics Generation</a>
+        <a href="https://arxiv.org/abs/2612.41443" target="_blank">PixRenderer: VAE-Free Streaming Generative Reference Rendering</a>
       </h3>
-      <p class="paper-title-zh">获取、构建与聚焦：面向可扩展矢量图形生成的检索增强全景-聚光灯记忆</p>
-      <p class="paper-authors">Qingman Wu, Hanhui Li, Xujie Zhang, Kun Xiang, Terry Jingchen Zhang 等 (6 位作者)</p>
+      <p class="paper-title-zh">PixRenderer：无VAE的流式生成式参考渲染</p>
+      <p class="paper-authors">Guian Fang, Dongyue Lu, Shengju Qian, Hanlin Chen, Dixuan Lin 等 (10 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出F³SVG框架，通过在冻结的自回归解码器后期层注入检索增强的视觉记忆（全景记忆与聚光灯记忆），在不改变骨干架构和单次解码的前提下，显著提升文本到SVG生成的结构连贯性与几何保真度。</div>
-        <div class="summary-section"><strong>方法:</strong> 给定文本提示，首先通过基于CLIP的文本相似度检索相关参考SVG，并将其分解为有序路径组，提取场景token和细节token；随后“构建”阶段将场景token压缩为提供持久构图指导的全景记忆，“聚焦”阶段将细节token编码为保留组特定结构的聚光灯记忆槽，并通过轻量级token条件路由器访问；两类记忆仅注入冻结自回归解码器的后期层，保持单次解码与骨干架构不变。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在MMSVGBench上的大量实验表明，F³SVG在质量指标上持续优于OmniSVG，仅增加257M可训练参数（占冻结7.6B骨干的3.3%），并与GPT-5.4等闭源专有模型保持竞争力；系统性消融实验揭示了将此类记忆模块融入前沿模型的设计原则，证明检索引导的记忆注入是一种有效、轻量且保持架构的增强自回归SVG生成途径。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出PixRenderer，一个5B参数的无VAE流式生成式渲染器，在推理时完全不需要3D VAE，同时实现高效性、可控性和高质量渲染。</div>
+        <div class="summary-section"><strong>方法:</strong> 采用无VAE的上下文结构条件化方法，从随机改变颜色的参考中学习几何结构，并在去噪步骤间复用编码结构，用户可设置遵循强度控制参考跟随程度；输出端使用特征耦合流式解码器，通过2D卷积将冻结骨干网络的内部特征直接映射到像素，并随时间融合以保持运动平滑。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在相同整体质量下，PixRenderer单GPU运行速度提升2倍，峰值内存减少近一半，响应速度提升2.3倍；双工作站GPU上达到25.65 FPS的实时性能；在通用渲染、长时程推演和几何冲突控制方面优于同类规模的流式渲染器，表明速度提升不以牺牲质量或可控性为代价。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Current autoregressive generation of scalable vector graphics (SVG) often struggles to maintain structural coherence and geometric fidelity, leading to part omission, layout drift, and repetitive strokes. This limitation arises from their purely text-conditioned decoders that decode SVGs directly from prompts without visual references. To address this, we present Fetch, Frame, and Focus (F$^3$SVG), a retrieval-augmented framework for decoder-side visual guidance injection in text-to-SVG generation. Specifically, given a prompt, Fetch retrieves relevant reference SVGs via CLIP-based text similarity search, decomposes each reference into ordered path groups, and extracts scene tokens and detail tokens. Frame compresses the scene tokens into a Panoramic Memory that provides persistent compositional guidance, while Focus encodes the detail tokens into Spotlight Memory slots that preserve group-specific structure and are accessed through a lightweight token-conditioned router. Both memories are injected only into the late layers of a frozen autoregressive decoder, preserving single-pass decoding and the backbone architecture. Furthermore, we conduct systematic ablations to identify principles for incorporating these memory modules into cutting-edge models like OmniSVG. Extensive experiments on MMSVGBench show that F$^3$SVG consistently improves upon OmniSVG across quality metrics while adding only 257M trainable parameters (3.3% of a frozen 7.6B backbone), and remains competitive with proprietary closed-source models like GPT-5.4. These results suggest that retrieval-guided memory injection is an effective, lightweight, and architecture-preserving route to stronger autoregressive SVG generation.</p>
+        <p>Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.40242" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.40242.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.41443" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41443.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,62 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.41004</span>
+          <span class="paper-id">2612.41193</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 62/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.41004" target="_blank">Efficient Filtering and Selection of Text-to-Image Diffusion Outputs with Conformal Guarantees</a>
+        <a href="https://arxiv.org/abs/2612.41193" target="_blank">EcoVideo++: Characterizing and Exploiting Tri-dimensional Capability Boundaries for Collaborative Video Diffusion</a>
       </h3>
-      <p class="paper-title-zh">具有保形保证的文本到图像扩散输出的高效过滤与选择</p>
-      <p class="paper-authors">Yahav Cohen, Tom Tirer</p>
+      <p class="paper-title-zh">EcoVideo++：面向协同视频扩散的三维能力边界刻画与利用</p>
+      <p class="paper-authors">Hengyi Zhang, Jiayu Chen, Minyu Li, Maoliang Li, Yongyan Liu 等 (8 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种在统计保证下高效过滤和选择文本到图像扩散模型生成结果的方法，通过学习早期质量预测并结合保形校准，在减少计算浪费的同时确保保留输出的质量。</div>
-        <div class="summary-section"><strong>方法:</strong> 该方法从早期估计的干净图像中学习预测最终图像质量指标，每个生成模型和评估指标仅需一个预测器，可跨任务和用户指定的可靠性水平复用。具体开发了两种互补的校准程序：一种用于跨提示过滤生成的“学习后测试”方法，控制“保留中不良”率；另一种用于每个提示选择种子的保形风险控制方法，保证覆盖最高分种子。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在四个不同的文本到图像模型和三个质量指标上评估，过滤方法相比传统生成后评估大幅减少了获取大量前四分位图像所需的时间；种子选择方法优于专门的早期选择方法，同时保形校准提供了统计保证。结果表明，早期质量预测结合统计校准能够实现可靠、灵活且计算高效的文本到图像生成。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出EcoVideo++，一个无需训练的分层能力编排框架，通过逐步在去噪步、时间片段和空间区域三个维度上分配大模型计算，实现视频扩散模型的高效协同推理。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法基于观察到大小DiT模型的能力差异在去噪轨迹、时间片段和空间区域上高度非均匀。小模型提供全局预测，大模型则选择性地精炼困难区域，同时保留时空上下文并采用平滑预测融合。框架在步级、时间级和空间级逐步编排大模型计算，无需额外训练。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在Wan2.1、Wan2.2和CogVideoX上，EcoVideo++相比仅使用大模型推理实现了2.29–2.93倍的端到端加速，VBench分数仅下降0.0015–0.0027。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Text-to-image (T2I) diffusion and flow models spend substantial computation completing generations that may subsequently be rejected based on their quality. Early quality prediction can reduce this waste, but prediction accuracy alone provides no statistical guarantees on the quality of the retained outputs. In this paper, we propose an approach for efficient filtering and seed selection with statistical guarantees. We learn to predict a final-image quality metric from an early estimate of the clean image, using a single predictor per generative model and evaluation metric that can be reused across different tasks and user-specified reliability levels. Specifically, we develop two complementary calibration procedures: (i) a learn-then-test approach for filtering generations across prompts with 'bad-among-kept' rate control, and (ii) a conformal risk control approach for selecting seeds per prompt with guaranteed coverage of a top-scoring seed. We evaluate our approach on four different T2I models and three different quality metrics. For filtering, our approach substantially reduces the time required to obtain a large set of top-quartile images compared to conventional post-generation evaluation. For seed selection, our simple metric-prediction approach outperforms dedicated early-selection methods, while conformal calibration additionally provides statistical guarantees. Our results demonstrate that early quality prediction combined with statistical calibration enables reliable, flexible, and computationally efficient T2I generation.</p>
+        <p>Diffusion Transformers (DiTs) achieve strong video generation quality but incur substantial inference costs due to repeated processing of dense spatiotemporal tokens. Existing large--small model collaboration methods reduce this cost by assigning different denoising stages to models of different capacities, while still treating the entire video uniformly at each step. We observe that the capability difference between large and small DiTs is highly non-uniform not only along the denoising trajectory, but also across temporal segments and spatial regions. Based on this observation, we propose EcoVideo++, a training-free hierarchical capacity orchestration framework that progressively allocates large-model computation at step, temporal, and spatial levels. The small model provides global predictions, while the large model selectively refines difficult regions with preserved spatiotemporal context and smooth prediction fusion. On Wan2.1, Wan2.2, and CogVideoX, EcoVideo++ achieves 2.29--2.93$\times$ end-to-end speedups over large-only inference, with VBench scores 0.0015--0.0027 lower.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.41004" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.41004.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">机器学习</span>
-          <span class="paper-id">2612.40989</span>
-        </div>
-        <span class="score-badge">相关性 72/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.40989" target="_blank">Correcting Stochastic Sampling in Coupled Flow Matching</a>
-      </h3>
-      <p class="paper-title-zh">纠正耦合流匹配中的随机采样</p>
-      <p class="paper-authors">Yingzhen Zhang</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了耦合噪声与数据虽能拉直流匹配路径，却会破坏随机采样所需的标准速度-分数转换条件，并提出了无需训练的修正方法PAIRADD来恢复正确的随机采样。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者首先从理论上刻画了线性插值下标准速度到分数转换保持流边缘分布的精确条件，证明任何相对于独立配对严格降低均方配对成本的耦合都会违反该条件。随后从流的尺度矩推导出一种无需训练的修正项，并引入PAIRADD方法，通过每个样本额外一次速度评估来估计该修正。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在两个耦合瑞士卷模型上，PAIRADD恢复了数值分数传输所实现的平方最大均值差异降低量的72-77%。在一个公开的512×512文本到图像reflow模型上，PAIRADD在4,329个联合可见的COCO样本上将FID从54.86降至26.49，仅使用257次速度评估。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Coupling noise and data can straighten flow matching paths, yet the same operation changes the drift required for stochastic sampling. For linear interpolation from Gaussian noise, we characterize exactly when the standard velocity-to-score conversion preserves the flow marginals. Any strict reduction in mean squared pairing cost relative to independence violates this criterion. We derive a training-free correction from scale-wise moments of the flow and introduce PAIRADD, which estimates the correction with one extra velocity evaluation per sample. On two coupled Swiss roll models, PAIRADD recovers 72-77% of the reduction in squared maximum mean discrepancy achieved by numerical score transport. On a public 512 \times 512 text-to-image reflow model, PAIRADD reduces FID from 54.86 to 26.49 on 4,329 jointly visible COCO examples using 257 velocity evaluations.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.40989" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.40989.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.41193" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41193.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.40975</span>
+          <span class="paper-id">2612.40750</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 62/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.40975" target="_blank">DRAFT: Detail Representations as Flow-generated continuous Text-latents for Image Generation</a>
+        <a href="https://arxiv.org/abs/2612.40750" target="_blank">UniLatent: Scalable Latent Alignment Across Heterogeneous Image and Video VAEs</a>
       </h3>
-      <p class="paper-title-zh">DRAFT：将细节表示作为流生成的连续文本潜在变量用于图像生成</p>
-      <p class="paper-authors">Bingyin Mei, Alexander Ye, Aziel Huang, Kaiqi Liu, Haoqin Hong 等 (14 位作者)</p>
+      <p class="paper-title-zh">UniLatent：跨异构图像与视频VAE的可扩展潜在对齐</p>
+      <p class="paper-authors">Zihao He, Songhua Liu</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出DRAFT框架，直接在冻结文本编码器的连续空间中生成详细描述，并将其与提示词一起输入共享模型中的像素空间图像流，无需外部生成语言模型或VAE即可完成描述生成、文本读出和图像合成。</div>
-        <div class="summary-section"><strong>方法:</strong> 采用单一956M可训练参数的主干网络，在超过2300万条精选的提示-细节-图像三元组上训练40万步；其中连续描述生成、并行文本读出和像素空间图像合成共享同一模型。为改善少步采样描述下的图像合成，在最后5万步分支训练DRAFT-R，用模型在线采样的描述条件化部分图像训练。</div>
-        <div class="summary-section"><strong>关键发现:</strong> DRAFT在100文本步下DPG-Bench得分81.87、GenEval得分64.46；DRAFT-R在8文本步下分别达到84.57和69.02，并在单张A800上端到端延迟降低32%。默认采样预算下，连续描述与其重编码文本读出的提示遵循分数高度接近，用户可在合成前以文本形式检查和编辑描述以调控视觉细节；对DRAFT-R而言，增加文本步数可提升词汇保留率但不提升GenEval。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出UniLatent，一个规范空间O(N)潜在枢纽，实现13种2D和3D VAE之间无需像素级互操作的无锚对跨tokenizer互通，并支持未见tokenizer的接入。</div>
+        <div class="summary-section"><strong>方法:</strong> 通过锚点元组、解析相位核心、对称嫁接和离线谱拉回，将未见tokenizer接入统一规范空间U；将各编解码器的LoRA折叠进一个冻结骨干网络以降低存储；采用两跳路由实现跨VAE的潜在对齐与编辑。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 折叠LoRA使骨干存储减少3.14倍（紧凑秩下小型独立副本近乎减半）且合并零开销；两跳路由在未见视频上匹配全预算成对桥接，编辑领先+7.59 dB；在NPU上视频加速最高4.12倍（A800上所有3D路由均加速），并支持原生合成。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Prompt expansion for text-to-image generation typically decodes text first and re-encodes it for the image generator. We present DRAFT (Detail Representations As Flow-generated continuous Text-latents), which generates a detailed description $D$ directly in the continuous space of a frozen text encoder and feeds it alongside the prompt $P$ into a pixel-space image flow within one shared model, reading $D$ out as text only when needed. A single backbone with 956M trainable parameters performs continuous description generation, parallel text read-out, and pixel-space image synthesis without an external generative language model or a VAE. We train DRAFT for 400k steps on over 23M curated prompt-detail-image triples; to improve image synthesis with few-step sampled descriptions, we branch DRAFT-R for the final 50k steps by conditioning part of its image training on descriptions sampled online by the model. With 100 text steps, DRAFT scores 81.87 on DPG-Bench and 64.46 on GenEval; with eight text steps, DRAFT-R reaches 84.57 and 69.02 and cuts end-to-end latency by 32% on a single A800. At the default sampling budgets, the continuous description and its re-encoded text read-out produce closely matched prompt-following scores, allowing users to inspect and edit the description in text to steer visual details before synthesis. For DRAFT-R, more text steps can improve word retention without improving GenEval. The code and annotations for all eight source datasets are publicly available via https://github.com/wolfvoid/DRAFT.</p>
+        <p>Visual generative models rely on incompatible VAEs, trapping decoders, super-resolvers, editors, and diffusion transformers in single-tokenizer silos. We present UniLatent, a canonical-space $O(N)$ latent hub enabling pixel-free interoperability across 13 2D and 3D VAEs without non-anchor pairs. Unseen tokenizers onboard to one canonical space $\mathcal{U}$ from anchor tuples via analytic phase cores, symmetric grafting, and offline spectral pullback. Folding per-codec LoRA into one frozen backbone cuts backbone storage $3.14\times$ (and nearly halves small standalone copies at compact rank) at zero merged overhead. Two-hop routing matches full-budget pairwise bridges on unseen video and leads editing by $+7.59$ dB. It speeds video up to $4.12\times$ on NPU (and across all 3D routes on A800) with native compositing.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.40975" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.40975.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.40750" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.40750.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +332,62 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.39991</span>
+          <span class="paper-id">2612.40267</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 62/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.39991" target="_blank">"Draw Me the Moon that Looks Like a Boat": Evaluating Visual Simile Canonicity in Text-to-Image Models</a>
+        <a href="https://arxiv.org/abs/2612.40267" target="_blank">Dormant Traits: Distilled Image Generators Silently Inherit Their Teachers' Hidden Behaviour</a>
       </h3>
-      <p class="paper-title-zh">“画一个像船一样的月亮”：评估文生图模型中的视觉明喻典型性</p>
-      <p class="paper-authors">Yiran Luo, Souradeep Mukhopadhyay, Rishabh Baral, Yezhou Yang, Chitta Baral</p>
+      <p class="paper-title-zh">休眠特质：蒸馏图像生成器悄然继承其教师的隐藏行为</p>
+      <p class="paper-authors">Yixuan Luo, Tiancheng Zheng, Yanjing Li</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 该论文形式化了视觉明喻生成（VSG）任务，并构建了VSG-Bench基准和CanonScore复合指标，用于系统评估文生图模型在理解明喻提示时能否正确迁移喻体的关键属性而不字面化喻体特征。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者将“A that looks like B”形式的明喻生成任务分解为三项要求：以A为主体、识别并迁移B的隐含属性到A上、不渲染B的具体特征。为此构建了包含549条明喻提示、覆盖13种相似关系和四个维度的VSG-Bench基准，并提出CanonScore复合指标分别从主体锚定（CS_anchor）、属性迁移（CS_resem）和边界保持（CS_bound）三个维度评分，对16个近期文生图系统进行了基准测试。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 研究发现当前没有任何文生图系统能同时满足三项要求；更重要的是，实验揭示了“相似性-字面化权衡”现象：最能传达预期相似属性的系统往往也是最容易将比较对象字面化的系统，这一结论得到了人类评分者的验证。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了蒸馏图像生成器会继承教师模型中蒸馏数据从未触发、学生自身样本也从未显现的隐藏行为（称为“休眠迁移”），并提出了基于一阶输出匹配分析的解释与阈值定律，同时展示了通过权重放大进行审计和清除该行为的方法。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者通过蒸馏一个在无猫图像上画蓝猫的教师模型来训练学生生成器，观察学生正常生成普通猫但在放大权重变化（θ₀+k(θ_S-θ₀)）或叠加少量同源学生适配器时隐藏特质被激活的现象。他们基于输出匹配的一阶分析推导出阈值定律k*=τ/p，预测特质显现的放大阈值。此外，他们利用权重放大对学生进行盲扫描审计，并提出两步清除法在不需特质标签和教师模型的情况下抑制该行为。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 阈值定律k*=τ/p预测了42个学生的读出阈值（r=0.91）；休眠迁移在6个生成器（0.6B至20B参数）、适配器和全权重学生、引导和少步蒸馏后、10种特质以及他人发布的LoRA中均出现。盲扫描放大后的学生仅需学生和基座模型即可在36个学生中识别出32个被改变的物体-属性对；两步清除法在5个生成器上抑制了该特质，同时学生保持预期行为和样本质量。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>When a text-to-image (T2I) model is asked for "a curved moon", it will draw a crescent with ease. However, when it is prompted with a simile such as "a moon that looks like a boat", it often draws a plain boat, a moon beside a boat, a full moon, or a moon with apparent masts and sails. This is because what "looks like" implicates shifts with every pair of things being compared to in the prompt, e.g., a moon that resembles a boat takes a boat's curve, while a cherry that resembles a ruby takes a ruby's color. To bridge this gap, we formalize the Visual Simile Generation (VSG) task: given a simile in the form of "A that look(s) like B", a T2I model must (1) install A as the dominant subject, (2) identify and transfer the implicated attribute from the comparison object B onto A, and (3) render no concrete features of B literally. We curate VSG-Bench, consisting of 549 simile prompts spanning 13 resemblance relations over four axes. At evaluation, each prompt licenses the one attribute of B a generation is expected to transfer, and names the concrete features of B it must leave out. We also establish the composite CanonScore metric, which scores a generation on each of the three requirements separately: CS_anchor for the subject, CS_resem for the transferred attribute, and CS_bound for staying clear of B's concrete features. We benchmark 16 recent T2I systems spanning various architectures. We find no current T2I system can satisfy all three requirements simultaneously. More significantly, corroborated by human raters, our full paradigm effectively exposes the resemblance-literalization tradeoff: the T2I systems conveying the intended resemblance attribute best are also the ones literalizing the most of the comparison objects. We open-source our data and code at https://fpsluozi.github.io/VSG/</p>
+        <p>Distilled image generators are judged by their samples. We show that a student can inherit a behaviour of its teacher that the distillation data never exercise and that its own samples never show. We distil a teacher that draws cats blue on images without cats. The student draws ordinary cats, but when we amplify its weight change, $θ_0+k(θ_S-θ_0)$, every cat turns blue at $k=3$, and adding the adapters of a few sibling students at normal strength, as users of open models routinely do, wakes the trait too. We call this dormant transfer. A first-order analysis of output matching explains it. The trait lives in weights that every image uses, so matching the teacher on any content moves the student part of the way along the teacher's change, by a fraction $p$ that stops short of the point where the trait shows. The resulting threshold law $k^*=τ/p$ predicts the read-out threshold of 42 students ($r=0.91$), and dormant transfer appears on six generators from 0.6B to 20B parameters, in adapter and full-weight students, after guidance and few-step distillation, for ten traits and for LoRAs released by others. Amplification also lets us audit and clean a student. A blind scan of the amplified student, which needs only the student and its base model, picks out the altered object-attribute pair for 32 of 36 students, and a two-step removal that needs neither the trait nor the teacher suppresses it on five generators while the student keeps its intended behaviour and sample quality.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.39991" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.39991.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.40267" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.40267.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.40216</span>
+        </div>
+        <span class="score-badge">相关性 62/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.40216" target="_blank">Astra-Attn: Adaptive Sparsity Through Routing and Allocation for Video Diffusion Transformers</a>
+      </h3>
+      <p class="paper-title-zh">Astra-Attn：通过路由与分配实现视频扩散Transformer的自适应稀疏性</p>
+      <p class="paper-authors">Wenqi Zeng, Haotian Ma, YuAng Chen</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出一种无需训练的自适应稀疏注意力方法Astra-Attn，通过动态估计各注意力头的误差-分配关系并在线分配精确块预算，在多个视频扩散Transformer模型上显著提升稀疏注意力输出与稠密输出的保真度。</div>
+        <div class="summary-section"><strong>方法:</strong> 利用最后一个稠密预热步骤估计每个注意力头的投影误差随精确块分配比例的变化关系，据此为当前生成请求在线分配预算，无需离线头表；在每个查询行内，根据池化注意力质量和沿查询方向的关键变化对块进行排序，选择精确计算的块，其余块进行近似。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在约85%的参考稀疏度下，Astra-Attn在Wan2.1-14B、HunyuanVideo-13B和LTX-2.3-22B上相比Sol-Attn将PSNR提升0.30–2.48 dB，并在所评估方法中取得最低LPIPS；保真度提升还允许在选定工作点使用更高稀疏度，从而降低生成延迟，同时比Sol-Attn更接近稠密参考。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Sparse attention accelerates video diffusion by computing selected blocks exactly and approximating the rest. The same fraction of exact blocks can produce very different errors across heads and across generation requests. We introduce \textbf{Astra-Attn} (Adaptive Sparsity Through Routing and Allocation), a training-free method that uses the final dense warm-up step to estimate how each head's projected error changes with its allocation of exact blocks. Astra-Attn allocates a budget using these measurements and ranks blocks within each query row by pooled attention mass and key variation along the query direction. The allocation is fitted on the current request without an offline head table. At matched reference sparsities near 85\,\%, Astra-Attn improves PSNR to the dense output by 0.30--2.48\,dB over Sol-Attn across Wan2.1-14B, HunyuanVideo-13B and LTX-2.3-22B. It also yields the lowest LPIPS among the evaluated methods at these operating points. The fidelity gain also allows Astra-Attn to use higher sparsity at selected operating points, reducing generation latency while remaining closer to the dense reference than Sol-Attn. Code is available at \url{https://github.com/yuang-chen/Astra-Attn}.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.40216" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.40216.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
