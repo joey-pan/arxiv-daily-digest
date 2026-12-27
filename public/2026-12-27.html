@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-27</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 4 | cs.IR: 1</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">cs.IR</span>
+          <span class="paper-id">2612.38955</span>
+        </div>
+        <span class="score-badge">相关性 62/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.38955" target="_blank">DocLayout-MM-RAG Bench: A Provenance-Linked Benchmark for Document-Structure Representation, Supporting-Evidence Retrieval, and Answer Generation</a>
+      </h3>
+      <p class="paper-title-zh">DocLayout-MM-RAG基准：一个用于文档结构表示、支持证据检索和答案生成的溯源关联基准</p>
+      <p class="paper-authors">Andrew Brown, Christopher Baker, Karen Rafferty, Barry Devereux</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一个溯源关联的基准，用于评估视觉结构化文档上的检索增强生成（RAG），涵盖文档结构表示、支持证据检索和答案生成三个维度，并通过元素级溯源为诊断表示、检索和生成失败提供统一的证据参考。</div>
+        <div class="summary-section"><strong>方法:</strong> 该基准包含80份报告和1,559个证据关联的问答实例。研究评估了六种布局系统与人工精炼参考表示的对比，并在词汇、稠密、结构感知、多模态和页面图像等检索方法上评估检索性能，同时在受控生成条件下评估选定检索输出，并与无证据和参考支持设置进行对比。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 页面宏平均BBox-F1@0.50在年度报告上达到86.0%，在专业服务报告上达到89.3%，而元素类型分类和结构深度恢复在不同条件下表现出较大差异。支持证据检索随检索单元构建和上下文范围而变化。LLM作为评判者的准确率从无文档证据时的22.19%提升至有检索证据时的74.86-87.24%，在参考支持预言机下达到92.82%。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Purpose: We present DocLayout-MM-RAG Bench, a provenance-linked benchmark for evaluating retrieval-augmented generation (RAG) over visually structured documents across document-structure representation, supporting-evidence retrieval, and answer generation. Methods: The benchmark contains 80 reports and 1,559 evidence-linked question-answer instances. Six layout systems are evaluated against a human-refined reference representation, retrieval is assessed across lexical, dense, structure-aware, multimodal, and page-image approaches, and selected retrieval outputs are evaluated under controlled generation conditions alongside no-evidence and reference-support settings. Results: Page-macro BBox-F1@0.50 reaches 86.0% on Annual Reports and 89.3% on Professional Services Reports, whereas element-type classification and structural-depth recovery show greater variation across conditions. Supporting-evidence retrieval varies with retrieval-unit construction and contextual extent. LLM-as-a-judge accuracy increases from 22.19% without document evidence to 74.86-87.24% with retrieved evidence and 92.82% under the reference-support oracle. Conclusion: Persistent element-level provenance provides a common element-level evidential reference for diagnosing representation, retrieval, and generation failures in document RAG while allowing systems to use different internal representations and retrieval units.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.38955" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.38955.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.38113</span>
+        </div>
+        <span class="score-badge">相关性 62/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.38113" target="_blank">NullGuard: Null-Space Embedding for Driftless Invisible Image Watermarking</a>
+      </h3>
+      <p class="paper-title-zh">NullGuard：面向无漂移不可见图像水印的零空间嵌入</p>
+      <p class="paper-authors">Inzamamul Alam, Md Tanvir Islam, Juhun Lee, Sangtae Ahn, Simon S. Woo</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种免训练、即插即用的不可见图像水印框架NullGuard，通过将加密密钥信号嵌入预训练扩散模型雅可比矩阵的低敏感方向，在保持视觉保真度和语义一致性的同时实现鲁棒水印检测，避免了语义漂移问题。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法利用用户特定的旋转操作，在预训练扩散模型雅可比矩阵的低敏感方向（零空间）中嵌入加密密钥信号；采用轻量级高斯-牛顿枢轴配合感知掩码，将扰动限制在与水印相关的分量上；并通过校准的密钥前向似然间隙检验实现可靠验证。整个框架无需训练，可直接应用于现有扩散模型。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在MS-COCO和DiffusionDB数据集上的实验表明，NullGuard在模糊、JPEG压缩等常见攻击下检测率高达99%，同时保持PSNR不低于45 dB，并具有强语义保真度，有效兼顾了鲁棒性、不可感知性和可扩展性。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Recent progress in text-to-image diffusion has increased the need for invisible and tamper-resilient watermarking that preserves visual fidelity and prompt alignment. Existing methods often trade off robustness, imperceptibility, or scalability, and may introduce semantic drift. We introduce NullGuard, a training-free, plug-and-play framework that embeds cryptographically keyed signals in low-sensitivity directions of pretrained diffusion Jacobians through user-specific rotations. A lightweight Gauss--Newton pivot with perceptual masking restricts perturbations to watermark-relevant components, while a calibrated keyed forward likelihood-gap test enables reliable verification. Experiments on MS-COCO and DiffusionDB show that NullGuard achieves up to 99\% detection under common attacks, including blur and JPEG compression, while maintaining PSNR $\ge$ 45 dB and strong semantic fidelity.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.38113" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.38113.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.41455</span>
+        </div>
+        <span class="score-badge">相关性 58/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.41455" target="_blank">WorldShop: Training-Free Scene Editing for Interactive World Models</a>
+      </h3>
+      <p class="paper-title-zh">WorldShop：面向交互式世界模型的免训练场景编辑</p>
+      <p class="paper-authors">Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出WorldShop，一个免训练的框架，能够在自回归世界模型的交互式生成过程中对已生成内容进行持久化编辑，无需额外训练或架构修改。</div>
+        <div class="summary-section"><strong>方法:</strong> 将模型上下文记忆作为编辑接口，把重叠的记忆观测投影到统一全景图中，应用所请求的编辑，并将修改同步到存储的潜在历史中；更新后的记忆通过模型现有的自回归检索机制引导后续生成，使编辑在相机运动和重访时保持持久。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明WorldShop显著优于现有基线，局部编辑成功率达97.0%、全局编辑成功率达99.0%，而最强基线分别为80.0%和38.0%；支持文本或参考图像引导的物体替换、插入、移除和风格重绘。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchronizes the changes across the stored latent history. The updated memory then guides subsequent generations through the model's existing autoregressive retrieval mechanism, allowing edits to persist across camera motion and revisits. Without requiring additional training or architectural modifications, WorldShop supports object replacement, insertion, removal, and restyling guided by text or reference images. Experiments demonstrate substantial improvements over existing baselines, achieving 97.0% local and 99.0% global edit success, compared with 80.0% and 38.0% for the strongest baseline, respectively.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.41455" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41455.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.41447</span>
+        </div>
+        <span class="score-badge">相关性 58/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.41447" target="_blank">Strongly Language-Centric Causal World Models</a>
+      </h3>
+      <p class="paper-title-zh">强语言中心因果世界模型</p>
+      <p class="paper-authors">Shengqu Cai, Jiuhai Chen, Zhiyang Xu, Hansheng Chen, Boyang Deng 等 (11 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了一种强语言中心的世界模型设计，主张语言比像素更适合建模因果关系，并通过高语言粒度和深度语言-视频集成显著提升了世界模型的推演稳定性和记忆能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 从语言粒度和语言集成两个维度定义语言中心性：每隔几帧由语言模型生成下一密集状态（细粒度文本描述），流匹配视频生成器仅作为渲染器补充文本未覆盖的内容；两者在交错历史序列上共享注意力并联合训练，缩小文本与视频之间的信息差距。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在世界模型的两个核心挑战——推演稳定性（漂移）和记忆——上，该强语言中心设计均大幅优于现有方法，验证了语言中心建模在因果世界模型中的有效性。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely the language model and video generator work together. Arguing that language is a more effective way than pixels for a world model to handle cause and effect, we push language centricity along both dimensions: every few frames, a language model generates the next dense state, a fine-grained description that tries to capture as much as possible, and a flow-matching video generator acts only as a renderer for whatever the text leaves out. The two share attention over the interleaved history and are trained jointly, narrowing the information gap between text and video. We evaluate on the two central challenges of world models, rollout stability (drifting) and memory, and find that this strongly language-centric design greatly improves both.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.41447" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41447.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.41416</span>
+        </div>
+        <span class="score-badge">相关性 58/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.41416" target="_blank">VideoGEAR: Do Video Generation and Editing Models Obey the Algebra of Their Instructions?</a>
+      </h3>
+      <p class="paper-title-zh">VideoGEAR：视频生成与编辑模型是否遵循其指令的代数规则？</p>
+      <p class="paper-authors">Tafheem Ul Islam Malik, Iram Naseer, Tajamul Ashraf, Janibul Bashir</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了VideoGEAR基准，首次系统性地检验视频生成与编辑模型是否遵循六种代数定律（恒等、幂等、逆、交换、非交换、最后写入优先），覆盖六类任务，揭示了现有模型在指令遵循上的严重缺陷。</div>
+        <div class="summary-section"><strong>方法:</strong> 构建了包含1,080个人工精选条目的基准，均匀覆盖六种任务-定律组合，其中360条配对测试仅操作顺序不同的两次调用。采用两阶段评判器：先回答中性的单视频问题，再用代码应用定律判定；在已知答案的对照和盲评人类评分上验证，Cohen's κ达0.65，优于直接提问基线（0.29）。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在10个开源模型和27个模型-任务对上，没有模型能可靠遵循这些指令：人类评分者仅通过加权样本的10.8%，除恒等定律外无定律超过6.4%。视觉质量高（0.713）但操作准确率低（0.252），约94%的评分两步路径在测试定律前就于起始或第一步失败。编辑模型常从第一帧就显示目标状态而未实际执行更改。闭源Gemini Omni 1.2 Flash表现更好但仍失败多数条目，72项子集通过率44%（95% CI: 33-56%）。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Video generation and editing models now take text, reference images, and source videos as input, yet benchmarks still judge each output in isolation. Many instructions instead define a relation: a no-op should change nothing, a repeated edit should add nothing, an undo should restore the start, and edits to different objects should commute. We introduce VideoGEAR, which tests six algebraic laws (Identity, Idempotence, Inverse, Commutativity, Non-commutativity, and Last-write-wins) across six task families, from text-to-video generation to temporal action editing. Its 1,080 human-curated items fill every task-law cell equally, and 360 pair two calls that differ only in operation order. A two-stage judge answers neutral per-video questions, and code applies the law; we validate it on controls with known verdicts and against blinded human ratings, where it outperforms a direct-question baseline (Cohen's $κ=0.65$ vs. 0.29). Across 10 open models and 27 model-task pairs, no model follows these instructions reliably: human raters pass 10.8% of a weighted sample, and no law beyond Identity exceeds 6.4%. Visual quality is high (0.713) while operation accuracy is low (0.252), and about 94% of rated two-step paths fail first at the start or first step, before the law is tested. Editors often show the target state from the first frame without making the change. By the judge, the closed Gemini Omni 1.2 Flash does better but still fails most items, passing 44% of a 72-item subset (95% CI: 33-56%). Code and data are released at https://gaash-lab.github.io/VideoGEAR</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.41416" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41416.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
