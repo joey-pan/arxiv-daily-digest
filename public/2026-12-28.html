@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-28</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.41409</span>
+        </div>
+        <span class="score-badge">相关性 58/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.41409" target="_blank">DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos</a>
+      </h3>
+      <p class="paper-title-zh">DaCapo：面向分钟级视频的统一实时角色替换</p>
+      <p class="paper-authors">Shengrong Gu, Peiyan Guan, Yequan Bie, Duo Li, Quande Liu 等 (7 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出DaCapo框架，通过稀疏锚定与流式合成，在仅使用短视频片段训练的情况下实现分钟级视频的实时角色替换，且无需掩码和姿态骨架。</div>
+        <div class="summary-section"><strong>方法:</strong> 基于单个DiT模型并适配统一的IC-LoRA，采用参考引导锚定在关键帧上建立目标身份锚点，同时利用源引导时序合成在锚点、未掩码源视频流及其自身历史的条件下将编辑传播到连续视频块。通过任务特定的3D RoPE布局支持这种解耦设计，并结合反向配对真实监督、历史损坏和周期性锚点刷新来弥合短片段训练与长时推理之间的差距。最后将四步DMD与阶段对齐的历史条件及波前调度相结合，实现实时768p生成。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 该方法能够在分钟级视频上实现实时768p角色替换，有效缓解了自回归生成中的暴露偏差问题，并在无需掩码或姿态骨架的情况下协调目标身份编辑与背景保持。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Video character replacement swaps people in a source video for reference identities while preserving motion, lighting, bystanders, and lip sync. Existing methods typically operate on short clips of 5-10 s and struggle to scale due to costly bidirectional attention, scarce paired long-video training data, and exposure bias in autoregressive generation. To address these challenges, we present DaCapo, an end-to-end, mask-free, and pose-free framework built around sparse anchoring and streaming synthesis, achieving minute-scale replacement from short-clip training. Within a single DiT adapted by one unified IC-LoRA, reference-guided anchoring establishes target identity anchors on keyframes, while source-guided temporal synthesis propagates the edit across successive video chunks conditioned on the anchor, the unmasked source stream, and its own history. Task-specific 3D RoPE layouts support this decoupled design, allowing target identity editing and background preservation to be coordinated without masks or pose skeletons. To bridge short-clip training and long-horizon inference, we combine reverse-paired real supervision, history corruption, and periodic anchor refresh to improve supervision quality and alleviate exposure bias. Finally, we pair four-step DMD with stage-aligned history conditioning and wavefront scheduling to emit one chunk per concurrent forward round after pipeline fill, reaching real-time 768p generation.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.41409" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41409.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.41293</span>
+        </div>
+        <span class="score-badge">相关性 58/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.41293" target="_blank">WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity</a>
+      </h3>
+      <p class="paper-title-zh">WorldGPT：基于几何的视频合成——重访一致性与输入保真度</p>
+      <p class="paper-authors">Man Jiang, Zhenshan Tan, Jialin Guan, Deyi Ji, Qi Zhu 等 (13 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出WorldGPT几何驱动的视频合成框架及配套数据集，在保持输入文本与手部结构保真度的同时，实现场景重访时的外观一致性，并支持局部文本与物体编辑。</div>
+        <div class="summary-section"><strong>方法:</strong> 该框架利用场景程序指定的几何、运动和相机轨迹，通过区域感知的流匹配监督强化文本和手部等小而关键区域的保真度；采用几何寻址的外观记忆，借助已知几何和持久表面对应关系将历史外观对齐到目标视角，并通过有效性过滤确保可靠的外观复用，无需从生成图像重新估计几何。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 与原始Wan控制模型相比，WorldGPT将手部关键点PCK和文本精确匹配准确率分别提升21.27和10.35个百分点，并将跨段RGB平均绝对误差在静态场景中降低64.9%、在动态场景中降低62.0%。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Executable 3D worlds provide a controllable interface for video synthesis, with scene programs specifying geometry, motion, and camera trajectories. Translating these specifications into realistic videos requires preserving fine input structures and maintaining previously generated appearance across scene revisits. We present WorldGPT, a geometry-grounded video synthesis framework, together with a dataset suite for learning and evaluating both capabilities. The suite contains over 24K examples spanning text preservation, hand preservation, and appearance consistency. It combines rendered scenes with real hand videos, providing paired guidance and target videos, region annotations, aligned text-editing pairs, and paired trajectories through static and dynamic worlds. WorldGPT strengthens text and hand preservation through region-aware flow-matching supervision, emphasizing small but structurally important regions. For revisit consistency, geometry-addressed appearance memory uses known geometry and persistent surface correspondences to align historical appearance with target views. Validity filtering ensures reliable appearance reuse, without requiring geometry re-estimation from generated images. WorldGPT also supports local text and object editing through scene controls and appearance memory. Compared with the original Wan control model, WorldGPT improves hand keypoint PCK and text exact-match accuracy by 21.27 and 10.35 percentage points, respectively, and reduces cross-segment RGB mean absolute error by 64.9\% on static scenes and 62.0\% on dynamic scenes.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.41293" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41293.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.41284</span>
+        </div>
+        <span class="score-badge">相关性 58/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.41284" target="_blank">AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion</a>
+      </h3>
+      <p class="paper-title-zh">AXEL：面向高效视频扩散的带中心线性补偿的轴向注意力</p>
+      <p class="paper-authors">Junbo Niu, Zhongyue Shi, Pengyiang Liu, Yifei Xia, Jiepeng Zhou 等 (11 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出AXEL——一种轻量级双分支注意力机制，在保持全softmax注意力生成质量和分辨率外推能力的同时实现近线性计算成本；并提出短滚动蒸馏（SRD）方法，为DMD提供更强的初始化以提升少步模型的生成质量。</div>
+        <div class="summary-section"><strong>方法:</strong> AXEL采用双分支结构：WHT分支将三维自注意力分解为沿宽度、高度和时间轴的顺序一维softmax注意力，实现视频级信息传播；并行的中心线性分支提供直接的低秩全局交互，以补偿轴向分解的表达能力限制。此外，针对SFT后直接应用DMD所得少步模型的质量局限，提出短滚动蒸馏（SRD），在短学生滚动过程中访问的状态上对齐学生与教师的去噪预测，作为DMD的低成本中间阶段以提供更强初始化。</div>
+        <div class="summary-section"><strong>关键发现:</strong> AXEL在保持生成质量和分辨率外推能力的同时，相比50步稠密注意力基线实现最高92倍的端到端去噪加速，并可在单张H800 GPU上于5秒内完成Wan 2.1-14B-480p视频的去噪。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Sparse attention reduces diffusion latency in long-sequence generation, but existing methods often cannot achieve very high sparsity at practical video sequence lengths, while their computational cost still scales quadratically. Some approaches further reduce computation by restricting attention to local windows, but the resulting artificial boundaries introduce visible grid-like artifacts and substantially degrade generation quality under resolution extrapolation. In this paper, we present AXEL, a lightweight dual-branch attention mechanism that achieves near-linear computational cost while preserving the generation quality and resolution extrapolation capability of full softmax attention. Its WHT branch factorizes three-dimensional self-attention into sequential one-dimensional softmax attention along the width, height, and temporal axes for video-wide information propagation, while a parallel Centered Linear branch provides direct low-rank global interactions to compensate for the expressiveness constraints of axial factorization. Additionally, to overcome the quality limitations of few-step models obtained by directly applying DMD after SFT, we introduce Short-Rollout Distillation (SRD), which aligns student and teacher denoising predictions at states visited during short student rollouts. This low-cost intermediate stage provides a stronger initialization for DMD and improves final generation quality. Finally, AXEL achieves up to a $92\times$ end-to-end denoising speedup over the 50-step dense-attention baseline while preserving generation quality and resolution extrapolation capability, and can denoise a Wan 2.1-14B-480p video in under 5 s on a single H800 GPU.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.41284" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41284.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.41068</span>
+        </div>
+        <span class="score-badge">相关性 58/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.41068" target="_blank">Plan Where You Can Predict: Continuous Visual Semantics for Video Generation</a>
+      </h3>
+      <p class="paper-title-zh">在可预测之处规划：面向视频生成的连续视觉语义</p>
+      <p class="paper-authors">Ye Tian, Chao Tang, Qingyu Shi, Wanggui He, Mushui Liu 等 (9 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Prax框架，利用多模态大语言模型自回归预测连续视觉token作为视频扩散Transformer的直接条件，避免了量化误差和二次重编码，并在VBench上取得82.83语义分数和27.93整体一致性。</div>
+        <div class="summary-section"><strong>方法:</strong> 通过紧凑通道瓶颈学习可预测的连续视觉语义空间，以最小化对oracle保真度的损失换取更强可预测性；引入历史自适应监督（HAS）根据前一组特征残差调整下一组目标以弥合训练与推理差距；采用时间语义对齐（TSA）耦合组间采样噪声并将时间位置注入交叉注意力；最后用合成视频上的奖励对预测器进行后训练。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在5B合成器下，Prax在VBench上达到82.83语义分数和27.93整体一致性；自然扩展到指令引导的视频编辑，在OpenVE-Bench上取得3.26，并与多个更大的统一模型保持竞争力。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Text-to-video diffusion models rely on prompts that often leave scene layout and motion underspecified. We propose Prax, a framework where a multimodal large language model (MLLM) autoregressively predicts continuous visual tokens as direct conditioning for a video diffusion transformer. This direct interface avoids both quantization error and secondary MLLM re-encoding. Our key observation is that high-dimensional vision features provide strong oracle guidance, yet lose much of that benefit when predicted from text. We therefore learn a compact channel bottleneck to trade minimal oracle fidelity for much stronger predictability. Within this space, teacher forcing trains on reference histories, whereas inference relies on sampled predictions. Perturbing training histories narrows this gap, but fixed reference targets may conflict with valid choices in the altered history. We therefore introduce History-Adaptive Supervision (HAS), which shifts the next-group target by the preceding group's feature residual, preserving the local reference increment. We further introduce Temporal Semantic Alignment (TSA) to couple sampling noise across groups and inject temporal positions into cross-attention, and post-train the predictor with rewards on synthesized videos. With a 5B synthesizer, Prax reaches 82.83 Semantic Score and 27.93 Overall Consistency on VBench. It also extends naturally to instruction-guided video editing, achieving 3.26 on OpenVE-Bench and remaining competitive with several larger unified models.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.41068" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.41068.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.40542</span>
+        </div>
+        <span class="score-badge">相关性 58/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.40542" target="_blank">Pix2Plan: A Set Prediction Approach for End-to-End Wireframe Parsing using Two-Level Polygon-Junction Matching</a>
+      </h3>
+      <p class="paper-title-zh">Pix2Plan：一种基于两级多边形-节点匹配的端到端线框解析集合预测方法</p>
+      <p class="paper-authors">Yeshwanth Kumar Adimoolam, Charalambos Poullis, Melinos Averkiou</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出Pix2Plan，一种单阶段端到端集合预测Transformer，通过两级多边形查询和节点匹配从遥感数据中提取紧凑布局的线框，并能够以平面图形式检索建筑屋顶或室内房间多边形。</div>
+        <div class="summary-section"><strong>方法:</strong> 采用DETR风格的编码器-解码器Transformer架构，预测一组两级多边形查询和全局节点顶点集合；将多边形顶点提议与场景中预测的节点进行匹配，从而获得作为平面图的线框；通过这种匹配机制实现紧凑布局的多边形检索。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在多个具有挑战性的平面图数据集上的评估表明，Pix2Plan在建筑屋顶线框提取中取得了最佳的屋顶IoU以及角和角度F1分数，同时在室内平面图提取方面与现有单阶段方法保持竞争力。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Extracting accurate wireframes of built environments from remotely sensed data is essential for several tasks, such as urban reconstruction, mapping, indoor floorplan extraction, and building roof extraction. Despite significant progress in the area, extracting accurate tight-layout wireframes from remotely sensed data remains an open problem. In this paper, we introduce Pix2Plan, a single-stage end-to-end set prediction transformer for wireframe parsing using two-level polygon queries and junction matching. Pix2Plan employs a DETR-style encoder-decoder transformer to predict a set of two-level polygon queries and a global set of junction vertices. The polygon vertex proposals are matched to the predicted junctions in the scene to obtain a wireframe as a planar graph. Thus, Pix2Plan can retrieve the building roof / indoor room polygons in the wireframe in a tight layout. Evaluation on several challenging planar graph datasets demonstrates that Pix2Plan achieves the best roof IoU and corner and angle F1 scores for building roof wireframe extraction, while remaining competitive with existing single-stage methods for indoor floorplan extraction. Source code is available at https://github.com/yeshwanth95/Pix2Plan.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.40542" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.40542.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>
