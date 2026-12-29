@@ -225,7 +225,7 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-28</p>
+        <p class="date">📅 2026-12-29</p>
         <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
@@ -236,30 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.41409</span>
+          <span class="paper-id">2612.44269</span>
         </div>
-        <span class="score-badge">相关性 58/100</span>
+        <span class="score-badge">相关性 92/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.41409" target="_blank">DaCapo: Unified Real-Time Character Replacement for Minute-Scale Videos</a>
+        <a href="https://arxiv.org/abs/2612.44269" target="_blank">SynthGD: Leveraging Image Generation for Synthetic Graphic Design Data</a>
       </h3>
-      <p class="paper-title-zh">DaCapo：面向分钟级视频的统一实时角色替换</p>
-      <p class="paper-authors">Shengrong Gu, Peiyan Guan, Yequan Bie, Duo Li, Quande Liu 等 (7 位作者)</p>
+      <p class="paper-title-zh">SynthGD：利用图像生成技术构建合成平面设计数据</p>
+      <p class="paper-authors">Julian Jorge Andrade Guerreiro, Hideki Nakayama</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出DaCapo框架，通过稀疏锚定与流式合成，在仅使用短视频片段训练的情况下实现分钟级视频的实时角色替换，且无需掩码和姿态骨架。</div>
-        <div class="summary-section"><strong>方法:</strong> 基于单个DiT模型并适配统一的IC-LoRA，采用参考引导锚定在关键帧上建立目标身份锚点，同时利用源引导时序合成在锚点、未掩码源视频流及其自身历史的条件下将编辑传播到连续视频块。通过任务特定的3D RoPE布局支持这种解耦设计，并结合反向配对真实监督、历史损坏和周期性锚点刷新来弥合短片段训练与长时推理之间的差距。最后将四步DMD与阶段对齐的历史条件及波前调度相结合，实现实时768p生成。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 该方法能够在分钟级视频上实现实时768p角色替换，有效缓解了自回归生成中的暴露偏差问题，并在无需掩码或姿态骨架的情况下协调目标身份编辑与背景保持。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种数据流水线，利用先进的图像生成模型创建合成且结构化的平面设计数据，以解决平面设计数据因分层结构和版权限制而难以大规模收集的问题。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先使用图像生成模型生成平面设计的栅格图像，然后通过图像到图层模型将设计分解为栅格元素，接着将每个元素分类为图像、形状或文本，并通过检测字体和文本渲染器拟合来重建文本元素。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 定量和定性评估（包括用户研究）证实，该合成数据生成方法产生的平面设计与真实世界参考相当；进一步验证表明，使用合成数据训练可提升下游任务（布局生成）的性能。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Video character replacement swaps people in a source video for reference identities while preserving motion, lighting, bystanders, and lip sync. Existing methods typically operate on short clips of 5-10 s and struggle to scale due to costly bidirectional attention, scarce paired long-video training data, and exposure bias in autoregressive generation. To address these challenges, we present DaCapo, an end-to-end, mask-free, and pose-free framework built around sparse anchoring and streaming synthesis, achieving minute-scale replacement from short-clip training. Within a single DiT adapted by one unified IC-LoRA, reference-guided anchoring establishes target identity anchors on keyframes, while source-guided temporal synthesis propagates the edit across successive video chunks conditioned on the anchor, the unmasked source stream, and its own history. Task-specific 3D RoPE layouts support this decoupled design, allowing target identity editing and background preservation to be coordinated without masks or pose skeletons. To bridge short-clip training and long-horizon inference, we combine reverse-paired real supervision, history corruption, and periodic anchor refresh to improve supervision quality and alleviate exposure bias. Finally, we pair four-step DMD with stage-aligned history conditioning and wavefront scheduling to emit one chunk per concurrent forward round after pipeline fill, reaching real-time 768p generation.</p>
+        <p>Graphic design can be encountered in a variety of situations in our daily lives, where it is used to attract attention, advertise products, or simply communicate information. Recent generative models have shown promising results in creating graphic designs, but they heavily rely on large amounts of closed-source data. Unlike simple raster images, graphic design data is layered, consisting of an arrangement of various elements, such as images, shapes, or text, which makes it more difficult to collect at scale. Public datasets are small, whereas crawling design templates online is constrained by permission and copyright restrictions. To address this limitation, we propose a data pipeline that leverages state-of-the-art image generation models to create synthetic, structured graphic design data. Specifically, we process raster images of graphic designs created by an image generation model and use an image-to-layer model to decompose the designs into raster elements. After classifying each element as an image, shape or text, we reconstruct text elements by detecting fonts and fitting them with a text renderer. Quantitative and qualitative evaluations, including user studies, confirm that our synthetic data generation approach produces graphic designs on par with real-world references. We further validate that training on our synthetic data improves performance on a downstream task, namely, layout generation. The dataset and code are publicly available at https://julianguerreiro.github.io/synthgd.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.41409" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.41409.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.44269" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.44269.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.41293</span>
+          <span class="paper-id">2612.43775</span>
         </div>
-        <span class="score-badge">相关性 58/100</span>
+        <span class="score-badge">相关性 92/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.41293" target="_blank">WorldGPT: Geometry-Grounded Video Synthesis with Revisit Consistency and Input Fidelity</a>
+        <a href="https://arxiv.org/abs/2612.43775" target="_blank">DesignX: Coding and Generation for Recommendation-Based Visual Design</a>
       </h3>
-      <p class="paper-title-zh">WorldGPT：基于几何的视频合成——重访一致性与输入保真度</p>
-      <p class="paper-authors">Man Jiang, Zhenshan Tan, Jialin Guan, Deyi Ji, Qi Zhu 等 (13 位作者)</p>
+      <p class="paper-title-zh">DesignX：面向基于推荐的可视化设计的编码与生成</p>
+      <p class="paper-authors">Bin Xia, Jian Wang, Jiehui Huang, Wenhu Zhang, Chengyao Wang 等 (14 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出WorldGPT几何驱动的视频合成框架及配套数据集，在保持输入文本与手部结构保真度的同时，实现场景重访时的外观一致性，并支持局部文本与物体编辑。</div>
-        <div class="summary-section"><strong>方法:</strong> 该框架利用场景程序指定的几何、运动和相机轨迹，通过区域感知的流匹配监督强化文本和手部等小而关键区域的保真度；采用几何寻址的外观记忆，借助已知几何和持久表面对应关系将历史外观对齐到目标视角，并通过有效性过滤确保可靠的外观复用，无需从生成图像重新估计几何。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 与原始Wan控制模型相比，WorldGPT将手部关键点PCK和文本精确匹配准确率分别提升21.27和10.35个百分点，并将跨段RGB平均绝对误差在静态场景中降低64.9%、在动态场景中降低62.0%。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出DesignX，一个基于推荐的可视化设计智能体，既能帮助非专家创建专业级设计，又能将栅格图像分解为栅格、矢量图形和文本的统一可编辑表示。</div>
+        <div class="summary-section"><strong>方法:</strong> 构建覆盖多类可视化设计的大规模模板库，开发编目、由粗到细检索和生成三项专用技能，并引入偏好记忆实现个性化推荐；同时提出由视觉语言模型、基于RGBA的扩散Transformer和文本属性预测器组成的栅格图像分解框架，通过结构化分解协议解析六类可编辑元素并生成简单矢量图元代码，利用RGBA-DiT提取图层并补全遮挡区域，多头部Transformer联合预测排版属性，并采用合成拼贴数据增强提升鲁棒性。</div>
+        <div class="summary-section"><strong>关键发现:</strong> DesignX能够支持专业设计创建与栅格图像分解，实现栅格、矢量和文本的统一可编辑表示，并通过偏好记忆使推荐随交互逐步个性化；同时建立了覆盖多类别的综合可视化设计基准以促进后续研究。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Executable 3D worlds provide a controllable interface for video synthesis, with scene programs specifying geometry, motion, and camera trajectories. Translating these specifications into realistic videos requires preserving fine input structures and maintaining previously generated appearance across scene revisits. We present WorldGPT, a geometry-grounded video synthesis framework, together with a dataset suite for learning and evaluating both capabilities. The suite contains over 24K examples spanning text preservation, hand preservation, and appearance consistency. It combines rendered scenes with real hand videos, providing paired guidance and target videos, region annotations, aligned text-editing pairs, and paired trajectories through static and dynamic worlds. WorldGPT strengthens text and hand preservation through region-aware flow-matching supervision, emphasizing small but structurally important regions. For revisit consistency, geometry-addressed appearance memory uses known geometry and persistent surface correspondences to align historical appearance with target views. Validity filtering ensures reliable appearance reuse, without requiring geometry re-estimation from generated images. WorldGPT also supports local text and object editing through scene controls and appearance memory. Compared with the original Wan control model, WorldGPT improves hand keypoint PCK and text exact-match accuracy by 21.27 and 10.35 percentage points, respectively, and reduces cross-segment RGB mean absolute error by 64.9\% on static scenes and 62.0\% on dynamic scenes.</p>
+        <p>Despite recent advances in AI visual generation, professional design still faces two challenges: enabling non-experts to create professional-quality designs and converting raster images into unified, editable representations of raster images, vector graphics, and text. To address these challenges, we present \textbf{DesignX}, a recommendation-based visual design agent that enables both professional design creation and raster image decomposition. For the visual design agent, we construct a large-scale template library covering diverse visual design categories and develop three specialized skills: a cataloging skill for organizing and continuously expanding the template library, a coarse-to-fine retrieval skill for efficiently identifying relevant templates, and a generation skill that adapts templates according to user requirements. We also introduce a preference memory that makes recommendations more personalized with each interaction. Beyond raster-only generation, we introduce a raster image decomposition framework consisting of a vision-language model (VLM), an RGBA-based diffusion transformer (DiT), and a text-attribute predictor. Specifically, we design a structured decomposition protocol that enables the VLM to parse visual design into six editable elements with positions and descriptions while directly generating code for simple vector primitives. The RGBA-based DiT extracts individual layers from VLM descriptions and completes occluded regions, while the text-attribute predictor jointly predicts typography attributes through a multi-head Transformer architecture. Furthermore, we introduce synthetic collage data augmentation to improve model robustness. Finally, we establish a comprehensive visual design benchmark spanning diverse categories to facilitate future research.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.41293" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.41293.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.43775" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.43775.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -300,30 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.41284</span>
+          <span class="paper-id">2612.42008</span>
         </div>
-        <span class="score-badge">相关性 58/100</span>
+        <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.41284" target="_blank">AXEL: Axial Attention with Centered Linear Compensation for Efficient Video Diffusion</a>
+        <a href="https://arxiv.org/abs/2612.42008" target="_blank">AdMuse Image: Image Ads Agent with Dual-Loop Optimisation</a>
       </h3>
-      <p class="paper-title-zh">AXEL：面向高效视频扩散的带中心线性补偿的轴向注意力</p>
-      <p class="paper-authors">Junbo Niu, Zhongyue Shi, Pengyiang Liu, Yifei Xia, Jiepeng Zhou 等 (11 位作者)</p>
+      <p class="paper-title-zh">AdMuse Image：具有双循环优化的图像广告智能体</p>
+      <p class="paper-authors">Xinru Zhang, Wenzhe Zhao, Shiyu Tian, Hanqian Wu, Tianyu Chang 等 (20 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出AXEL——一种轻量级双分支注意力机制，在保持全softmax注意力生成质量和分辨率外推能力的同时实现近线性计算成本；并提出短滚动蒸馏（SRD）方法，为DMD提供更强的初始化以提升少步模型的生成质量。</div>
-        <div class="summary-section"><strong>方法:</strong> AXEL采用双分支结构：WHT分支将三维自注意力分解为沿宽度、高度和时间轴的顺序一维softmax注意力，实现视频级信息传播；并行的中心线性分支提供直接的低秩全局交互，以补偿轴向分解的表达能力限制。此外，针对SFT后直接应用DMD所得少步模型的质量局限，提出短滚动蒸馏（SRD），在短学生滚动过程中访问的状态上对齐学生与教师的去噪预测，作为DMD的低成本中间阶段以提供更强初始化。</div>
-        <div class="summary-section"><strong>关键发现:</strong> AXEL在保持生成质量和分辨率外推能力的同时，相比50步稠密注意力基线实现最高92倍的端到端去噪加速，并可在单张H800 GPU上于5秒内完成Wan 2.1-14B-480p视频的去噪。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出AdMuse Image智能体，用于跨广告位规划和生成图像广告（重点为零售九宫格广告），通过双循环优化机制提升广告创意质量与点击率。</div>
+        <div class="summary-section"><strong>方法:</strong> 该智能体选择参考图像，将视觉证据与产品记录结合生成创意简报，检索候选布局并联合规划九个面板。两个反馈循环用于改进后续规划：外循环根据投放日志每日更新创意库，内循环利用质量评论器和渲染网格的点击率奖励反馈训练规划器。规划器先经监督微调，再通过直接偏好优化（DPO）和组相对策略优化（GRPO）进行精炼。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 离线对比生产基线，AdMuse Image将评论器通过率提升5.73个百分点，在CTR奖励模型下净胜率达61.15%。经过两个月双循环迭代后，两周线上流量对比显示，对于相同广告活动，AdMuse Image相比广告主创建的九宫格广告实现了5.56%的相对CTR提升。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Sparse attention reduces diffusion latency in long-sequence generation, but existing methods often cannot achieve very high sparsity at practical video sequence lengths, while their computational cost still scales quadratically. Some approaches further reduce computation by restricting attention to local windows, but the resulting artificial boundaries introduce visible grid-like artifacts and substantially degrade generation quality under resolution extrapolation. In this paper, we present AXEL, a lightweight dual-branch attention mechanism that achieves near-linear computational cost while preserving the generation quality and resolution extrapolation capability of full softmax attention. Its WHT branch factorizes three-dimensional self-attention into sequential one-dimensional softmax attention along the width, height, and temporal axes for video-wide information propagation, while a parallel Centered Linear branch provides direct low-rank global interactions to compensate for the expressiveness constraints of axial factorization. Additionally, to overcome the quality limitations of few-step models obtained by directly applying DMD after SFT, we introduce Short-Rollout Distillation (SRD), which aligns student and teacher denoising predictions at states visited during short student rollouts. This low-cost intermediate stage provides a stronger initialization for DMD and improves final generation quality. Finally, AXEL achieves up to a $92\times$ end-to-end denoising speedup over the 50-step dense-attention baseline while preserving generation quality and resolution extrapolation capability, and can denoise a Wan 2.1-14B-480p video in under 5 s on a single H800 GPU.</p>
+        <p>Merchants often have only one usable product photo, yet need tailored ads across multiple placements -- most demandingly, nine-grid ads with nine coordinated square panels. We present AdMuse Image, an agent for planning and generating image ads across placements, focusing on retail nine-grid ads. To compose a grid, the agent selects reference images, combines visual evidence and product records into a brief, retrieves candidate layouts and plans all nine panels jointly. Two feedback loops improve subsequent plans: an outer loop updates the creative library daily from delivery logs, while an inner loop trains the planner using Quality Critic and click-through rate (CTR) reward feedback on rendered grids. After supervised fine-tuning, we refine the planner with direct preference optimisation (DPO) and group relative policy optimisation (GRPO). Offline against the production baseline, AdMuse Image raised the Critic pass rate by 5.73 pp with a 61.15% net win rate under the CTR reward model. After two months of dual-loop iteration, a two-week live traffic comparison showed that AdMuse Image achieved a relative CTR lift of 5.56% over advertiser-created nine-grid ads for the same campaigns.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.41284" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.41284.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.42008" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.42008.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.41068</span>
+          <span class="paper-id">2612.44530</span>
         </div>
-        <span class="score-badge">相关性 58/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.41068" target="_blank">Plan Where You Can Predict: Continuous Visual Semantics for Video Generation</a>
+        <a href="https://arxiv.org/abs/2612.44530" target="_blank">Easier to Read, Easier to Draw: Selectively Shaping Generative Latent Space with Vision-Language Supervision</a>
       </h3>
-      <p class="paper-title-zh">在可预测之处规划：面向视频生成的连续视觉语义</p>
-      <p class="paper-authors">Ye Tian, Chao Tang, Qingyu Shi, Wanggui He, Mushui Liu 等 (9 位作者)</p>
+      <p class="paper-title-zh">更易读，更易画：利用视觉-语言监督选择性塑造生成式潜在空间</p>
+      <p class="paper-authors">Shizhan Liu, Zhuoyi Yang, Yuqing Cheng, Jiayan Teng, Wendi Zheng 等 (7 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出Prax框架，利用多模态大语言模型自回归预测连续视觉token作为视频扩散Transformer的直接条件，避免了量化误差和二次重编码，并在VBench上取得82.83语义分数和27.93整体一致性。</div>
-        <div class="summary-section"><strong>方法:</strong> 通过紧凑通道瓶颈学习可预测的连续视觉语义空间，以最小化对oracle保真度的损失换取更强可预测性；引入历史自适应监督（HAS）根据前一组特征残差调整下一组目标以弥合训练与推理差距；采用时间语义对齐（TSA）耦合组间采样噪声并将时间位置注入交叉注意力；最后用合成视频上的奖励对预测器进行后训练。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在5B合成器下，Prax在VBench上达到82.83语义分数和27.93整体一致性；自然扩展到指令引导的视频编辑，在OpenVE-Bench上取得3.26，并与多个更大的统一模型保持竞争力。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文发现视觉-语言模型（VLM）的监督不仅能在语义监督与重建保真度之间取得更好平衡，还能选择性增强特定潜在语义，从而提升对应领域的生成质量；作者据此提出语言引导的视觉自编码器（LIVA），显著改善了重建-生成权衡。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者在VLM监督范式下训练语言引导的视觉自编码器（LIVA），利用VLM提供的丰富语义监督来塑造VAE潜在空间，同时保持重建保真度，并选择性地增强特定潜在语义以利于下游扩散模型训练与生成。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在相同训练预算下，LIVA在ImageNet上的重建PSNR比FLUX.2 VAE高2.4 dB，在OmniDocBench上高2.5 dB，在自建的DetailBench上高4.2 dB，同时平均生成分数提升6.1%。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Text-to-video diffusion models rely on prompts that often leave scene layout and motion underspecified. We propose Prax, a framework where a multimodal large language model (MLLM) autoregressively predicts continuous visual tokens as direct conditioning for a video diffusion transformer. This direct interface avoids both quantization error and secondary MLLM re-encoding. Our key observation is that high-dimensional vision features provide strong oracle guidance, yet lose much of that benefit when predicted from text. We therefore learn a compact channel bottleneck to trade minimal oracle fidelity for much stronger predictability. Within this space, teacher forcing trains on reference histories, whereas inference relies on sampled predictions. Perturbing training histories narrows this gap, but fixed reference targets may conflict with valid choices in the altered history. We therefore introduce History-Adaptive Supervision (HAS), which shifts the next-group target by the preceding group's feature residual, preserving the local reference increment. We further introduce Temporal Semantic Alignment (TSA) to couple sampling noise across groups and inject temporal positions into cross-attention, and post-train the predictor with rewards on synthesized videos. With a 5B synthesizer, Prax reaches 82.83 Semantic Score and 27.93 Overall Consistency on VBench. It also extends naturally to instruction-guided video editing, achieving 3.26 on OpenVE-Bench and remaining competitive with several larger unified models.</p>
+        <p>The latent space of a VAE is crucial for diffusion model convergence. Existing methods seek to facilitate downstream diffusion training by enhancing latent semantics, but fail to incorporate rich semantic supervision while preserving reconstruction fidelity. In this paper, we find that supervision from a vision-language model (VLM) can not only provide a better balance between semantic supervision and reconstruction fidelity but also selectively enhance specific latent semantics, thereby improving generation quality in the corresponding domains. We train a Language-Informed Visual Autoencoder (LIVA) under this paradigm and significantly improve the reconstruction-generation trade-off. Under matched training budgets, LIVA outperforms the FLUX.2 VAE in reconstruction PSNR by 2.4 dB on ImageNet, 2.5 dB on OmniDocBench, and 4.2 dB on our DetailBench, while improving the average generation score by 6.1%. The code is publicly available at https://github.com/zai-org/LIVA</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.41068" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.41068.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.44530" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.44530.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.40542</span>
+          <span class="paper-id">2612.43233</span>
         </div>
-        <span class="score-badge">相关性 58/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.40542" target="_blank">Pix2Plan: A Set Prediction Approach for End-to-End Wireframe Parsing using Two-Level Polygon-Junction Matching</a>
+        <a href="https://arxiv.org/abs/2612.43233" target="_blank">Relative-Margin Reward for Candidate-set Ranking in Text-to-Image Generation</a>
       </h3>
-      <p class="paper-title-zh">Pix2Plan：一种基于两级多边形-节点匹配的端到端线框解析集合预测方法</p>
-      <p class="paper-authors">Yeshwanth Kumar Adimoolam, Charalambos Poullis, Melinos Averkiou</p>
+      <p class="paper-title-zh">用于文本到图像生成中候选集排序的相对边际奖励</p>
+      <p class="paper-authors">Jianqun Zhou, Zhehan You, Zhenhao Wang, Jinhui Zhao, Wei Deng 等 (8 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出Pix2Plan，一种单阶段端到端集合预测Transformer，通过两级多边形查询和节点匹配从遥感数据中提取紧凑布局的线框，并能够以平面图形式检索建筑屋顶或室内房间多边形。</div>
-        <div class="summary-section"><strong>方法:</strong> 采用DETR风格的编码器-解码器Transformer架构，预测一组两级多边形查询和全局节点顶点集合；将多边形顶点提议与场景中预测的节点进行匹配，从而获得作为平面图的线框；通过这种匹配机制实现紧凑布局的多边形检索。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在多个具有挑战性的平面图数据集上的评估表明，Pix2Plan在建筑屋顶线框提取中取得了最佳的屋顶IoU以及角和角度F1分数，同时在室内平面图提取方面与现有单阶段方法保持竞争力。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了Rank-Bench基准，将奖励模型评估重新定义为候选集上的平局感知排序，并揭示了成对准确率不能充分反映集合级排序能力；同时提出了MarginRM，一种基于相对边际的奖励模型，能够在共享锚点和统一评分标准下对完整候选集进行排序。</div>
+        <div class="summary-section"><strong>方法:</strong> MarginRM被训练来在提示特定的评分标准下预测准则级别的带符号序数边际和解释。推理时，它在共同评分标准下将每个候选与共享锚点进行相对评分，从而对完整候选集产生排序。该方法还作为GRPO后训练的奖励用于FLUX.1-dev，通过共享锚点比较生成排序而无需穷举成对评估。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在Rank-Bench的全对评估中，MarginRM达到61.07%的稳定准确率和0.519的Kendall's τ_b，优于最强基线的54.47%和0.487。单锚点推理仅使用全对比较预算的27.93%即可达到0.485的τ_b。作为FLUX.1-dev的GRPO后训练奖励，它将GenEval从63.72提升至72.61，T2I-CompBench从49.22提升至54.38。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Extracting accurate wireframes of built environments from remotely sensed data is essential for several tasks, such as urban reconstruction, mapping, indoor floorplan extraction, and building roof extraction. Despite significant progress in the area, extracting accurate tight-layout wireframes from remotely sensed data remains an open problem. In this paper, we introduce Pix2Plan, a single-stage end-to-end set prediction transformer for wireframe parsing using two-level polygon queries and junction matching. Pix2Plan employs a DETR-style encoder-decoder transformer to predict a set of two-level polygon queries and a global set of junction vertices. The polygon vertex proposals are matched to the predicted junctions in the scene to obtain a wireframe as a planar graph. Thus, Pix2Plan can retrieve the building roof / indoor room polygons in the wireframe in a tight layout. Evaluation on several challenging planar graph datasets demonstrates that Pix2Plan achieves the best roof IoU and corner and angle F1 scores for building roof wireframe extraction, while remaining competitive with existing single-stage methods for indoor floorplan extraction. Source code is available at https://github.com/yeshwanth95/Pix2Plan.</p>
+        <p>Text-to-image models generate multiple candidates per prompt, and reward models are used to select among or rank them. Although benchmarks with human preferences over multiple images exist, reward model evaluation still centers largely on pairwise accuracy. Whether this metric adequately reflects a model's ability to recover human rankings over entire candidate sets remains underexplored. We introduce Rank-Bench, a benchmark that recasts reward-model evaluation as tie-aware ranking over candidate sets, comprising 902 rankings over 6,236 images across 11 diagnostic dimensions. Rank-Bench reveals that comparable pairwise accuracy does not imply comparable set-level ranking agreement. We propose MarginRM, a relative-margin reward model trained to predict criterion-level signed ordinal margins and explanations under prompt-specific rubrics. At inference, it scores each candidate relative to a shared anchor under a common rubric, yielding a ranking over the full candidate set. Under all-pairs evaluation on Rank-Bench, MarginRM achieves 61.07% stable accuracy and a Kendall's $τ_b$ of 0.519, compared with 54.47% and 0.487 for the strongest baseline. Single-anchor inference yields a $τ_b$ of 0.485 using only 27.93% of the all-pairs comparison budget. As the reward for GRPO post-training of FLUX.1-dev, it improves GenEval from 63.72 to 72.61 and T2I-CompBench from 49.22 to 54.38, while producing rankings through shared-anchor comparisons without exhaustive pairwise evaluation.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.40542" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.40542.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.43233" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.43233.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     

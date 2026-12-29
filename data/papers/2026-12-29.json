@@ -1,0 +1,163 @@
+[
+  {
+    "id": "2612.44269",
+    "title": "SynthGD: Leveraging Image Generation for Synthetic Graphic Design Data",
+    "abstract": "Graphic design can be encountered in a variety of situations in our daily lives, where it is used to attract attention, advertise products, or simply communicate information. Recent generative models have shown promising results in creating graphic designs, but they heavily rely on large amounts of closed-source data. Unlike simple raster images, graphic design data is layered, consisting of an arrangement of various elements, such as images, shapes, or text, which makes it more difficult to collect at scale. Public datasets are small, whereas crawling design templates online is constrained by permission and copyright restrictions. To address this limitation, we propose a data pipeline that leverages state-of-the-art image generation models to create synthetic, structured graphic design data. Specifically, we process raster images of graphic designs created by an image generation model and use an image-to-layer model to decompose the designs into raster elements. After classifying each element as an image, shape or text, we reconstruct text elements by detecting fonts and fitting them with a text renderer. Quantitative and qualitative evaluations, including user studies, confirm that our synthetic data generation approach produces graphic designs on par with real-world references. We further validate that training on our synthetic data improves performance on a downstream task, namely, layout generation. The dataset and code are publicly available at https://julianguerreiro.github.io/synthgd.",
+    "authors": [
+      "Julian Jorge Andrade Guerreiro",
+      "Hideki Nakayama"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.44269.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.44269",
+    "primary_category": "cs.CV",
+    "score": 92,
+    "summary": {
+      "title_zh": "SynthGD：利用图像生成技术构建合成平面设计数据",
+      "core_contribution": "提出了一种数据流水线，利用先进的图像生成模型创建合成且结构化的平面设计数据，以解决平面设计数据因分层结构和版权限制而难以大规模收集的问题。",
+      "method": "首先使用图像生成模型生成平面设计的栅格图像，然后通过图像到图层模型将设计分解为栅格元素，接着将每个元素分类为图像、形状或文本，并通过检测字体和文本渲染器拟合来重建文本元素。",
+      "findings": "定量和定性评估（包括用户研究）证实，该合成数据生成方法产生的平面设计与真实世界参考相当；进一步验证表明，使用合成数据训练可提升下游任务（布局生成）的性能。"
+    }
+  },
+  {
+    "id": "2612.43775",
+    "title": "DesignX: Coding and Generation for Recommendation-Based Visual Design",
+    "abstract": "Despite recent advances in AI visual generation, professional design still faces two challenges: enabling non-experts to create professional-quality designs and converting raster images into unified, editable representations of raster images, vector graphics, and text. To address these challenges, we present \\textbf{DesignX}, a recommendation-based visual design agent that enables both professional design creation and raster image decomposition. For the visual design agent, we construct a large-scale template library covering diverse visual design categories and develop three specialized skills: a cataloging skill for organizing and continuously expanding the template library, a coarse-to-fine retrieval skill for efficiently identifying relevant templates, and a generation skill that adapts templates according to user requirements. We also introduce a preference memory that makes recommendations more personalized with each interaction. Beyond raster-only generation, we introduce a raster image decomposition framework consisting of a vision-language model (VLM), an RGBA-based diffusion transformer (DiT), and a text-attribute predictor. Specifically, we design a structured decomposition protocol that enables the VLM to parse visual design into six editable elements with positions and descriptions while directly generating code for simple vector primitives. The RGBA-based DiT extracts individual layers from VLM descriptions and completes occluded regions, while the text-attribute predictor jointly predicts typography attributes through a multi-head Transformer architecture. Furthermore, we introduce synthetic collage data augmentation to improve model robustness. Finally, we establish a comprehensive visual design benchmark spanning diverse categories to facilitate future research.",
+    "authors": [
+      "Bin Xia",
+      "Jian Wang",
+      "Jiehui Huang",
+      "Wenhu Zhang",
+      "Chengyao Wang",
+      "Sitong Wu",
+      "Mingkang Zhu",
+      "Meng Chu",
+      "Zhao Wang",
+      "Yitong Wang",
+      "Changsheng Lu",
+      "Wenbo Li",
+      "Bei Yu",
+      "Jiaya Jia"
+    ],
+    "published": "2026-12-27",
+    "updated": "2026-12-27",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.43775.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.43775",
+    "primary_category": "cs.CV",
+    "score": 92,
+    "summary": {
+      "title_zh": "DesignX：面向基于推荐的可视化设计的编码与生成",
+      "core_contribution": "提出DesignX，一个基于推荐的可视化设计智能体，既能帮助非专家创建专业级设计，又能将栅格图像分解为栅格、矢量图形和文本的统一可编辑表示。",
+      "method": "构建覆盖多类可视化设计的大规模模板库，开发编目、由粗到细检索和生成三项专用技能，并引入偏好记忆实现个性化推荐；同时提出由视觉语言模型、基于RGBA的扩散Transformer和文本属性预测器组成的栅格图像分解框架，通过结构化分解协议解析六类可编辑元素并生成简单矢量图元代码，利用RGBA-DiT提取图层并补全遮挡区域，多头部Transformer联合预测排版属性，并采用合成拼贴数据增强提升鲁棒性。",
+      "findings": "DesignX能够支持专业设计创建与栅格图像分解，实现栅格、矢量和文本的统一可编辑表示，并通过偏好记忆使推荐随交互逐步个性化；同时建立了覆盖多类别的综合可视化设计基准以促进后续研究。"
+    }
+  },
+  {
+    "id": "2612.42008",
+    "title": "AdMuse Image: Image Ads Agent with Dual-Loop Optimisation",
+    "abstract": "Merchants often have only one usable product photo, yet need tailored ads across multiple placements -- most demandingly, nine-grid ads with nine coordinated square panels. We present AdMuse Image, an agent for planning and generating image ads across placements, focusing on retail nine-grid ads. To compose a grid, the agent selects reference images, combines visual evidence and product records into a brief, retrieves candidate layouts and plans all nine panels jointly. Two feedback loops improve subsequent plans: an outer loop updates the creative library daily from delivery logs, while an inner loop trains the planner using Quality Critic and click-through rate (CTR) reward feedback on rendered grids. After supervised fine-tuning, we refine the planner with direct preference optimisation (DPO) and group relative policy optimisation (GRPO). Offline against the production baseline, AdMuse Image raised the Critic pass rate by 5.73 pp with a 61.15% net win rate under the CTR reward model. After two months of dual-loop iteration, a two-week live traffic comparison showed that AdMuse Image achieved a relative CTR lift of 5.56% over advertiser-created nine-grid ads for the same campaigns.",
+    "authors": [
+      "Xinru Zhang",
+      "Wenzhe Zhao",
+      "Shiyu Tian",
+      "Hanqian Wu",
+      "Tianyu Chang",
+      "Zining Chen",
+      "Hang Chen",
+      "Zixin Ding",
+      "Xiaojian Li",
+      "Zhiyuan Zhao",
+      "Tong Guo",
+      "Peng Shi",
+      "Shanshan Li",
+      "Qinyu Yang",
+      "Rongwei Quan",
+      "Yafeng Ma",
+      "Jinxiang Lai",
+      "Ming Yi",
+      "Jiajin He",
+      "Qinglin Lu"
+    ],
+    "published": "2026-12-25",
+    "updated": "2026-12-25",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.42008.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.42008",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "AdMuse Image：具有双循环优化的图像广告智能体",
+      "core_contribution": "提出AdMuse Image智能体，用于跨广告位规划和生成图像广告（重点为零售九宫格广告），通过双循环优化机制提升广告创意质量与点击率。",
+      "method": "该智能体选择参考图像，将视觉证据与产品记录结合生成创意简报，检索候选布局并联合规划九个面板。两个反馈循环用于改进后续规划：外循环根据投放日志每日更新创意库，内循环利用质量评论器和渲染网格的点击率奖励反馈训练规划器。规划器先经监督微调，再通过直接偏好优化（DPO）和组相对策略优化（GRPO）进行精炼。",
+      "findings": "离线对比生产基线，AdMuse Image将评论器通过率提升5.73个百分点，在CTR奖励模型下净胜率达61.15%。经过两个月双循环迭代后，两周线上流量对比显示，对于相同广告活动，AdMuse Image相比广告主创建的九宫格广告实现了5.56%的相对CTR提升。"
+    }
+  },
+  {
+    "id": "2612.44530",
+    "title": "Easier to Read, Easier to Draw: Selectively Shaping Generative Latent Space with Vision-Language Supervision",
+    "abstract": "The latent space of a VAE is crucial for diffusion model convergence. Existing methods seek to facilitate downstream diffusion training by enhancing latent semantics, but fail to incorporate rich semantic supervision while preserving reconstruction fidelity. In this paper, we find that supervision from a vision-language model (VLM) can not only provide a better balance between semantic supervision and reconstruction fidelity but also selectively enhance specific latent semantics, thereby improving generation quality in the corresponding domains. We train a Language-Informed Visual Autoencoder (LIVA) under this paradigm and significantly improve the reconstruction-generation trade-off. Under matched training budgets, LIVA outperforms the FLUX.2 VAE in reconstruction PSNR by 2.4 dB on ImageNet, 2.5 dB on OmniDocBench, and 4.2 dB on our DetailBench, while improving the average generation score by 6.1%. The code is publicly available at https://github.com/zai-org/LIVA",
+    "authors": [
+      "Shizhan Liu",
+      "Zhuoyi Yang",
+      "Yuqing Cheng",
+      "Jiayan Teng",
+      "Wendi Zheng",
+      "Jiazheng Xu",
+      "Jie Tang"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.44530.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.44530",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "更易读，更易画：利用视觉-语言监督选择性塑造生成式潜在空间",
+      "core_contribution": "论文发现视觉-语言模型（VLM）的监督不仅能在语义监督与重建保真度之间取得更好平衡，还能选择性增强特定潜在语义，从而提升对应领域的生成质量；作者据此提出语言引导的视觉自编码器（LIVA），显著改善了重建-生成权衡。",
+      "method": "作者在VLM监督范式下训练语言引导的视觉自编码器（LIVA），利用VLM提供的丰富语义监督来塑造VAE潜在空间，同时保持重建保真度，并选择性地增强特定潜在语义以利于下游扩散模型训练与生成。",
+      "findings": "在相同训练预算下，LIVA在ImageNet上的重建PSNR比FLUX.2 VAE高2.4 dB，在OmniDocBench上高2.5 dB，在自建的DetailBench上高4.2 dB，同时平均生成分数提升6.1%。"
+    }
+  },
+  {
+    "id": "2612.43233",
+    "title": "Relative-Margin Reward for Candidate-set Ranking in Text-to-Image Generation",
+    "abstract": "Text-to-image models generate multiple candidates per prompt, and reward models are used to select among or rank them. Although benchmarks with human preferences over multiple images exist, reward model evaluation still centers largely on pairwise accuracy. Whether this metric adequately reflects a model's ability to recover human rankings over entire candidate sets remains underexplored. We introduce Rank-Bench, a benchmark that recasts reward-model evaluation as tie-aware ranking over candidate sets, comprising 902 rankings over 6,236 images across 11 diagnostic dimensions. Rank-Bench reveals that comparable pairwise accuracy does not imply comparable set-level ranking agreement. We propose MarginRM, a relative-margin reward model trained to predict criterion-level signed ordinal margins and explanations under prompt-specific rubrics. At inference, it scores each candidate relative to a shared anchor under a common rubric, yielding a ranking over the full candidate set. Under all-pairs evaluation on Rank-Bench, MarginRM achieves 61.07% stable accuracy and a Kendall's $τ_b$ of 0.519, compared with 54.47% and 0.487 for the strongest baseline. Single-anchor inference yields a $τ_b$ of 0.485 using only 27.93% of the all-pairs comparison budget. As the reward for GRPO post-training of FLUX.1-dev, it improves GenEval from 63.72 to 72.61 and T2I-CompBench from 49.22 to 54.38, while producing rankings through shared-anchor comparisons without exhaustive pairwise evaluation.",
+    "authors": [
+      "Jianqun Zhou",
+      "Zhehan You",
+      "Zhenhao Wang",
+      "Jinhui Zhao",
+      "Wei Deng",
+      "Xian Hu",
+      "Daiguo Zhou",
+      "Yu Wu"
+    ],
+    "published": "2026-12-27",
+    "updated": "2026-12-27",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.43233.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.43233",
+    "primary_category": "cs.CV",
+    "score": 82,
+    "summary": {
+      "title_zh": "用于文本到图像生成中候选集排序的相对边际奖励",
+      "core_contribution": "论文提出了Rank-Bench基准，将奖励模型评估重新定义为候选集上的平局感知排序，并揭示了成对准确率不能充分反映集合级排序能力；同时提出了MarginRM，一种基于相对边际的奖励模型，能够在共享锚点和统一评分标准下对完整候选集进行排序。",
+      "method": "MarginRM被训练来在提示特定的评分标准下预测准则级别的带符号序数边际和解释。推理时，它在共同评分标准下将每个候选与共享锚点进行相对评分，从而对完整候选集产生排序。该方法还作为GRPO后训练的奖励用于FLUX.1-dev，通过共享锚点比较生成排序而无需穷举成对评估。",
+      "findings": "在Rank-Bench的全对评估中，MarginRM达到61.07%的稳定准确率和0.519的Kendall's τ_b，优于最强基线的54.47%和0.487。单锚点推理仅使用全对比较预算的27.93%即可达到0.485的τ_b。作为FLUX.1-dev的GRPO后训练奖励，它将GenEval从63.72提升至72.61，T2I-CompBench从49.22提升至54.38。"
+    }
+  }
+]
