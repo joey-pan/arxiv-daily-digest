@@ -225,7 +225,7 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-29</p>
+        <p class="date">📅 2026-12-30</p>
         <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
@@ -236,94 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.44269</span>
-        </div>
-        <span class="score-badge">相关性 92/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.44269" target="_blank">SynthGD: Leveraging Image Generation for Synthetic Graphic Design Data</a>
-      </h3>
-      <p class="paper-title-zh">SynthGD：利用图像生成技术构建合成平面设计数据</p>
-      <p class="paper-authors">Julian Jorge Andrade Guerreiro, Hideki Nakayama</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出了一种数据流水线，利用先进的图像生成模型创建合成且结构化的平面设计数据，以解决平面设计数据因分层结构和版权限制而难以大规模收集的问题。</div>
-        <div class="summary-section"><strong>方法:</strong> 首先使用图像生成模型生成平面设计的栅格图像，然后通过图像到图层模型将设计分解为栅格元素，接着将每个元素分类为图像、形状或文本，并通过检测字体和文本渲染器拟合来重建文本元素。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 定量和定性评估（包括用户研究）证实，该合成数据生成方法产生的平面设计与真实世界参考相当；进一步验证表明，使用合成数据训练可提升下游任务（布局生成）的性能。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Graphic design can be encountered in a variety of situations in our daily lives, where it is used to attract attention, advertise products, or simply communicate information. Recent generative models have shown promising results in creating graphic designs, but they heavily rely on large amounts of closed-source data. Unlike simple raster images, graphic design data is layered, consisting of an arrangement of various elements, such as images, shapes, or text, which makes it more difficult to collect at scale. Public datasets are small, whereas crawling design templates online is constrained by permission and copyright restrictions. To address this limitation, we propose a data pipeline that leverages state-of-the-art image generation models to create synthetic, structured graphic design data. Specifically, we process raster images of graphic designs created by an image generation model and use an image-to-layer model to decompose the designs into raster elements. After classifying each element as an image, shape or text, we reconstruct text elements by detecting fonts and fitting them with a text renderer. Quantitative and qualitative evaluations, including user studies, confirm that our synthetic data generation approach produces graphic designs on par with real-world references. We further validate that training on our synthetic data improves performance on a downstream task, namely, layout generation. The dataset and code are publicly available at https://julianguerreiro.github.io/synthgd.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.44269" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.44269.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.43775</span>
-        </div>
-        <span class="score-badge">相关性 92/100</span>
-      </div>
-      <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.43775" target="_blank">DesignX: Coding and Generation for Recommendation-Based Visual Design</a>
-      </h3>
-      <p class="paper-title-zh">DesignX：面向基于推荐的可视化设计的编码与生成</p>
-      <p class="paper-authors">Bin Xia, Jian Wang, Jiehui Huang, Wenhu Zhang, Chengyao Wang 等 (14 位作者)</p>
-      
-      <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出DesignX，一个基于推荐的可视化设计智能体，既能帮助非专家创建专业级设计，又能将栅格图像分解为栅格、矢量图形和文本的统一可编辑表示。</div>
-        <div class="summary-section"><strong>方法:</strong> 构建覆盖多类可视化设计的大规模模板库，开发编目、由粗到细检索和生成三项专用技能，并引入偏好记忆实现个性化推荐；同时提出由视觉语言模型、基于RGBA的扩散Transformer和文本属性预测器组成的栅格图像分解框架，通过结构化分解协议解析六类可编辑元素并生成简单矢量图元代码，利用RGBA-DiT提取图层并补全遮挡区域，多头部Transformer联合预测排版属性，并采用合成拼贴数据增强提升鲁棒性。</div>
-        <div class="summary-section"><strong>关键发现:</strong> DesignX能够支持专业设计创建与栅格图像分解，实现栅格、矢量和文本的统一可编辑表示，并通过偏好记忆使推荐随交互逐步个性化；同时建立了覆盖多类别的综合可视化设计基准以促进后续研究。</div>
-      </div>
-      
-      <details class="paper-abstract">
-        <summary>查看原文摘要</summary>
-        <p>Despite recent advances in AI visual generation, professional design still faces two challenges: enabling non-experts to create professional-quality designs and converting raster images into unified, editable representations of raster images, vector graphics, and text. To address these challenges, we present \textbf{DesignX}, a recommendation-based visual design agent that enables both professional design creation and raster image decomposition. For the visual design agent, we construct a large-scale template library covering diverse visual design categories and develop three specialized skills: a cataloging skill for organizing and continuously expanding the template library, a coarse-to-fine retrieval skill for efficiently identifying relevant templates, and a generation skill that adapts templates according to user requirements. We also introduce a preference memory that makes recommendations more personalized with each interaction. Beyond raster-only generation, we introduce a raster image decomposition framework consisting of a vision-language model (VLM), an RGBA-based diffusion transformer (DiT), and a text-attribute predictor. Specifically, we design a structured decomposition protocol that enables the VLM to parse visual design into six editable elements with positions and descriptions while directly generating code for simple vector primitives. The RGBA-based DiT extracts individual layers from VLM descriptions and completes occluded regions, while the text-attribute predictor jointly predicts typography attributes through a multi-head Transformer architecture. Furthermore, we introduce synthetic collage data augmentation to improve model robustness. Finally, we establish a comprehensive visual design benchmark spanning diverse categories to facilitate future research.</p>
-      </details>
-      
-      <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.43775" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.43775.pdf" target="_blank" class="link-btn">📥 PDF</a>
-      </div>
-    </article>
-    
-
-    <article class="paper-card">
-      <div class="paper-header">
-        <div class="left-header">
-          <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.42008</span>
+          <span class="paper-id">2612.47191</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.42008" target="_blank">AdMuse Image: Image Ads Agent with Dual-Loop Optimisation</a>
+        <a href="https://arxiv.org/abs/2612.47191" target="_blank">PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models</a>
       </h3>
-      <p class="paper-title-zh">AdMuse Image：具有双循环优化的图像广告智能体</p>
-      <p class="paper-authors">Xinru Zhang, Wenzhe Zhao, Shiyu Tian, Hanqian Wu, Tianyu Chang 等 (20 位作者)</p>
+      <p class="paper-title-zh">PreciseGen：在统一多模态模型中实现精确图像生成与编辑</p>
+      <p class="paper-authors">Yawen Luo, Nanxuan Zhao, Ziwen Chen, Difan Liu, Haitian Zheng 等 (8 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出AdMuse Image智能体，用于跨广告位规划和生成图像广告（重点为零售九宫格广告），通过双循环优化机制提升广告创意质量与点击率。</div>
-        <div class="summary-section"><strong>方法:</strong> 该智能体选择参考图像，将视觉证据与产品记录结合生成创意简报，检索候选布局并联合规划九个面板。两个反馈循环用于改进后续规划：外循环根据投放日志每日更新创意库，内循环利用质量评论器和渲染网格的点击率奖励反馈训练规划器。规划器先经监督微调，再通过直接偏好优化（DPO）和组相对策略优化（GRPO）进行精炼。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 离线对比生产基线，AdMuse Image将评论器通过率提升5.73个百分点，在CTR奖励模型下净胜率达61.15%。经过两个月双循环迭代后，两周线上流量对比显示，对于相同广告活动，AdMuse Image相比广告主创建的九宫格广告实现了5.56%的相对CTR提升。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出PreciseGen框架，通过理解塔构建显式的对象级规划（边界框坐标与描述）来引导生成塔，从而解决统一多模态模型在细粒度图像生成与编辑中的能力断层问题。</div>
+        <div class="summary-section"><strong>方法:</strong> 采用“规划-执行”框架：理解塔生成对象级边界框和描述作为规划；生成塔通过两种无需额外参数的设计执行规划——区域感知路由注意力将每个对象描述仅路由到其规划框内的视觉token以实现token级定位，边界对齐RoPE则调整边界token的位置索引以注入精确边界信息实现子token对齐；同时构建了PreciseGen360K数据集提供生成和编辑任务中对象的边界框与描述。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 大量实验表明PreciseGen显著提升了统一多模态模型的细粒度视觉合成能力，在多对象组合和精确空间操作等任务上表现优异，为高度可控和交互式生成系统奠定了基础。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Merchants often have only one usable product photo, yet need tailored ads across multiple placements -- most demandingly, nine-grid ads with nine coordinated square panels. We present AdMuse Image, an agent for planning and generating image ads across placements, focusing on retail nine-grid ads. To compose a grid, the agent selects reference images, combines visual evidence and product records into a brief, retrieves candidate layouts and plans all nine panels jointly. Two feedback loops improve subsequent plans: an outer loop updates the creative library daily from delivery logs, while an inner loop trains the planner using Quality Critic and click-through rate (CTR) reward feedback on rendered grids. After supervised fine-tuning, we refine the planner with direct preference optimisation (DPO) and group relative policy optimisation (GRPO). Offline against the production baseline, AdMuse Image raised the Critic pass rate by 5.73 pp with a 61.15% net win rate under the CTR reward model. After two months of dual-loop iteration, a two-week live traffic comparison showed that AdMuse Image achieved a relative CTR lift of 5.56% over advertiser-created nine-grid ads for the same campaigns.</p>
+        <p>Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.42008" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.42008.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.47191" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.47191.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.44530</span>
+          <span class="paper-id">2612.44491</span>
         </div>
-        <span class="score-badge">相关性 82/100</span>
+        <span class="score-badge">相关性 78/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.44530" target="_blank">Easier to Read, Easier to Draw: Selectively Shaping Generative Latent Space with Vision-Language Supervision</a>
+        <a href="https://arxiv.org/abs/2612.44491" target="_blank">QRFusion: Low-Intrusion QR Code Embedding into Existing Visual Designs</a>
       </h3>
-      <p class="paper-title-zh">更易读，更易画：利用视觉-语言监督选择性塑造生成式潜在空间</p>
-      <p class="paper-authors">Shizhan Liu, Zhuoyi Yang, Yuqing Cheng, Jiayan Teng, Wendi Zheng 等 (7 位作者)</p>
+      <p class="paper-title-zh">QRFusion：低侵入式二维码嵌入现有视觉设计</p>
+      <p class="paper-authors">Bin Han, Jinming Chen, Songhua Liu</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文发现视觉-语言模型（VLM）的监督不仅能在语义监督与重建保真度之间取得更好平衡，还能选择性增强特定潜在语义，从而提升对应领域的生成质量；作者据此提出语言引导的视觉自编码器（LIVA），显著改善了重建-生成权衡。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者在VLM监督范式下训练语言引导的视觉自编码器（LIVA），利用VLM提供的丰富语义监督来塑造VAE潜在空间，同时保持重建保真度，并选择性地增强特定潜在语义以利于下游扩散模型训练与生成。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在相同训练预算下，LIVA在ImageNet上的重建PSNR比FLUX.2 VAE高2.4 dB，在OmniDocBench上高2.5 dB，在自建的DetailBench上高4.2 dB，同时平均生成分数提升6.1%。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了“低侵入式二维码嵌入”这一新任务，并提出了基于扩散模型的图像编辑框架QRFusion，能够在保持二维码可解码性的同时，将二维码以最小视觉干扰融入用户指定区域的现有视觉设计中。</div>
+        <div class="summary-section"><strong>方法:</strong> QRFusion采用两阶段自适应策略：首先学习重建被粘贴二维码覆盖区域的一致局部内容，然后学习将携带目标载荷的二维码结构融合到场景中。此外，作者引入了一种经扫描器验证的门控二维码模块损失，在生成的二维码可被解码后减少结构约束，为视觉融合提供更大灵活性。为提升泛化能力，构建了涵盖多种图像布局、二维码载荷与规格及嵌入位置的多样化训练对。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明，QRFusion在保持现成二维码扫描器可靠直接解码的同时，能更好地保留宿主图像外观并减少视觉干扰。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>The latent space of a VAE is crucial for diffusion model convergence. Existing methods seek to facilitate downstream diffusion training by enhancing latent semantics, but fail to incorporate rich semantic supervision while preserving reconstruction fidelity. In this paper, we find that supervision from a vision-language model (VLM) can not only provide a better balance between semantic supervision and reconstruction fidelity but also selectively enhance specific latent semantics, thereby improving generation quality in the corresponding domains. We train a Language-Informed Visual Autoencoder (LIVA) under this paradigm and significantly improve the reconstruction-generation trade-off. Under matched training budgets, LIVA outperforms the FLUX.2 VAE in reconstruction PSNR by 2.4 dB on ImageNet, 2.5 dB on OmniDocBench, and 4.2 dB on our DetailBench, while improving the average generation score by 6.1%. The code is publicly available at https://github.com/zai-org/LIVA</p>
+        <p>QR codes provide a ubiquitous scan-to-access interface, yet their high-contrast module patterns often disrupt existing visual designs when inserted as standalone overlays. Existing aesthetic QR methods mainly generate QR-centric images rather than integrate codes into existing visual designs. We therefore formulate low-intrusion QR code embedding: given an image with a standard QR code pasted in a user-specified region, the goal is to preserve its decodability while integrating it into the local visual context with minimal disruption. To this end, we present QRFusion, a diffusion-based image editing framework. QRFusion follows a two-stage adaptation strategy: it first learns to reconstruct coherent local content in regions covered by pasted QR codes, and then learns to fuse a QR structure carrying the target payload into the scene. We further introduce a scanner-validated gated QR module loss that reduces structural constraints once the generated code becomes decodable, leaving greater flexibility for visual integration. To improve generalization, we construct diverse training pairs spanning varied image layouts, QR payloads and specifications, and embedding locations. Experiments show that QRFusion better preserves host-image appearance and reduces visual disruption while maintaining reliable direct decoding with off-the-shelf QR scanners.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.44530" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.44530.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.44491" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.44491.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +300,94 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.43233</span>
+          <span class="paper-id">2612.47005</span>
         </div>
-        <span class="score-badge">相关性 82/100</span>
+        <span class="score-badge">相关性 72/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.43233" target="_blank">Relative-Margin Reward for Candidate-set Ranking in Text-to-Image Generation</a>
+        <a href="https://arxiv.org/abs/2612.47005" target="_blank">Frame-of-Reference Collapse: FoR-Aware Text-to-Image Generation via Frame-Decoupled Contrastive Caption Optimization</a>
       </h3>
-      <p class="paper-title-zh">用于文本到图像生成中候选集排序的相对边际奖励</p>
-      <p class="paper-authors">Jianqun Zhou, Zhehan You, Zhenhao Wang, Jinhui Zhao, Wei Deng 等 (8 位作者)</p>
+      <p class="paper-title-zh">参考系崩溃：基于帧解耦对比字幕优化的参考系感知文本到图像生成</p>
+      <p class="paper-authors">Juncheng Zhou, Yizhuo Jia, Zexuan Yan, Yicheng Bao, Kunquan Li 等 (8 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了Rank-Bench基准，将奖励模型评估重新定义为候选集上的平局感知排序，并揭示了成对准确率不能充分反映集合级排序能力；同时提出了MarginRM，一种基于相对边际的奖励模型，能够在共享锚点和统一评分标准下对完整候选集进行排序。</div>
-        <div class="summary-section"><strong>方法:</strong> MarginRM被训练来在提示特定的评分标准下预测准则级别的带符号序数边际和解释。推理时，它在共同评分标准下将每个候选与共享锚点进行相对评分，从而对完整候选集产生排序。该方法还作为GRPO后训练的奖励用于FLUX.1-dev，通过共享锚点比较生成排序而无需穷举成对评估。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在Rank-Bench的全对评估中，MarginRM达到61.07%的稳定准确率和0.519的Kendall's τ_b，优于最强基线的54.47%和0.487。单锚点推理仅使用全对比较预算的27.93%即可达到0.485的τ_b。作为FLUX.1-dev的GRPO后训练奖励，它将GenEval从63.72提升至72.61，T2I-CompBench从49.22提升至54.38。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了文本到图像扩散模型在方向性提示下将主体内在参考系（FoR）坍缩为相机参考系的系统性问题，并提出了帧解耦对比字幕优化方法，显著提升了参考系感知生成能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 作者利用2D人体姿态关键点和3D朝向与深度感知构建多帧训练数据集和FoR-Bench基准。通过去噪边际探测发现方向词替换仅引起约0.1%的全图去噪损失变化，但信号集中在局部区域和高噪声时间步。据此提出帧解耦对比字幕优化：在共享图像和噪声下，每次仅翻转单一参考系内的方向词形成硬负例字幕，避免跨帧干扰，并在局部区域和高噪声时间步上施加软铰链边际损失。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 该方法在FoR-Bench严格准确率上比SFT提升17.23个百分点达到62.00%，将参考系崩溃率从44.46%降至18.50%，并可迁移至FoR-T2I和GenSpace，同时保持GenEval生成质量。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Text-to-image models generate multiple candidates per prompt, and reward models are used to select among or rank them. Although benchmarks with human preferences over multiple images exist, reward model evaluation still centers largely on pairwise accuracy. Whether this metric adequately reflects a model's ability to recover human rankings over entire candidate sets remains underexplored. We introduce Rank-Bench, a benchmark that recasts reward-model evaluation as tie-aware ranking over candidate sets, comprising 902 rankings over 6,236 images across 11 diagnostic dimensions. Rank-Bench reveals that comparable pairwise accuracy does not imply comparable set-level ranking agreement. We propose MarginRM, a relative-margin reward model trained to predict criterion-level signed ordinal margins and explanations under prompt-specific rubrics. At inference, it scores each candidate relative to a shared anchor under a common rubric, yielding a ranking over the full candidate set. Under all-pairs evaluation on Rank-Bench, MarginRM achieves 61.07% stable accuracy and a Kendall's $τ_b$ of 0.519, compared with 54.47% and 0.487 for the strongest baseline. Single-anchor inference yields a $τ_b$ of 0.485 using only 27.93% of the all-pairs comparison budget. As the reward for GRPO post-training of FLUX.1-dev, it improves GenEval from 63.72 to 72.61 and T2I-CompBench from 49.22 to 54.38, while producing rankings through shared-anchor comparisons without exhaustive pairwise evaluation.</p>
+        <p>Modern text-to-image diffusion models control image layout precisely, yet systematically fail when prompts specify directions relative to human anatomy or an oriented object, collapsing the subject's intrinsic Frame of Reference (FoR) into the camera frame. To evaluate and address this issue, we ground directional language via 2D human pose keypoints and 3D orientation and depth perception to build a multi-frame training dataset and FoR-Bench, a unified benchmark spanning anatomical binding and oriented-object relations, but find that SFT yields limited gains. Through a denoising margin probe, we reveal that swapping directional words alters the full-image denoising loss about 0.1%, a weak signal easily drowned out by global reconstruction, yet concentrated in localized regions and high-noise timesteps. To amplify this weak spatial signal, we propose frame-decoupled contrastive caption optimization: under shared images and noise, we flip directional tokens within only one reference frame at a time to form hard negative captions without cross-frame interference, and apply a soft-hinge margin loss over localized regions and high-noise timesteps. Our method boosts FoR-Bench Strict accuracy by 17.23 points over SFT to 62.00%, cuts collapse from 44.46% to 18.50%, and transfers to FoR-T2I and GenSpace while preserving GenEval quality. All code, model, and benchmark will be publicly released.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.43233" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.43233.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.47005" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.47005.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.46980</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.46980" target="_blank">GRAPE: Rethinking the Velocity Field and Integration for Inversion-Free Flow Editing</a>
+      </h3>
+      <p class="paper-title-zh">GRAPE：重新思考无反转流编辑中的速度场与积分</p>
+      <p class="paper-authors">Useok Choi, Sunyoung Jung, Seong Jae Hwang</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出GRAPE方法，通过构建梯度对齐的速度场和进度自适应积分策略，解决了无反转流编辑中编辑速度构造与积分方式导致的内容过度改变问题，实现了无需训练和反转的图像编辑。</div>
+        <div class="summary-section"><strong>方法:</strong> 首先，在共享的当前编辑噪声观测下同时评估源条件和目标条件的速度，构建梯度对齐场，该场在群体最优速度下与目标到源的日志密度比梯度成正比，从而将条件变化响应与状态差异的去噪响应分离。其次，针对标准积分将编辑进度集中在低噪声后期步骤的问题，引入进度自适应积分以补偿噪声调度进程与干净状态进度之间的不匹配。两者结合形成无需训练、无需反转的编辑框架。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在PIE-Bench上使用三种流骨干模型的实验表明，GRAPE持续改善了目标对齐与源保持之间的权衡，并且在推理预算大幅降低的情况下仍保持这一优势。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Recent inversion-free image editing methods use velocity differences from pretrained flow models but often introduce changes beyond the requested attributes. We revisit how these editing velocities are constructed and integrated across noise levels. Evaluating source- and target-conditional velocities at distinct noisy states mixes the response to the condition change with a denoising response to the state difference, potentially altering content that should be preserved. We construct a gradient-aligned field by evaluating both conditions at a shared noisy observation of the current edit. Under population-optimal velocities, this field is proportional to the target-to-source log-density-ratio gradient. We further observe that standard integration concentrates editing progress in late, low-noise steps. To compensate for this mismatch between noise-schedule progression and clean-state progress, we introduce progress-adaptive integration. Our method, GRAPE (Gradient-Aligned, Progress-adaptive Editing), combines these two components for training-free and inversion-free editing. Across three flow backbones on PIE-Bench, GRAPE consistently improves the trade-off between target alignment and source preservation and retains this advantage under substantially reduced inference budgets. Project page: https://useok-choi.github.io/GRAPE/</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.46980" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.46980.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.46935</span>
+        </div>
+        <span class="score-badge">相关性 72/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.46935" target="_blank">Diffusion Caching with Direct Displacement Calibration</a>
+      </h3>
+      <p class="paper-title-zh">基于直接位移校准的扩散缓存</p>
+      <p class="paper-authors">Mingyu Liang, Dingkun Xu</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出直接位移校准（DDC）方法，通过拟合多步跳跃的位移系数来近似从稀疏状态到下一完整采样状态的位移，从而在缓存加速扩散模型采样时更准确地保持教师模型的运动轨迹和最终状态。</div>
+        <div class="summary-section"><strong>方法:</strong> DDC在每个网格上使用24对轨迹，为每个多步跳跃拟合一个系数，以近似从记录的稀疏状态到下一个全采样状态的位移。该方法在固定的学生状态上拟合教师的位移，并在两个Qwen-Image网格上进行评估。通过11或12次模型评估实现加速，并与全采样及三种缓存方法进行比较。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在12个留出场景-网格比较中，拟合教师位移能更准确地复现其运动，且DDC在所有12个比较中都更接近教师状态。使用11或12次模型评估时，DDC将在线生成速度提升至全采样的2.65倍至4.06倍。在三个基准测试的盲转录中，DDC保留了399个全采样文本匹配中的317个，而三种缓存方法中表现最强的方法仅保留256个。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>A cache can reproduce the full sampler's displacement exactly and still miss its next state. Any gap at the start survives the jump. We propose direct displacement calibration (DDC). Using 24 trajectory pairs per grid, we fit one coefficient per multi-step jump to approximate the displacement from the recorded sparse state to the next full-sampling state. At fixed student states on two Qwen-Image grids, fitting the teacher's displacement reproduces its motion more accurately in all 12 held-out scene-grid comparisons. Yet DDC lands closer to the teacher in all 12. With 11 or 12 model evaluations, DDC speeds up online generation by $2.65\times$ to $4.06\times$ over full sampling. Across three benchmarks, DDC retains 317 of 399 full-sampling text matches under blind transcription, compared with 256 for the strongest of three caches selected by retention in each setting.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.46935" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.46935.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     

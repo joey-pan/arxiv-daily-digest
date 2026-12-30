@@ -1,0 +1,136 @@
+[
+  {
+    "id": "2612.47191",
+    "title": "PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models",
+    "abstract": "Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/",
+    "authors": [
+      "Yawen Luo",
+      "Nanxuan Zhao",
+      "Ziwen Chen",
+      "Difan Liu",
+      "Haitian Zheng",
+      "Krishna Kumar Singh",
+      "Yiran Xu",
+      "Tianfan Xue"
+    ],
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.47191.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.47191",
+    "primary_category": "cs.CV",
+    "score": 88,
+    "summary": {
+      "title_zh": "PreciseGen：在统一多模态模型中实现精确图像生成与编辑",
+      "core_contribution": "提出PreciseGen框架，通过理解塔构建显式的对象级规划（边界框坐标与描述）来引导生成塔，从而解决统一多模态模型在细粒度图像生成与编辑中的能力断层问题。",
+      "method": "采用“规划-执行”框架：理解塔生成对象级边界框和描述作为规划；生成塔通过两种无需额外参数的设计执行规划——区域感知路由注意力将每个对象描述仅路由到其规划框内的视觉token以实现token级定位，边界对齐RoPE则调整边界token的位置索引以注入精确边界信息实现子token对齐；同时构建了PreciseGen360K数据集提供生成和编辑任务中对象的边界框与描述。",
+      "findings": "大量实验表明PreciseGen显著提升了统一多模态模型的细粒度视觉合成能力，在多对象组合和精确空间操作等任务上表现优异，为高度可控和交互式生成系统奠定了基础。"
+    }
+  },
+  {
+    "id": "2612.44491",
+    "title": "QRFusion: Low-Intrusion QR Code Embedding into Existing Visual Designs",
+    "abstract": "QR codes provide a ubiquitous scan-to-access interface, yet their high-contrast module patterns often disrupt existing visual designs when inserted as standalone overlays. Existing aesthetic QR methods mainly generate QR-centric images rather than integrate codes into existing visual designs. We therefore formulate low-intrusion QR code embedding: given an image with a standard QR code pasted in a user-specified region, the goal is to preserve its decodability while integrating it into the local visual context with minimal disruption. To this end, we present QRFusion, a diffusion-based image editing framework. QRFusion follows a two-stage adaptation strategy: it first learns to reconstruct coherent local content in regions covered by pasted QR codes, and then learns to fuse a QR structure carrying the target payload into the scene. We further introduce a scanner-validated gated QR module loss that reduces structural constraints once the generated code becomes decodable, leaving greater flexibility for visual integration. To improve generalization, we construct diverse training pairs spanning varied image layouts, QR payloads and specifications, and embedding locations. Experiments show that QRFusion better preserves host-image appearance and reduces visual disruption while maintaining reliable direct decoding with off-the-shelf QR scanners.",
+    "authors": [
+      "Bin Han",
+      "Jinming Chen",
+      "Songhua Liu"
+    ],
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.44491.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.44491",
+    "primary_category": "cs.CV",
+    "score": 78,
+    "summary": {
+      "title_zh": "QRFusion：低侵入式二维码嵌入现有视觉设计",
+      "core_contribution": "论文提出了“低侵入式二维码嵌入”这一新任务，并提出了基于扩散模型的图像编辑框架QRFusion，能够在保持二维码可解码性的同时，将二维码以最小视觉干扰融入用户指定区域的现有视觉设计中。",
+      "method": "QRFusion采用两阶段自适应策略：首先学习重建被粘贴二维码覆盖区域的一致局部内容，然后学习将携带目标载荷的二维码结构融合到场景中。此外，作者引入了一种经扫描器验证的门控二维码模块损失，在生成的二维码可被解码后减少结构约束，为视觉融合提供更大灵活性。为提升泛化能力，构建了涵盖多种图像布局、二维码载荷与规格及嵌入位置的多样化训练对。",
+      "findings": "实验表明，QRFusion在保持现成二维码扫描器可靠直接解码的同时，能更好地保留宿主图像外观并减少视觉干扰。"
+    }
+  },
+  {
+    "id": "2612.47005",
+    "title": "Frame-of-Reference Collapse: FoR-Aware Text-to-Image Generation via Frame-Decoupled Contrastive Caption Optimization",
+    "abstract": "Modern text-to-image diffusion models control image layout precisely, yet systematically fail when prompts specify directions relative to human anatomy or an oriented object, collapsing the subject's intrinsic Frame of Reference (FoR) into the camera frame. To evaluate and address this issue, we ground directional language via 2D human pose keypoints and 3D orientation and depth perception to build a multi-frame training dataset and FoR-Bench, a unified benchmark spanning anatomical binding and oriented-object relations, but find that SFT yields limited gains. Through a denoising margin probe, we reveal that swapping directional words alters the full-image denoising loss about 0.1%, a weak signal easily drowned out by global reconstruction, yet concentrated in localized regions and high-noise timesteps. To amplify this weak spatial signal, we propose frame-decoupled contrastive caption optimization: under shared images and noise, we flip directional tokens within only one reference frame at a time to form hard negative captions without cross-frame interference, and apply a soft-hinge margin loss over localized regions and high-noise timesteps. Our method boosts FoR-Bench Strict accuracy by 17.23 points over SFT to 62.00%, cuts collapse from 44.46% to 18.50%, and transfers to FoR-T2I and GenSpace while preserving GenEval quality. All code, model, and benchmark will be publicly released.",
+    "authors": [
+      "Juncheng Zhou",
+      "Yizhuo Jia",
+      "Zexuan Yan",
+      "Yicheng Bao",
+      "Kunquan Li",
+      "Yuxiang Shen",
+      "Xueheng Li",
+      "Zhenkun Gao"
+    ],
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.47005.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.47005",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "参考系崩溃：基于帧解耦对比字幕优化的参考系感知文本到图像生成",
+      "core_contribution": "论文揭示了文本到图像扩散模型在方向性提示下将主体内在参考系（FoR）坍缩为相机参考系的系统性问题，并提出了帧解耦对比字幕优化方法，显著提升了参考系感知生成能力。",
+      "method": "作者利用2D人体姿态关键点和3D朝向与深度感知构建多帧训练数据集和FoR-Bench基准。通过去噪边际探测发现方向词替换仅引起约0.1%的全图去噪损失变化，但信号集中在局部区域和高噪声时间步。据此提出帧解耦对比字幕优化：在共享图像和噪声下，每次仅翻转单一参考系内的方向词形成硬负例字幕，避免跨帧干扰，并在局部区域和高噪声时间步上施加软铰链边际损失。",
+      "findings": "该方法在FoR-Bench严格准确率上比SFT提升17.23个百分点达到62.00%，将参考系崩溃率从44.46%降至18.50%，并可迁移至FoR-T2I和GenSpace，同时保持GenEval生成质量。"
+    }
+  },
+  {
+    "id": "2612.46980",
+    "title": "GRAPE: Rethinking the Velocity Field and Integration for Inversion-Free Flow Editing",
+    "abstract": "Recent inversion-free image editing methods use velocity differences from pretrained flow models but often introduce changes beyond the requested attributes. We revisit how these editing velocities are constructed and integrated across noise levels. Evaluating source- and target-conditional velocities at distinct noisy states mixes the response to the condition change with a denoising response to the state difference, potentially altering content that should be preserved. We construct a gradient-aligned field by evaluating both conditions at a shared noisy observation of the current edit. Under population-optimal velocities, this field is proportional to the target-to-source log-density-ratio gradient. We further observe that standard integration concentrates editing progress in late, low-noise steps. To compensate for this mismatch between noise-schedule progression and clean-state progress, we introduce progress-adaptive integration. Our method, GRAPE (Gradient-Aligned, Progress-adaptive Editing), combines these two components for training-free and inversion-free editing. Across three flow backbones on PIE-Bench, GRAPE consistently improves the trade-off between target alignment and source preservation and retains this advantage under substantially reduced inference budgets. Project page: https://useok-choi.github.io/GRAPE/",
+    "authors": [
+      "Useok Choi",
+      "Sunyoung Jung",
+      "Seong Jae Hwang"
+    ],
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.46980.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.46980",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "GRAPE：重新思考无反转流编辑中的速度场与积分",
+      "core_contribution": "论文提出GRAPE方法，通过构建梯度对齐的速度场和进度自适应积分策略，解决了无反转流编辑中编辑速度构造与积分方式导致的内容过度改变问题，实现了无需训练和反转的图像编辑。",
+      "method": "首先，在共享的当前编辑噪声观测下同时评估源条件和目标条件的速度，构建梯度对齐场，该场在群体最优速度下与目标到源的日志密度比梯度成正比，从而将条件变化响应与状态差异的去噪响应分离。其次，针对标准积分将编辑进度集中在低噪声后期步骤的问题，引入进度自适应积分以补偿噪声调度进程与干净状态进度之间的不匹配。两者结合形成无需训练、无需反转的编辑框架。",
+      "findings": "在PIE-Bench上使用三种流骨干模型的实验表明，GRAPE持续改善了目标对齐与源保持之间的权衡，并且在推理预算大幅降低的情况下仍保持这一优势。"
+    }
+  },
+  {
+    "id": "2612.46935",
+    "title": "Diffusion Caching with Direct Displacement Calibration",
+    "abstract": "A cache can reproduce the full sampler's displacement exactly and still miss its next state. Any gap at the start survives the jump. We propose direct displacement calibration (DDC). Using 24 trajectory pairs per grid, we fit one coefficient per multi-step jump to approximate the displacement from the recorded sparse state to the next full-sampling state. At fixed student states on two Qwen-Image grids, fitting the teacher's displacement reproduces its motion more accurately in all 12 held-out scene-grid comparisons. Yet DDC lands closer to the teacher in all 12. With 11 or 12 model evaluations, DDC speeds up online generation by $2.65\\times$ to $4.06\\times$ over full sampling. Across three benchmarks, DDC retains 317 of 399 full-sampling text matches under blind transcription, compared with 256 for the strongest of three caches selected by retention in each setting.",
+    "authors": [
+      "Mingyu Liang",
+      "Dingkun Xu"
+    ],
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.46935.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.46935",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "基于直接位移校准的扩散缓存",
+      "core_contribution": "论文提出直接位移校准（DDC）方法，通过拟合多步跳跃的位移系数来近似从稀疏状态到下一完整采样状态的位移，从而在缓存加速扩散模型采样时更准确地保持教师模型的运动轨迹和最终状态。",
+      "method": "DDC在每个网格上使用24对轨迹，为每个多步跳跃拟合一个系数，以近似从记录的稀疏状态到下一个全采样状态的位移。该方法在固定的学生状态上拟合教师的位移，并在两个Qwen-Image网格上进行评估。通过11或12次模型评估实现加速，并与全采样及三种缓存方法进行比较。",
+      "findings": "在12个留出场景-网格比较中，拟合教师位移能更准确地复现其运动，且DDC在所有12个比较中都更接近教师状态。使用11或12次模型评估时，DDC将在线生成速度提升至全采样的2.65倍至4.06倍。在三个基准测试的盲转录中，DDC保留了399个全采样文本匹配中的317个，而三种缓存方法中表现最强的方法仅保留256个。"
+    }
+  }
+]
