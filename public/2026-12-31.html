@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 ArXiv Daily Digest</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --card-bg: #1a1a1a;
+            --card-border: #2a2a2a;
+            --text: #e0e0e0;
+            --text-muted: #888;
+            --accent: #6366f1;
+            --accent-hover: #818cf8;
+            --success: #22c55e;
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+        
+        .date {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .stats {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .archive-link-top {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .archive-link-top a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .paper-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.2s;
+        }
+        
+        .paper-card:hover {
+            border-color: var(--accent);
+        }
+        
+        .paper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            gap: 0.75rem;
+        }
+
+        .left-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-badge {
+            background: var(--accent);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .paper-id {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-family: monospace;
+        }
+
+        .score-badge {
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            padding: 0.15rem 0.6rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            background: rgba(99, 102, 241, 0.12);
+        }
+        
+        .paper-title {
+            font-size: 1.15rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-title a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        
+        .paper-title a:hover {
+            color: var(--accent);
+        }
+        
+        .paper-title-zh {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .paper-authors {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        .paper-summary {
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .summary-section {
+            margin-bottom: 0.5rem;
+        }
+        
+        .summary-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .summary-section strong {
+            color: var(--accent);
+        }
+        
+        .paper-abstract {
+            margin-bottom: 1rem;
+        }
+        
+        .paper-abstract summary {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        .paper-abstract p {
+            margin-top: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        
+        .paper-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem 1rem;
+            background: var(--card-border);
+            color: var(--text);
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        
+        .link-btn:hover {
+            background: var(--accent);
+        }
+        
+        footer {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            .paper-card { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 ArXiv Daily Digest</h1>
+        <p class="subtitle">每日论文精选</p>
+        <p class="date">📅 2026-12-31</p>
+        <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
+        <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
+    </header>
+    
+    <main>
+        
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.48847</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.48847" target="_blank">What Improves a Native Vector Illustration Generator? An Empirical Study of a Set-Flow Model Developed under 43 Blind Pairwise Tests</a>
+      </h3>
+      <p class="paper-title-zh">什么能改进原生矢量插画生成器？一项在43次盲测成对比较下开发的集合流模型的实证研究</p>
+      <p class="paper-authors">Bo-Kai Liao</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 本文提出了DreamDraw v40，一个原生文本到矢量插画生成器，能够直接生成分层、可编辑的彩色SVG插画，并在多项评测中显著优于参数量大20倍的OmniSVG-8B；同时通过43次盲测成对比较，系统性地揭示了数据质量、模型规模、训练策略等因素对生成器性能的影响。</div>
+        <div class="summary-section"><strong>方法:</strong> 该模型采用420M参数的Transformer，通过整流流（rectified flow）生成无序的路径token集合，生成过程中不使用栅格模型、描摹或模板。训练数据由开放许可的栅格教师模型离线绘制扁平插画，再经矢量化与过滤获得。开发过程中进行了43次由开发者单人评判的盲测成对比较，以指导模型迭代。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在MMSVG-Bench上，视觉语言评判器认为DreamDraw v40有32%的绘图清晰，而OmniSVG-8B仅为15%（p<.001）；在12名独立评分者、200个提示的盲测中，评分者在插画、通用提示和日常物体上选择该系统的比例为86-89%，在图标上无明确偏好（54%）。性能提升主要来自数据改进：更好的教师模型、移除劣质来源（30:14）以及移除几乎无概念的图片（最后两轮分别为30:14和25:7）；数据清洗后增大模型规模才有收益，干净重训优于跨多个数据版本继续训练（30:12）；描述性标题使长提示更清晰（29% vs. 18%）；按噪声水平分解的留出损失揭示了平均损失掩盖的训练增益；架构、损失项和路径编解码器的改动无帮助，自动指标可用于数据过滤但不适用于模型选择。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>We present DreamDraw v40, an open text-to-vector generator that produces layered, editable colour SVG illustrations natively: a 420M-parameter transformer generates an unordered set of path tokens by rectified flow, with no raster model, tracing or templates at generation time. Its training data are flat illustrations drawn offline by an openly licensed raster teacher, then vectorized and filtered. On MMSVG-Bench a vision-language judge finds 32% of its drawings clear, against 15% for OmniSVG-8B, a 20 times larger network ($p<.001$). In a blind study with 12 independent raters and 200 prompts, raters who chose between the two systems took our drawing in 86-89% of the cases on illustrations, general prompts and everyday objects, and showed no clear preference on icons (54%). We also report what improved the model, based on 43 blind pairwise tests judged during development by one rater, the developer. Most gains came from the data: a better teacher, the removal of poor sources (30:14) and pictures of concepts that had almost none (30:14 and 25:7 in the last two rounds). A larger model paid off only after the data were cleaned, and a clean retrain beat a model continued across many data versions (30:12). Descriptive captions kept long prompts clear (29% vs. 18%). A held-out loss resolved by noise level showed gains from longer training that the average loss hid. Changes to the architecture, the loss terms and the path codec did not help, and automatic metrics were useful for filtering data but not for choosing between models. Weights and inference code are public.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.48847" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.48847.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.48479</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.48479" target="_blank">R-DiT: Recursive Diffusion Transformers</a>
+      </h3>
+      <p class="paper-title-zh">R-DiT：递归扩散Transformer</p>
+      <p class="paper-authors">Hojung Jung, Youngrok Park, Sihyun Yu, Jaehyeong Jo, Sangwon Jang 等 (8 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出递归扩散Transformer（R-DiT），将递归深度作为额外的计算扩展维度，通过共享Transformer块重复精炼隐藏表示，在不按比例增加唯一参数数量的情况下提升单步计算深度，从而改善扩散模型的质量-计算-参数权衡。</div>
+        <div class="summary-section"><strong>方法:</strong> R-DiT通过共享Transformer块对隐藏表示进行多次递归精炼，以增加单步内的计算深度而不显著增加参数量。为使共享计算有效，作者引入递归调制，使去噪器同时以扩散时间和递归时间为条件。此外，提出时间自适应递归，在固定计算预算下沿去噪轨迹分配不同的递归计算量。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256×256上，R-DiT仅用1个和3个Transformer块分别达到FID 2.25和1.65；在文本到图像生成中，在单个多模态Transformer块内扩展递归将GenEval从13.46提升至81.12。在图像、语言和分子扩散任务上，R-DiT均一致改善了质量-计算-参数权衡。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet $256\times256$. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.48479" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.48479.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.48368</span>
+        </div>
+        <span class="score-badge">相关性 88/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.48368" target="_blank">FlowMentor: A Generative Critic for RL and On-Policy Distillation in Text-to-Image Generation</a>
+      </h3>
+      <p class="paper-title-zh">FlowMentor：面向文本到图像生成的强化学习与在线策略蒸馏的生成式评论器</p>
+      <p class="paper-authors">Zeeshan Khan, Xin Yu, Shizhe Chen, Cordelia Schmid</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出FlowMentor框架，通过单一的潜在生成式评论器（Mentor）统一了文本到图像后训练中的强化学习与在线策略蒸馏，在降低训练成本的同时提升了生成质量与组合对齐能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 将预训练的流匹配模型适配为密集判别式评估器用于强化学习，同时保留其生成能力作为在线策略蒸馏的教师。Mentor利用少量高质量图文对和分级组合负样本，联合优化图文对齐与流匹配目标。在策略优化过程中，它直接在策略的潜在空间中提供密集对齐奖励和去噪目标。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 消融实验表明，单独使用在线策略蒸馏可接近Mentor的性能，单独使用强化学习在组合对齐上超越Mentor但会降低视觉质量，而联合训练能加速学习并同时提升对齐与视觉质量。FlowMentor配合SD3.5-M在三个基准上优于先前的强化学习和蒸馏方法，策略训练成本降低超过10倍。在GenEval-2上，FlowMentor配合FLUX.1-dev取得64.5分，创下开放权重模型的新最优水平。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Online reinforcement learning (RL) has proven effective for improving text-to-image (T2I) generation. However, most methods rely on external rewards that evaluate only the final image, providing no direct assessment of intermediate denoising states. Moreover, optimizing a single sparse reward can compromise other aspects of generation quality. Prior methods mitigate this through additional reward models or regularization, increasing the computational cost. We introduce FlowMentor, a framework for T2I post-training that unifies RL and on-policy distillation (OPD) through a single latent generative critic, termed the Mentor. We adapt a pretrained flow-matching model into a dense discriminative evaluator for RL while preserving its generative capabilities to serve as a teacher for OPD. The Mentor is jointly optimized for image-text alignment and flow matching using a small set of high-quality image-text pairs and graded compositional negatives. During policy optimization, it provides dense alignment rewards and denoising targets directly in the policy's latent space. Ablations show that OPD alone approaches the Mentor's performance, while RL alone surpasses it in compositional alignment but degrades visual quality. Joint training accelerates learning and improves alignment while preserving visual quality. These gains scale to larger generators and increasingly complex compositions. FlowMentor with SD3.5-M outperforms prior RL and distillation methods across three benchmarks, while reducing policy training costs by over $10\times$ compared with multi-reward and multi-teacher approaches. On GenEval-2, FlowMentor with FLUX.1-dev achieves a score of 64.5, setting a new state of the art among open-weight models.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.48368" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.48368.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.48212</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.48212" target="_blank">Infographics as a Visual Language: Learning through Context and Reconstruction</a>
+      </h3>
+      <p class="paper-title-zh">信息图作为视觉语言：通过上下文与重建进行学习</p>
+      <p class="paper-authors">Jinrui Yang, Xueqing Deng, Yuanze Lin, Zhuohao Li, Steve Yves 等 (8 位作者)</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了CoReL（上下文重建学习）数据构建与预训练方案，通过上下文重建学习信息图的视觉语言，并构建了包含170万张图像、4900万标注区域的大规模训练语料InfoContext及人工标注基准InfoContext-Bench。</div>
+        <div class="summary-section"><strong>方法:</strong> CoReL围绕三个互补任务组织学习：数值推理、数值渲染和上下文合成，分别连接数值含义、视觉表达与上下文兼容性。研究通过元素掩码重建将CoReL应用于现有的统一理解与生成模型，要求模型全面捕捉视觉上下文，特别是可见视觉组件、文本与掩码区域之间的关系。此外，还利用CoReL进行数值推理预训练以提升下游图表问答能力。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明现有公开模型在三个任务上存在明显局限，而应用CoReL的模型在所有三个任务上均持续取得更强性能。数值推理预训练还进一步提升了BAGEL和Qwen在多个基准上的下游图表问答表现，证明上下文重建是学习信息图视觉语言的有效框架，其收益从元素补全延伸至跨图表元素的推理。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Advances in multimodal models have improved chart understanding and image generation, yet it remains unclear how well these models capture the relationships that make an infographic meaningful. Infographics communicate through a visual language in which numerical values, text, and graphical elements complement and constrain one another. We introduce CoReL (Contextual Reconstruction Learning), a data construction and pretraining recipe for learning infographic visual language through contextual reconstruction. CoReL organizes learning around three complementary tasks---Numerical Reasoning, Numerical Rendering, and Contextual Synthesis---that connect numerical meaning, visual expression, and contextual compatibility. We build InfoContext, a training corpus of 1.7M images containing 49M annotated regions, including 27M numerical-text bounding boxes and 22M graphical bounding boxes. We introduce InfoContext-Bench, a human-annotated benchmark spanning the three tasks. Both resources will be made publicly available. We apply CoReL to an existing unified understanding-and-generation model through element-masked reconstruction and evaluate its performance across the three tasks. This objective requires the model to comprehensively capture the visual context, particularly the relationships among the visible visual components, the text, and the masked region. Experiments reveal substantial limitations in existing public models, whereas our model consistently achieves stronger performance across all three tasks. Beyond element reconstruction, numerical-reasoning pretraining with CoReL further improves downstream chart question answering on both BAGEL and Qwen, with consistent gains across benchmarks. These results establish contextual reconstruction as an effective framework for learning infographic visual language, with benefits extending from element completion to reasoning across chart elements.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.48212" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.48212.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+
+    <article class="paper-card">
+      <div class="paper-header">
+        <div class="left-header">
+          <span class="category-badge">计算机视觉</span>
+          <span class="paper-id">2612.47972</span>
+        </div>
+        <span class="score-badge">相关性 82/100</span>
+      </div>
+      <h3 class="paper-title">
+        <a href="https://arxiv.org/abs/2612.47972" target="_blank">Learning from Reflection: On-Policy Self-Distillation for Text-to-Image Generation</a>
+      </h3>
+      <p class="paper-title-zh">从反思中学习：面向文本到图像生成的在线策略自蒸馏</p>
+      <p class="paper-authors">Jiayang Sun, Huaibo Huang, Pin Wang, Zhe Jing, Ran He</p>
+      
+      <div class="paper-summary">
+        <div class="summary-section"><strong>核心贡献:</strong> 提出T2I-OPSD方法，将多模态模型对自身生成图像的文字反思转化为密集的状态级监督信号，通过在线策略自蒸馏为文本到图像生成提供显式的速度场修正目标，从而提升提示词对齐与组合生成能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法让当前模型同时充当学生和自教师，自教师额外以学生生成的图像和文字反思为条件。通过在共享的学生诱导状态上匹配两者的速度预测，将图像特定的反馈转化为密集的方向性监督，塑造学生的速度场以用于后续仅基于提示词的生成。为在学生演化过程中稳定监督，采用以参考为中心的残差蒸馏，将自教师预测与冻结的仅提示词参考模型的预测进行插值。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在多个文本到图像基准上评估，T2I-OPSD在组合生成方面取得领先性能，且无需额外的采样步骤或推理内存开销。</div>
+      </div>
+      
+      <details class="paper-abstract">
+        <summary>查看原文摘要</summary>
+        <p>Unified multimodal models can diagnose errors in their own generations, providing image-level feedback for text-to-image post-training. However, existing methods typically use this feedback as sparse rewards to optimize the model, making it difficult to assign credit to individual generation states across timesteps. We propose Text-to-Image On-Policy Self-Distillation (T2I-OPSD), which turns textual reflections into dense state-level supervision, providing explicit velocity correction targets to improve prompt alignment. Specifically, the current model acts as both student and self-teacher, with the latter additionally conditioned on the student's generated image and textual reflection. By matching their velocity predictions at shared student-induced states, we turn image-specific feedback into dense directional supervision that shapes the student's velocity field for subsequent prompt-only generation. Furthermore, to stabilize supervision as the student evolves, we use reference-centered residual distillation to interpolate self-teacher predictions with those of a frozen prompt-only reference. We evaluate T2I-OPSD on multiple text-to-image benchmarks, achieving leading performance in compositional generation without additional sampling steps or inference memory.</p>
+      </details>
+      
+      <div class="paper-links">
+        <a href="https://arxiv.org/abs/2612.47972" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.47972.pdf" target="_blank" class="link-btn">📥 PDF</a>
+      </div>
+    </article>
+    
+    </main>
+    
+    <footer>
+        <p>由 <a href="https://github.com">ArXiv Daily Digest</a> 自动生成</p>
+        <p>数据来源: <a href="https://arxiv.org">arXiv.org</a> | AI 总结: DeepSeek</p>
+    </footer>
+</body>
+</html>

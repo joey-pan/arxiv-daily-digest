@@ -225,7 +225,7 @@
     <header>
         <h1>📚 ArXiv Daily Digest</h1>
         <p class="subtitle">每日论文精选</p>
-        <p class="date">📅 2026-12-30</p>
+        <p class="date">📅 2026-12-31</p>
         <p class="stats">共 5 篇论文 | 计算机视觉: 5</p>
         <p class="archive-link-top"><a href="archive.html">查看历史归档 →</a></p>
     </header>
@@ -236,30 +236,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.47191</span>
+          <span class="paper-id">2612.48847</span>
         </div>
         <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.47191" target="_blank">PreciseGen: Enabling Precise Image Generation and Editing in Unified Multimodal Models</a>
+        <a href="https://arxiv.org/abs/2612.48847" target="_blank">What Improves a Native Vector Illustration Generator? An Empirical Study of a Set-Flow Model Developed under 43 Blind Pairwise Tests</a>
       </h3>
-      <p class="paper-title-zh">PreciseGen：在统一多模态模型中实现精确图像生成与编辑</p>
-      <p class="paper-authors">Yawen Luo, Nanxuan Zhao, Ziwen Chen, Difan Liu, Haitian Zheng 等 (8 位作者)</p>
+      <p class="paper-title-zh">什么能改进原生矢量插画生成器？一项在43次盲测成对比较下开发的集合流模型的实证研究</p>
+      <p class="paper-authors">Bo-Kai Liao</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 提出PreciseGen框架，通过理解塔构建显式的对象级规划（边界框坐标与描述）来引导生成塔，从而解决统一多模态模型在细粒度图像生成与编辑中的能力断层问题。</div>
-        <div class="summary-section"><strong>方法:</strong> 采用“规划-执行”框架：理解塔生成对象级边界框和描述作为规划；生成塔通过两种无需额外参数的设计执行规划——区域感知路由注意力将每个对象描述仅路由到其规划框内的视觉token以实现token级定位，边界对齐RoPE则调整边界token的位置索引以注入精确边界信息实现子token对齐；同时构建了PreciseGen360K数据集提供生成和编辑任务中对象的边界框与描述。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 大量实验表明PreciseGen显著提升了统一多模态模型的细粒度视觉合成能力，在多对象组合和精确空间操作等任务上表现优异，为高度可控和交互式生成系统奠定了基础。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 本文提出了DreamDraw v40，一个原生文本到矢量插画生成器，能够直接生成分层、可编辑的彩色SVG插画，并在多项评测中显著优于参数量大20倍的OmniSVG-8B；同时通过43次盲测成对比较，系统性地揭示了数据质量、模型规模、训练策略等因素对生成器性能的影响。</div>
+        <div class="summary-section"><strong>方法:</strong> 该模型采用420M参数的Transformer，通过整流流（rectified flow）生成无序的路径token集合，生成过程中不使用栅格模型、描摹或模板。训练数据由开放许可的栅格教师模型离线绘制扁平插画，再经矢量化与过滤获得。开发过程中进行了43次由开发者单人评判的盲测成对比较，以指导模型迭代。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在MMSVG-Bench上，视觉语言评判器认为DreamDraw v40有32%的绘图清晰，而OmniSVG-8B仅为15%（p<.001）；在12名独立评分者、200个提示的盲测中，评分者在插画、通用提示和日常物体上选择该系统的比例为86-89%，在图标上无明确偏好（54%）。性能提升主要来自数据改进：更好的教师模型、移除劣质来源（30:14）以及移除几乎无概念的图片（最后两轮分别为30:14和25:7）；数据清洗后增大模型规模才有收益，干净重训优于跨多个数据版本继续训练（30:12）；描述性标题使长提示更清晰（29% vs. 18%）；按噪声水平分解的留出损失揭示了平均损失掩盖的训练增益；架构、损失项和路径编解码器的改动无帮助，自动指标可用于数据过滤但不适用于模型选择。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Existing unified multimodal models (UMMs) struggle with fine-grained image generation and editing, such as multi-object composition and precise spatial manipulation. This limitation mainly stems from an internal capability disconnect: although the understanding tower exhibits strong visual grounding and planning, UMMs lack an effective mechanism to transfer these priors to the generation tower for precise synthesis. To bridge this gap, we propose PreciseGen, a Plan-and-Execute framework where the understanding tower constructs an explicit object-level plan of bounding box coordinates and captions to guide visual token generation. Since the generation tower struggles to directly interpret and follow textual coordinates, we introduce two coarse-to-fine designs to faithfully execute this plan. First, Region-Aware Routing Attention routes each object caption solely to visual tokens within its planned box during joint attention, enabling token-level localization. Second, since visual tokens are downsampled patches, boundary tokens mix inside and outside pixels, leaving exact box edges ambiguous under token-level routing. Boundary-Aligned RoPE therefore shifts the RoPE position indices of these boundary tokens to the box edges when attending to their corresponding object caption, injecting precise boundary information for sub-token alignment. Notably, both designs require no additional trainable parameters or modules. Furthermore, we construct PreciseGen360K, a high-quality dataset providing bounding boxes and descriptions for individual objects in generation and target objects in editing. Extensive experiments demonstrate that PreciseGen significantly boosts fine-grained visual synthesis in UMMs, paving the way for highly controllable and interactive generation systems. Code and dataset are available on our project page: https://luo0207.github.io/PreciseGen/</p>
+        <p>We present DreamDraw v40, an open text-to-vector generator that produces layered, editable colour SVG illustrations natively: a 420M-parameter transformer generates an unordered set of path tokens by rectified flow, with no raster model, tracing or templates at generation time. Its training data are flat illustrations drawn offline by an openly licensed raster teacher, then vectorized and filtered. On MMSVG-Bench a vision-language judge finds 32% of its drawings clear, against 15% for OmniSVG-8B, a 20 times larger network ($p<.001$). In a blind study with 12 independent raters and 200 prompts, raters who chose between the two systems took our drawing in 86-89% of the cases on illustrations, general prompts and everyday objects, and showed no clear preference on icons (54%). We also report what improved the model, based on 43 blind pairwise tests judged during development by one rater, the developer. Most gains came from the data: a better teacher, the removal of poor sources (30:14) and pictures of concepts that had almost none (30:14 and 25:7 in the last two rounds). A larger model paid off only after the data were cleaned, and a clean retrain beat a model continued across many data versions (30:12). Descriptive captions kept long prompts clear (29% vs. 18%). A held-out loss resolved by noise level showed gains from longer training that the average loss hid. Changes to the architecture, the loss terms and the path codec did not help, and automatic metrics were useful for filtering data but not for choosing between models. Weights and inference code are public.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.47191" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.47191.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.48847" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.48847.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -268,30 +268,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.44491</span>
+          <span class="paper-id">2612.48479</span>
         </div>
-        <span class="score-badge">相关性 78/100</span>
+        <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.44491" target="_blank">QRFusion: Low-Intrusion QR Code Embedding into Existing Visual Designs</a>
+        <a href="https://arxiv.org/abs/2612.48479" target="_blank">R-DiT: Recursive Diffusion Transformers</a>
       </h3>
-      <p class="paper-title-zh">QRFusion：低侵入式二维码嵌入现有视觉设计</p>
-      <p class="paper-authors">Bin Han, Jinming Chen, Songhua Liu</p>
+      <p class="paper-title-zh">R-DiT：递归扩散Transformer</p>
+      <p class="paper-authors">Hojung Jung, Youngrok Park, Sihyun Yu, Jaehyeong Jo, Sangwon Jang 等 (8 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了“低侵入式二维码嵌入”这一新任务，并提出了基于扩散模型的图像编辑框架QRFusion，能够在保持二维码可解码性的同时，将二维码以最小视觉干扰融入用户指定区域的现有视觉设计中。</div>
-        <div class="summary-section"><strong>方法:</strong> QRFusion采用两阶段自适应策略：首先学习重建被粘贴二维码覆盖区域的一致局部内容，然后学习将携带目标载荷的二维码结构融合到场景中。此外，作者引入了一种经扫描器验证的门控二维码模块损失，在生成的二维码可被解码后减少结构约束，为视觉融合提供更大灵活性。为提升泛化能力，构建了涵盖多种图像布局、二维码载荷与规格及嵌入位置的多样化训练对。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 实验表明，QRFusion在保持现成二维码扫描器可靠直接解码的同时，能更好地保留宿主图像外观并减少视觉干扰。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出递归扩散Transformer（R-DiT），将递归深度作为额外的计算扩展维度，通过共享Transformer块重复精炼隐藏表示，在不按比例增加唯一参数数量的情况下提升单步计算深度，从而改善扩散模型的质量-计算-参数权衡。</div>
+        <div class="summary-section"><strong>方法:</strong> R-DiT通过共享Transformer块对隐藏表示进行多次递归精炼，以增加单步内的计算深度而不显著增加参数量。为使共享计算有效，作者引入递归调制，使去噪器同时以扩散时间和递归时间为条件。此外，提出时间自适应递归，在固定计算预算下沿去噪轨迹分配不同的递归计算量。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在ImageNet 256×256上，R-DiT仅用1个和3个Transformer块分别达到FID 2.25和1.65；在文本到图像生成中，在单个多模态Transformer块内扩展递归将GenEval从13.46提升至81.12。在图像、语言和分子扩散任务上，R-DiT均一致改善了质量-计算-参数权衡。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>QR codes provide a ubiquitous scan-to-access interface, yet their high-contrast module patterns often disrupt existing visual designs when inserted as standalone overlays. Existing aesthetic QR methods mainly generate QR-centric images rather than integrate codes into existing visual designs. We therefore formulate low-intrusion QR code embedding: given an image with a standard QR code pasted in a user-specified region, the goal is to preserve its decodability while integrating it into the local visual context with minimal disruption. To this end, we present QRFusion, a diffusion-based image editing framework. QRFusion follows a two-stage adaptation strategy: it first learns to reconstruct coherent local content in regions covered by pasted QR codes, and then learns to fuse a QR structure carrying the target payload into the scene. We further introduce a scanner-validated gated QR module loss that reduces structural constraints once the generated code becomes decodable, leaving greater flexibility for visual integration. To improve generalization, we construct diverse training pairs spanning varied image layouts, QR payloads and specifications, and embedding locations. Experiments show that QRFusion better preserves host-image appearance and reduces visual disruption while maintaining reliable direct decoding with off-the-shelf QR scanners.</p>
+        <p>Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints. We introduce Recursive Diffusion Transformer (R-DiT), which introduces recursion depth as an additional compute-scaling axis. R-DiT repeatedly refines its hidden representation through shared Transformer blocks, increasing within-step computational depth without a proportional increase in the number of unique parameters. To make shared computation effective, we introduce recursion modulation, which conditions the denoiser jointly on diffusion time and recursion time. We further propose time-adaptive recursion, allocating different amounts of recursive computation across the denoising trajectory under a fixed compute budget. Remarkably, R-DiT achieves FIDs of 2.25 and 1.65 with only one and three Transformer blocks, respectively, on ImageNet $256\times256$. For text-to-image generation, scaling recursion within a single multimodal Transformer block improves GenEval from 13.46 to 81.12. Across image, language, and molecular diffusion, R-DiT consistently improves the quality-compute-parameter trade-off.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.44491" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.44491.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.48479" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.48479.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -300,30 +300,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.47005</span>
+          <span class="paper-id">2612.48368</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 88/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.47005" target="_blank">Frame-of-Reference Collapse: FoR-Aware Text-to-Image Generation via Frame-Decoupled Contrastive Caption Optimization</a>
+        <a href="https://arxiv.org/abs/2612.48368" target="_blank">FlowMentor: A Generative Critic for RL and On-Policy Distillation in Text-to-Image Generation</a>
       </h3>
-      <p class="paper-title-zh">参考系崩溃：基于帧解耦对比字幕优化的参考系感知文本到图像生成</p>
-      <p class="paper-authors">Juncheng Zhou, Yizhuo Jia, Zexuan Yan, Yicheng Bao, Kunquan Li 等 (8 位作者)</p>
+      <p class="paper-title-zh">FlowMentor：面向文本到图像生成的强化学习与在线策略蒸馏的生成式评论器</p>
+      <p class="paper-authors">Zeeshan Khan, Xin Yu, Shizhe Chen, Cordelia Schmid</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文揭示了文本到图像扩散模型在方向性提示下将主体内在参考系（FoR）坍缩为相机参考系的系统性问题，并提出了帧解耦对比字幕优化方法，显著提升了参考系感知生成能力。</div>
-        <div class="summary-section"><strong>方法:</strong> 作者利用2D人体姿态关键点和3D朝向与深度感知构建多帧训练数据集和FoR-Bench基准。通过去噪边际探测发现方向词替换仅引起约0.1%的全图去噪损失变化，但信号集中在局部区域和高噪声时间步。据此提出帧解耦对比字幕优化：在共享图像和噪声下，每次仅翻转单一参考系内的方向词形成硬负例字幕，避免跨帧干扰，并在局部区域和高噪声时间步上施加软铰链边际损失。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 该方法在FoR-Bench严格准确率上比SFT提升17.23个百分点达到62.00%，将参考系崩溃率从44.46%降至18.50%，并可迁移至FoR-T2I和GenSpace，同时保持GenEval生成质量。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出FlowMentor框架，通过单一的潜在生成式评论器（Mentor）统一了文本到图像后训练中的强化学习与在线策略蒸馏，在降低训练成本的同时提升了生成质量与组合对齐能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 将预训练的流匹配模型适配为密集判别式评估器用于强化学习，同时保留其生成能力作为在线策略蒸馏的教师。Mentor利用少量高质量图文对和分级组合负样本，联合优化图文对齐与流匹配目标。在策略优化过程中，它直接在策略的潜在空间中提供密集对齐奖励和去噪目标。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 消融实验表明，单独使用在线策略蒸馏可接近Mentor的性能，单独使用强化学习在组合对齐上超越Mentor但会降低视觉质量，而联合训练能加速学习并同时提升对齐与视觉质量。FlowMentor配合SD3.5-M在三个基准上优于先前的强化学习和蒸馏方法，策略训练成本降低超过10倍。在GenEval-2上，FlowMentor配合FLUX.1-dev取得64.5分，创下开放权重模型的新最优水平。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Modern text-to-image diffusion models control image layout precisely, yet systematically fail when prompts specify directions relative to human anatomy or an oriented object, collapsing the subject's intrinsic Frame of Reference (FoR) into the camera frame. To evaluate and address this issue, we ground directional language via 2D human pose keypoints and 3D orientation and depth perception to build a multi-frame training dataset and FoR-Bench, a unified benchmark spanning anatomical binding and oriented-object relations, but find that SFT yields limited gains. Through a denoising margin probe, we reveal that swapping directional words alters the full-image denoising loss about 0.1%, a weak signal easily drowned out by global reconstruction, yet concentrated in localized regions and high-noise timesteps. To amplify this weak spatial signal, we propose frame-decoupled contrastive caption optimization: under shared images and noise, we flip directional tokens within only one reference frame at a time to form hard negative captions without cross-frame interference, and apply a soft-hinge margin loss over localized regions and high-noise timesteps. Our method boosts FoR-Bench Strict accuracy by 17.23 points over SFT to 62.00%, cuts collapse from 44.46% to 18.50%, and transfers to FoR-T2I and GenSpace while preserving GenEval quality. All code, model, and benchmark will be publicly released.</p>
+        <p>Online reinforcement learning (RL) has proven effective for improving text-to-image (T2I) generation. However, most methods rely on external rewards that evaluate only the final image, providing no direct assessment of intermediate denoising states. Moreover, optimizing a single sparse reward can compromise other aspects of generation quality. Prior methods mitigate this through additional reward models or regularization, increasing the computational cost. We introduce FlowMentor, a framework for T2I post-training that unifies RL and on-policy distillation (OPD) through a single latent generative critic, termed the Mentor. We adapt a pretrained flow-matching model into a dense discriminative evaluator for RL while preserving its generative capabilities to serve as a teacher for OPD. The Mentor is jointly optimized for image-text alignment and flow matching using a small set of high-quality image-text pairs and graded compositional negatives. During policy optimization, it provides dense alignment rewards and denoising targets directly in the policy's latent space. Ablations show that OPD alone approaches the Mentor's performance, while RL alone surpasses it in compositional alignment but degrades visual quality. Joint training accelerates learning and improves alignment while preserving visual quality. These gains scale to larger generators and increasingly complex compositions. FlowMentor with SD3.5-M outperforms prior RL and distillation methods across three benchmarks, while reducing policy training costs by over $10\times$ compared with multi-reward and multi-teacher approaches. On GenEval-2, FlowMentor with FLUX.1-dev achieves a score of 64.5, setting a new state of the art among open-weight models.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.47005" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.47005.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.48368" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.48368.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -332,30 +332,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.46980</span>
+          <span class="paper-id">2612.48212</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.46980" target="_blank">GRAPE: Rethinking the Velocity Field and Integration for Inversion-Free Flow Editing</a>
+        <a href="https://arxiv.org/abs/2612.48212" target="_blank">Infographics as a Visual Language: Learning through Context and Reconstruction</a>
       </h3>
-      <p class="paper-title-zh">GRAPE：重新思考无反转流编辑中的速度场与积分</p>
-      <p class="paper-authors">Useok Choi, Sunyoung Jung, Seong Jae Hwang</p>
+      <p class="paper-title-zh">信息图作为视觉语言：通过上下文与重建进行学习</p>
+      <p class="paper-authors">Jinrui Yang, Xueqing Deng, Yuanze Lin, Zhuohao Li, Steve Yves 等 (8 位作者)</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出GRAPE方法，通过构建梯度对齐的速度场和进度自适应积分策略，解决了无反转流编辑中编辑速度构造与积分方式导致的内容过度改变问题，实现了无需训练和反转的图像编辑。</div>
-        <div class="summary-section"><strong>方法:</strong> 首先，在共享的当前编辑噪声观测下同时评估源条件和目标条件的速度，构建梯度对齐场，该场在群体最优速度下与目标到源的日志密度比梯度成正比，从而将条件变化响应与状态差异的去噪响应分离。其次，针对标准积分将编辑进度集中在低噪声后期步骤的问题，引入进度自适应积分以补偿噪声调度进程与干净状态进度之间的不匹配。两者结合形成无需训练、无需反转的编辑框架。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在PIE-Bench上使用三种流骨干模型的实验表明，GRAPE持续改善了目标对齐与源保持之间的权衡，并且在推理预算大幅降低的情况下仍保持这一优势。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 论文提出了CoReL（上下文重建学习）数据构建与预训练方案，通过上下文重建学习信息图的视觉语言，并构建了包含170万张图像、4900万标注区域的大规模训练语料InfoContext及人工标注基准InfoContext-Bench。</div>
+        <div class="summary-section"><strong>方法:</strong> CoReL围绕三个互补任务组织学习：数值推理、数值渲染和上下文合成，分别连接数值含义、视觉表达与上下文兼容性。研究通过元素掩码重建将CoReL应用于现有的统一理解与生成模型，要求模型全面捕捉视觉上下文，特别是可见视觉组件、文本与掩码区域之间的关系。此外，还利用CoReL进行数值推理预训练以提升下游图表问答能力。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 实验表明现有公开模型在三个任务上存在明显局限，而应用CoReL的模型在所有三个任务上均持续取得更强性能。数值推理预训练还进一步提升了BAGEL和Qwen在多个基准上的下游图表问答表现，证明上下文重建是学习信息图视觉语言的有效框架，其收益从元素补全延伸至跨图表元素的推理。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>Recent inversion-free image editing methods use velocity differences from pretrained flow models but often introduce changes beyond the requested attributes. We revisit how these editing velocities are constructed and integrated across noise levels. Evaluating source- and target-conditional velocities at distinct noisy states mixes the response to the condition change with a denoising response to the state difference, potentially altering content that should be preserved. We construct a gradient-aligned field by evaluating both conditions at a shared noisy observation of the current edit. Under population-optimal velocities, this field is proportional to the target-to-source log-density-ratio gradient. We further observe that standard integration concentrates editing progress in late, low-noise steps. To compensate for this mismatch between noise-schedule progression and clean-state progress, we introduce progress-adaptive integration. Our method, GRAPE (Gradient-Aligned, Progress-adaptive Editing), combines these two components for training-free and inversion-free editing. Across three flow backbones on PIE-Bench, GRAPE consistently improves the trade-off between target alignment and source preservation and retains this advantage under substantially reduced inference budgets. Project page: https://useok-choi.github.io/GRAPE/</p>
+        <p>Advances in multimodal models have improved chart understanding and image generation, yet it remains unclear how well these models capture the relationships that make an infographic meaningful. Infographics communicate through a visual language in which numerical values, text, and graphical elements complement and constrain one another. We introduce CoReL (Contextual Reconstruction Learning), a data construction and pretraining recipe for learning infographic visual language through contextual reconstruction. CoReL organizes learning around three complementary tasks---Numerical Reasoning, Numerical Rendering, and Contextual Synthesis---that connect numerical meaning, visual expression, and contextual compatibility. We build InfoContext, a training corpus of 1.7M images containing 49M annotated regions, including 27M numerical-text bounding boxes and 22M graphical bounding boxes. We introduce InfoContext-Bench, a human-annotated benchmark spanning the three tasks. Both resources will be made publicly available. We apply CoReL to an existing unified understanding-and-generation model through element-masked reconstruction and evaluate its performance across the three tasks. This objective requires the model to comprehensively capture the visual context, particularly the relationships among the visible visual components, the text, and the masked region. Experiments reveal substantial limitations in existing public models, whereas our model consistently achieves stronger performance across all three tasks. Beyond element reconstruction, numerical-reasoning pretraining with CoReL further improves downstream chart question answering on both BAGEL and Qwen, with consistent gains across benchmarks. These results establish contextual reconstruction as an effective framework for learning infographic visual language, with benefits extending from element completion to reasoning across chart elements.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.46980" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.46980.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.48212" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.48212.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
@@ -364,30 +364,30 @@
       <div class="paper-header">
         <div class="left-header">
           <span class="category-badge">计算机视觉</span>
-          <span class="paper-id">2612.46935</span>
+          <span class="paper-id">2612.47972</span>
         </div>
-        <span class="score-badge">相关性 72/100</span>
+        <span class="score-badge">相关性 82/100</span>
       </div>
       <h3 class="paper-title">
-        <a href="https://arxiv.org/abs/2612.46935" target="_blank">Diffusion Caching with Direct Displacement Calibration</a>
+        <a href="https://arxiv.org/abs/2612.47972" target="_blank">Learning from Reflection: On-Policy Self-Distillation for Text-to-Image Generation</a>
       </h3>
-      <p class="paper-title-zh">基于直接位移校准的扩散缓存</p>
-      <p class="paper-authors">Mingyu Liang, Dingkun Xu</p>
+      <p class="paper-title-zh">从反思中学习：面向文本到图像生成的在线策略自蒸馏</p>
+      <p class="paper-authors">Jiayang Sun, Huaibo Huang, Pin Wang, Zhe Jing, Ran He</p>
       
       <div class="paper-summary">
-        <div class="summary-section"><strong>核心贡献:</strong> 论文提出直接位移校准（DDC）方法，通过拟合多步跳跃的位移系数来近似从稀疏状态到下一完整采样状态的位移，从而在缓存加速扩散模型采样时更准确地保持教师模型的运动轨迹和最终状态。</div>
-        <div class="summary-section"><strong>方法:</strong> DDC在每个网格上使用24对轨迹，为每个多步跳跃拟合一个系数，以近似从记录的稀疏状态到下一个全采样状态的位移。该方法在固定的学生状态上拟合教师的位移，并在两个Qwen-Image网格上进行评估。通过11或12次模型评估实现加速，并与全采样及三种缓存方法进行比较。</div>
-        <div class="summary-section"><strong>关键发现:</strong> 在12个留出场景-网格比较中，拟合教师位移能更准确地复现其运动，且DDC在所有12个比较中都更接近教师状态。使用11或12次模型评估时，DDC将在线生成速度提升至全采样的2.65倍至4.06倍。在三个基准测试的盲转录中，DDC保留了399个全采样文本匹配中的317个，而三种缓存方法中表现最强的方法仅保留256个。</div>
+        <div class="summary-section"><strong>核心贡献:</strong> 提出T2I-OPSD方法，将多模态模型对自身生成图像的文字反思转化为密集的状态级监督信号，通过在线策略自蒸馏为文本到图像生成提供显式的速度场修正目标，从而提升提示词对齐与组合生成能力。</div>
+        <div class="summary-section"><strong>方法:</strong> 该方法让当前模型同时充当学生和自教师，自教师额外以学生生成的图像和文字反思为条件。通过在共享的学生诱导状态上匹配两者的速度预测，将图像特定的反馈转化为密集的方向性监督，塑造学生的速度场以用于后续仅基于提示词的生成。为在学生演化过程中稳定监督，采用以参考为中心的残差蒸馏，将自教师预测与冻结的仅提示词参考模型的预测进行插值。</div>
+        <div class="summary-section"><strong>关键发现:</strong> 在多个文本到图像基准上评估，T2I-OPSD在组合生成方面取得领先性能，且无需额外的采样步骤或推理内存开销。</div>
       </div>
       
       <details class="paper-abstract">
         <summary>查看原文摘要</summary>
-        <p>A cache can reproduce the full sampler's displacement exactly and still miss its next state. Any gap at the start survives the jump. We propose direct displacement calibration (DDC). Using 24 trajectory pairs per grid, we fit one coefficient per multi-step jump to approximate the displacement from the recorded sparse state to the next full-sampling state. At fixed student states on two Qwen-Image grids, fitting the teacher's displacement reproduces its motion more accurately in all 12 held-out scene-grid comparisons. Yet DDC lands closer to the teacher in all 12. With 11 or 12 model evaluations, DDC speeds up online generation by $2.65\times$ to $4.06\times$ over full sampling. Across three benchmarks, DDC retains 317 of 399 full-sampling text matches under blind transcription, compared with 256 for the strongest of three caches selected by retention in each setting.</p>
+        <p>Unified multimodal models can diagnose errors in their own generations, providing image-level feedback for text-to-image post-training. However, existing methods typically use this feedback as sparse rewards to optimize the model, making it difficult to assign credit to individual generation states across timesteps. We propose Text-to-Image On-Policy Self-Distillation (T2I-OPSD), which turns textual reflections into dense state-level supervision, providing explicit velocity correction targets to improve prompt alignment. Specifically, the current model acts as both student and self-teacher, with the latter additionally conditioned on the student's generated image and textual reflection. By matching their velocity predictions at shared student-induced states, we turn image-specific feedback into dense directional supervision that shapes the student's velocity field for subsequent prompt-only generation. Furthermore, to stabilize supervision as the student evolves, we use reference-centered residual distillation to interpolate self-teacher predictions with those of a frozen prompt-only reference. We evaluate T2I-OPSD on multiple text-to-image benchmarks, achieving leading performance in compositional generation without additional sampling steps or inference memory.</p>
       </details>
       
       <div class="paper-links">
-        <a href="https://arxiv.org/abs/2612.46935" target="_blank" class="link-btn">📄 arXiv</a>
-        <a href="https://arxiv.org/pdf/2612.46935.pdf" target="_blank" class="link-btn">📥 PDF</a>
+        <a href="https://arxiv.org/abs/2612.47972" target="_blank" class="link-btn">📄 arXiv</a>
+        <a href="https://arxiv.org/pdf/2612.47972.pdf" target="_blank" class="link-btn">📥 PDF</a>
       </div>
     </article>
     
