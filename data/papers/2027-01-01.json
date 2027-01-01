@@ -1,0 +1,143 @@
+[
+  {
+    "id": "2612.50392",
+    "title": "Forget Not the \"Not\": Tracing and Boosting Negation in Unified Multimodal Models",
+    "abstract": "Unified multimodal models (UMMs) generate images with a large language model, yet they still ignore negation: asked for \"a woman without sunglasses,\" they often draw the sunglasses. We analyze why UMMs fail on negation by tracing the negation cue (not, no, without) through their language backbone. To this end, we introduce a contribution score that traces an MLP neuron back to the value vector of each prompt token, and apply it to three UMMs, LANCE-3B, Show-o2-7B, and Ovis-U1-3B. Negation turns out to be stored in a small set of MLP neurons at the sentence embedding token: only 14 of about 400K neurons (0.004%) in LANCE-3B. Moreover, a single early-layer neuron reads the negation cue directly, ranking it first among all prompt tokens in 96-100% of negated prompts. Yet this negation signal fades in later layers, so we ask whether strengthening the negation cue helps deliver the negation to the generated image: amplifying the negation cue's value vector at a single layer, without any training, improves negation success in all three UMMs. Negation in UMMs is read, but not delivered strongly enough to the generator.",
+    "authors": [
+      "Jiyoon Kim",
+      "Junha Park",
+      "Jaehui Hwang",
+      "Songkuk Kim",
+      "Jong-Seok Lee"
+    ],
+    "published": "2026-12-31",
+    "updated": "2026-12-31",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.50392.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.50392",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "勿忘“不”：追踪并增强统一多模态模型中的否定",
+      "core_contribution": "本文揭示了统一多模态模型（UMM）在图像生成中忽略否定词的原因，并提出一种无需训练的方法，通过放大否定线索的值向量来提升否定在生成图像中的成功率。",
+      "method": "作者提出一种贡献分数，将MLP神经元回溯到每个提示词的值向量，并在LANCE-3B、Show-o2-7B和Ovis-U1-3B三个UMM上追踪否定线索（not、no、without）在语言骨干中的传递。通过分析否定信号在神经元和层间的分布，发现在句子嵌入token处仅有极少数MLP神经元存储否定信息，且早期层单个神经元能直接读取否定线索。基于此，作者在单层放大否定线索的值向量，无需任何训练即可增强否定信号向生成器的传递。",
+      "findings": "否定信息集中在极少数MLP神经元中（如LANCE-3B中仅约40万神经元中的14个，占0.004%），且早期层单个神经元在96-100%的否定提示中将否定线索排在所有提示词首位。然而该否定信号在后续层中衰减，导致生成器未能充分接收。在单层放大否定线索的值向量后，三个UMM的否定生成成功率均得到提升，表明UMM能读取否定但未能足够强地传递给生成器。"
+    }
+  },
+  {
+    "id": "2612.49053",
+    "title": "Image Generation Is Not Pixel Reconstruction",
+    "abstract": "Most latent image generators model representations learned for pixel reconstruction, preserving image-specific fine details. Yet image generation is not pixel reconstruction, as many realizations of these details remain plausible once global scene structure is established. Leaving fine details unspecified allows a generative prior to operate on a coarser representation, reducing the number of tokens processed at each sampling step. How much spatial structure should a prior supply for a stochastic decoder to render diverse, scene-consistent images in one forward pass? Guided by the principle generate the scene, then render the details, we introduce GiR (Generative image Rendering), which leverages a single frozen visual encoder in two complementary roles. Its global token and average-pooled final features define a compact scene state modeled by an independently trained State Prior via Flow Matching. Its unpooled intermediate features supervise a one-pass stochastic Generative Renderer through a feature-space Energy Score, encouraging diverse realizations from a single reference photograph per state. On ImageNet-256, finer spatial grids improve rendering FID on encoded states, yet a coarse 4 * 4 grid achieves the best end-to-end generation FID among the grids tested. This finding suggests that a generative prior can benefit from leaving fine details to the renderer. With this compact representation, GiR-B achieves 2.31 FID using approximately one-fifth the FLOPs of an SD-VAE decoding pass alone. With the State Prior frozen, four epochs of renderer fine-tuning yield 2.02 FID on ImageNet-512. Project page: https://kamwoh.github.io/gir",
+    "authors": [
+      "Kam Woh Ng",
+      "Zhong Ken Hew",
+      "Chee Seng Chan"
+    ],
+    "published": "2026-12-30",
+    "updated": "2026-12-30",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.49053.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.49053",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "图像生成并非像素重建",
+      "core_contribution": "论文提出GiR（生成式图像渲染）框架，论证图像生成无需保留像素重建所需的精细细节，通过将场景结构与细节渲染解耦，利用紧凑场景表示和单次前向随机渲染器实现高效、多样的图像生成。",
+      "method": "GiR利用单个冻结视觉编码器的双重角色：其全局token和平均池化最终特征构成紧凑场景状态，由独立训练的状态先验通过流匹配建模；其未池化的中间特征通过特征空间能量分数监督单次随机生成渲染器，鼓励从每个状态的单张参考照片生成多样实现。",
+      "findings": "在ImageNet-256上，更细的空间网格提升了编码状态下的渲染FID，但粗粒度4×4网格在所测试网格中取得最佳端到端生成FID，表明生成先验可将精细细节留给渲染器。GiR-B以约SD-VAE单次解码五分之一FLOPs达到2.31 FID；冻结状态先验后，渲染器微调四轮在ImageNet-512上达到2.02 FID。"
+    }
+  },
+  {
+    "id": "2612.48609",
+    "title": "LoopEdit: Towards Training-free Looped Image Editing",
+    "abstract": "We present LoopEdit, a training-free image editing framework built on a pixel-space looped diffusion transformer. LoopEdit replaces external spatial constraints and output-level corrections with inversion-free residual control inside the recurrent denoiser. Specifically, intrinsic scope localization identifies coherent editable regions from early hidden states, avoiding rigid masks and resolving mask locking. Subspace residual projection confines visual updates to the editable region while keeping text conditioning unrestricted, preventing intra-pass leakage. Damped trajectory contraction combines difference-gated guidance with adaptive source-residual suppression to prevent cross-step background drift and source ghosting. On PIE-Bench, LoopEdit outperforms 2B--12B baselines in both background preservation and CLIP alignment, ranking first on six of seven standard metrics with only 4.4 GiB of memory.",
+    "authors": [
+      "Kairan Zhang",
+      "Zeyu Wang",
+      "Xinyu Wang",
+      "Chao Liu",
+      "Mark Fong",
+      "Yinhan Zhang"
+    ],
+    "published": "2026-12-30",
+    "updated": "2026-12-30",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.48609.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.48609",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "LoopEdit：面向免训练循环图像编辑",
+      "core_contribution": "提出LoopEdit，一个基于像素空间循环扩散Transformer的免训练图像编辑框架，通过循环去噪器内部的免反演残差控制替代外部空间约束和输出级校正，在保持背景和文本对齐方面优于2B–12B基线模型。",
+      "method": "该方法首先通过内在范围定位从早期隐藏状态中识别连贯的可编辑区域，避免刚性掩码和掩码锁定问题；然后利用子空间残差投影将视觉更新限制在可编辑区域内，同时保持文本条件不受限制，防止单次传递内的泄漏；最后采用阻尼轨迹收缩，结合差异门控引导和自适应源残差抑制，防止跨步背景漂移和源鬼影。",
+      "findings": "在PIE-Bench基准上，LoopEdit在背景保持和CLIP对齐方面均优于2B–12B基线模型，在七项标准指标中的六项排名第一，且仅需4.4 GiB内存。"
+    }
+  },
+  {
+    "id": "2612.48391",
+    "title": "JOEP: Joint Observation-Extrapolation Planning for Diffusion Caching",
+    "abstract": "Diffusion caching lets one denoiser evaluation guide several later steps. Forecasts can carry an outdated guidance correction beyond the next refresh. We introduce Joint Observation-Extrapolation Planning (JOEP) to allocate a call budget between observations and guidance refreshes. Over a reuse interval, the difference between two endpoint responses captures the cumulative effect of a shared guidance error. JOEP uses this identity to minimize a propagation bound by exact dynamic programming across error scales. We compare candidates on shared inputs and deploy one fixed schedule. JOEP achieves the lowest mean LPIPS to full sampling in nine matched-latency comparisons across Wan, Klein and SANA. Near $2\\times$ speedup, it reduces mean LPIPS by 50.3% on Wan and 52.9% on Klein relative to DPCache adaptations.",
+    "authors": [
+      "Yixin Wang",
+      "Wenjie Chen",
+      "Dewei Zuo",
+      "Evgeny Burnaev",
+      "Jie Sun",
+      "Jinqiao Duan",
+      "Ting Gao"
+    ],
+    "published": "2026-12-30",
+    "updated": "2026-12-30",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.48391.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.48391",
+    "primary_category": "cs.LG",
+    "score": 72,
+    "summary": {
+      "title_zh": "JOEP：面向扩散缓存观测-外推联合规划",
+      "core_contribution": "论文提出JOEP框架，在扩散模型缓存中联合规划去噪器观测调用与引导刷新，以在给定调用预算下最小化误差传播，从而在保持生成质量的同时实现加速。",
+      "method": "JOEP利用复用区间内两个端点响应之差来刻画共享引导误差的累积效应，并基于该恒等式构建误差传播上界。随后通过跨误差尺度的精确动态规划最小化该上界，在共享输入上比较候选方案并部署一个固定调度策略。",
+      "findings": "在Wan、Klein和SANA上的九组匹配延迟对比中，JOEP相对全采样取得最低平均LPIPS。在接近2倍加速时，相比DPCache适配方案，JOEP在Wan上平均LPIPS降低50.3%，在Klein上降低52.9%。"
+    }
+  },
+  {
+    "id": "2612.47597",
+    "title": "When Do Spatial Relations Become Predictable in Diffusion Models?",
+    "abstract": "Understanding how visual information emerges and evolves during generation is essential to explaining how diffusion models work and reducing inference costs. Researchers often track this process by predicting final outcomes from intermediate representations. Prediction accuracy, however, depends on both the representation and how it is read out. We study spatial relations using a framework that separates these two factors. Transferring fixed predictors across denoising steps shows that early gains in spatial predictability largely arise as the evolving representations become easier to read. The signal distinguishing final layouts is stronger in the text stream of SD3.5-Medium and the image stream of FLUX.1-dev. Late in FLUX.1-dev, two readouts of identical activations follow markedly different trajectories, ending 19.55 percentage points apart in accuracy. These findings show how denoising stage, modality, and readout choice jointly shape our ability to track spatial representations and anticipate generation outcomes.",
+    "authors": [
+      "Song Yan",
+      "Wei Zhai",
+      "Zixun Fang",
+      "Yawen Shao",
+      "Chenfeng Wang",
+      "Tao Zhang",
+      "Min Li",
+      "Zheng-Jun Zha"
+    ],
+    "published": "2026-12-30",
+    "updated": "2026-12-30",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.47597.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.47597",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "扩散模型中空间关系何时变得可预测？",
+      "core_contribution": "论文通过分离表征与读出方式两个因素，揭示了扩散模型去噪过程中空间关系可预测性的来源，表明早期空间预测能力的提升主要源于表征变得更易读出，而非表征本身包含更多信息。",
+      "method": "作者提出一个将表征与读出方式分离的分析框架，通过在去噪步骤间迁移固定预测器来评估空间关系的可预测性。研究在SD3.5-Medium和FLUX.1-dev两个模型上分别考察文本流与图像流中的空间信号强度。同时比较了相同激活值下不同读出方式在去噪后期的预测轨迹差异。",
+      "findings": "早期空间可预测性的提升主要来自表征变得更易读出；区分最终布局的信号在SD3.5-Medium的文本流和FLUX.1-dev的图像流中更强；在FLUX.1-dev后期，对相同激活值的两种读出方式准确率轨迹显著分化，最终相差19.55个百分点。结果表明去噪阶段、模态和读出选择共同决定了追踪空间表征和预判生成结果的能力。"
+    }
+  }
+]
