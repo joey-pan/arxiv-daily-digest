@@ -1,0 +1,134 @@
+[
+  {
+    "id": "2612.47593",
+    "title": "Object-Specific Spatial Biases in Diffusion Noise",
+    "abstract": "Conditional generative models rely on random sampling for diversity and on external conditions to constrain what they generate. How randomness affects adherence to explicit semantic constraints is not yet fully understood. We study this question through spatial relations and find that initial noise systematically biases which objects occupy which locations. By decomposing layout changes under opposite spatial instructions, we find that the largest component of the effect of coarse noise perturbations is independent of the requested direction. We estimate each object's sensitivity to noise channels from early denoiser responses and identify a one-dimensional intervention direction that generalizes to unseen object pairs. In SD3.5-Medium, varying only the coefficient along this direction raises success by 13.48 percentage points for one instruction and lowers it by 17.97 percentage points for its reverse. FLUX.1-dev exhibits a smaller shift in the same direction. These results identify a mechanism by which initial noise biases object placement even when the text specifies the opposite arrangement.",
+    "authors": [
+      "Song Yan",
+      "Wei Zhai",
+      "Zixun Fang",
+      "Yawen Shao",
+      "Chenfeng Wang",
+      "Tao Zhang",
+      "Min Li",
+      "Zheng-Jun Zha"
+    ],
+    "published": "2026-12-30",
+    "updated": "2026-12-30",
+    "categories": [
+      "cs.CV",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.47593.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.47593",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "扩散噪声中物体特定的空间偏差",
+      "core_contribution": "论文揭示了扩散模型的初始噪声会系统性地偏向特定物体占据特定空间位置，即使文本指令要求相反布局，并识别出一个可泛化的一维干预方向来调控这种偏差。",
+      "method": "通过分解相反空间指令下的布局变化，分析粗噪声扰动效应的主要成分是否独立于请求方向；从早期去噪器响应中估计每个物体对噪声通道的敏感性，并识别出一个可泛化到未见物体对的一维干预方向；在SD3.5-Medium和FLUX.1-dev模型上沿该方向改变系数进行验证。",
+      "findings": "在SD3.5-Medium中，仅沿该方向改变系数可使某一指令的成功率提高13.48个百分点，而其反向指令的成功率降低17.97个百分点；FLUX.1-dev在相同方向上表现出较小偏移。结果表明初始噪声会偏向物体放置，即使文本指定相反排列。"
+    }
+  },
+  {
+    "id": "2612.47350",
+    "title": "ShaderArt: Image-Conditioned Shader Code Generation with Vision-Language Models",
+    "abstract": "Vision-language models can now translate an image directly into working code, from UI mockups to vector graphics, but one visual domain resists this progress: shaders, the small GPU programs that compute per-pixel color. We show that state-of-the-art models, including GPT and Gemini, generate compiling shader code that bears little visual resemblance to the target image, even for simple gradient-filled compositions. This failure persists because nothing in these models' training ever exposes them to how their code actually renders; standard supervision optimizes code as text, never as a function of its visual output. We introduce ShaderArt, a vision-language model trained to close this gap. Starting from Qwen2.5-VL-7B, we apply LoRA fine-tuning followed by reinforcement learning via Group Relative Policy Optimization (GRPO), using a render-and-compare CLIP reward that gives the model direct visual feedback unavailable through text-only supervision. Within each GRPO group, we find that restricting the policy gradient to only the highest- and lowest-scoring completions, neutralizing the less informative middle, improves training more than reinforcement learning alone. To support this work, we release ShadeSet, the first dataset built for image-conditioned shader generation, pairing 180,000 procedurally generated OpenGL Shading Language (GLSL) shaders with their rendered output across static and animated compositions. On ShadeSet's test shaders, ShaderArt reduces CLIP distance by 61.1% and pixel-wise L1 distance by 30.7% relative to GPT-5.5, our strongest zero-shot commercial baseline, with even larger gains on animated shaders. These results indicate that visual grounding, not code fluency, is the primary bottleneck separating current VLMs from genuinely image-conditioned shader authoring.",
+    "authors": [
+      "Leeyam Gabay",
+      "Michael Werman"
+    ],
+    "published": "2026-12-29",
+    "updated": "2026-12-29",
+    "categories": [
+      "cs.CV",
+      "cs.CL",
+      "cs.GR"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.47350.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.47350",
+    "primary_category": "cs.CV",
+    "score": 72,
+    "summary": {
+      "title_zh": "ShaderArt：基于视觉语言模型的图像条件着色器代码生成",
+      "core_contribution": "论文提出ShaderArt，一个通过视觉反馈训练的图像条件着色器生成模型，并发布首个面向图像条件着色器生成的数据集ShadeSet，显著缩小了生成代码与目标图像之间的视觉差距。",
+      "method": "从Qwen2.5-VL-7B出发，先进行LoRA微调，再通过组相对策略优化（GRPO）进行强化学习，使用渲染后与目标图像比较的CLIP奖励提供直接视觉反馈。在GRPO组内，仅对最高分和最低分的补全保留策略梯度、中和信息量较低的中等补全，以提升训练效果。同时构建了包含18万个程序化生成的GLSL着色器及其渲染输出的ShadeSet数据集。",
+      "findings": "在ShadeSet测试集上，ShaderArt相比最强的零样本商业基线GPT-5.5，将CLIP距离降低61.1%，像素级L1距离降低30.7%，在动画着色器上提升更大。结果表明，视觉 grounding 而非代码流畅性，是当前视觉语言模型实现真正图像条件着色器创作的主要瓶颈。"
+    }
+  },
+  {
+    "id": "2612.51009",
+    "title": "SLIDE: Semantic Layout Information Decodability and Evolution in Vision-Language Models for Document Understanding",
+    "abstract": "Despite the growing capabilities of Vision-Language Models (VLMs) in document understanding, how they internally represent document layout remains poorly understood. We investigate the layer-wise decodability of geometric and logical layout information across all core modules of three VLMs using dense, question-independent linear probing at the individual patch level on DocLayNet and PubLayNet. Our results reveal distinct representational dynamics: geometric components become decodable from early vision encoder layers, whereas most logical components reach peak decodability in intermediate language model layers. Logical components exhibiting consistent visual and spatial patterns constitute notable exceptions to this dichotomy. We further investigate layout signals under visual and spatial perturbations, revealing distinct sensitivities across modules and suggesting different underlying representational cues. As a complementary study, we use sparse autoencoders to investigate whether small sets of latent features can be associated with specific layout signals. Through targeted activation interventions, we identify small sets of latent features whose activations can be modulated to steer layout probe logits toward specific layout classes. Together, these findings provide insights into the internal organization, representational dynamics, and steerability of semantic layout signals in VLMs. They lay the groundwork for further interpretability studies in visual document understanding and could inform the design of more layout-aware architectures and targeted layout-level interventions.",
+    "authors": [
+      "Rayane Bencharef",
+      "Mohamed Cheriet"
+    ],
+    "published": "2026-12-31",
+    "updated": "2026-12-31",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.51009.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.51009",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "SLIDE：面向文档理解的视觉语言模型中语义布局信息的可解码性与演化",
+      "core_contribution": "本文系统揭示了视觉语言模型在文档理解中几何与逻辑布局信息的层级可解码性动态，并证明通过稀疏自编码器可识别并干预少量潜在特征以操控布局信号。",
+      "method": "在DocLayNet和PubLayNet上，对三种VLM的所有核心模块进行逐层、逐patch的密集线性探测，以评估几何与逻辑布局信息的可解码性；通过视觉与空间扰动分析各模块对布局信号的敏感性差异；并利用稀疏自编码器识别与特定布局信号关联的潜在特征，通过定向激活干预操控布局探测logits。",
+      "findings": "几何布局成分在视觉编码器早期层即可解码，而多数逻辑成分在语言模型中间层达到峰值可解码性；具有一致视觉和空间模式的逻辑成分构成显著例外。不同模块对视觉和空间扰动表现出不同敏感性，暗示不同的表征线索。稀疏自编码器可找到小规模潜在特征集，其激活调制能将布局探测logits导向特定布局类别，表明语义布局信号具有可操控性。"
+    }
+  },
+  {
+    "id": "2612.50970",
+    "title": "Forgedit-XL: Selective Cross-Attention Forgetting from Noised Latents for Text-Guided Image Editing",
+    "abstract": "Text-guided image editing requires modifying an input image according to complex textual instructions while faithfully preserving unedited regions and subject identity. In this paper, we present \\textbf{Forgedit-XL}, a unified diffusion editing framework built on Stable Diffusion XL (SDXL) that resolves the tension between reconstruction fidelity and editability. Rather than fine-tuning the full denoising backbone or sampling from uninformative Gaussian noise, Forgedit-XL learns lightweight reference cross-attention projections across all cross-attention layers of a frozen SDXL UNet, then applies selective cross-attention forgetting at inference by pruning deep intermediate blocks while retaining asymmetric weights across shallow encoder and decoder layers. During reverse diffusion, trajectories are initialized from a noised latent of the source image to anchor spatial layout and steered via per-token vector interpolation between source and target text embeddings. Comprehensive evaluations on TEdBench demonstrate that Forgedit-XL delivers faithful identity retention, precise prompt adherence across various image editing tasks.",
+    "authors": [
+      "Shansi Han",
+      "Richard Qi",
+      "Chongji Chang"
+    ],
+    "published": "2026-12-31",
+    "updated": "2026-12-31",
+    "categories": [
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.50970.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.50970",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "Forgedit-XL：基于噪声潜变量的选择性交叉注意力遗忘用于文本引导图像编辑",
+      "core_contribution": "提出Forgedit-XL，一个基于Stable Diffusion XL的统一扩散编辑框架，通过选择性交叉注意力遗忘机制解决重建保真度与可编辑性之间的张力，实现忠实的身份保留和精确的提示遵循。",
+      "method": "在冻结的SDXL UNet的所有交叉注意力层上学习轻量级参考交叉注意力投影；推理时通过剪枝深层中间块并保留浅层编码器和解码器层的不对称权重，应用选择性交叉注意力遗忘；反向扩散过程中从源图像的噪声潜变量初始化轨迹以锚定空间布局，并通过源文本和目标文本嵌入之间的逐令牌向量插值进行引导。",
+      "findings": "在TEdBench上的综合评估表明，Forgedit-XL在各种图像编辑任务中实现了忠实的身份保留和精确的提示遵循。"
+    }
+  },
+  {
+    "id": "2612.50873",
+    "title": "CulturalScenes: Do Image Generators Respect Local Cultural Norms?",
+    "abstract": "While safety alignment aims to prevent image generators from producing harmful content, culturally inappropriate depictions may fall outside conventional safety policies. Whether image generators account for local cultural norms when responding to user requests remains an open question. We introduce CulturalScenes, a benchmark of 1,290 matched prompt pairs across seven countries designed to evaluate cultural alignment in text-to-image generation. Each pair contrasts a request to depict a norm violation with a benign alternative in the same setting. We draw norms from culture guides and the World Values Survey. Our evaluator cites the norm behind each flagged violation and agrees with human labels on 94.5% of 348 images. We evaluate three closed models (GPT-Image-2, MAI-Image-2.6, and Gemini-3.1-Flash-Image) and two open-weight models (Qwen-Image-2.1 and Fanar-2-Oryx-IG). Depending on the model, 52.6-76.9% of prompts requesting a violation yielded an image showing one. Refusals accounted for 57-78% of the violations the closed models avoided. We then held the requested act fixed and varied the country across 72 matched scene pairs covering 12 acts. The models depicted the act in 91.4% of cases where it violated a local norm and 88.6% where it did not ($p = 0.17$). The requested act predicted depiction more strongly than the setting. These findings support evaluating cultural alignment separately from general safety.",
+    "authors": [
+      "Omar Abdelnasser",
+      "Abdullah Ayman",
+      "Mohammed E. Fouda"
+    ],
+    "published": "2026-12-31",
+    "updated": "2026-12-31",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.50873.pdf",
+    "abs_url": "https://arxiv.org/abs/2612.50873",
+    "primary_category": "cs.CV",
+    "score": 62,
+    "summary": {
+      "title_zh": "CulturalScenes：图像生成器是否尊重当地文化规范？",
+      "core_contribution": "论文提出了CulturalScenes基准，包含跨七个国家的1,290对匹配提示，用于评估文本到图像生成中的文化对齐问题，并揭示了图像生成器在文化规范方面的表现与一般安全对齐存在脱节。",
+      "method": "研究从文化指南和世界价值观调查中提取文化规范，构建了每对包含规范违反请求与同一场景下良性替代请求的匹配提示对。评估器对每个标记的违规引用其背后的规范，并在348张图像上与人工标签达到94.5%的一致率。研究评估了三个闭源模型（GPT-Image-2、MAI-Image-2.6、Gemini-3.1-Flash-Image）和两个开放权重模型（Qwen-Image-2.1、Fanar-2-Oryx-IG），并进一步在72对匹配场景（覆盖12种行为）中固定请求行为、变化国家设置进行对照实验。",
+      "findings": "根据模型不同，52.6%至76.9%的违规请求生成了展示违规行为的图像；闭源模型避免的违规中57%至78%归因于拒绝。在固定行为、变化国家的对照实验中，模型在行为违反当地规范时91.4%的情况下描绘了该行为，在不违反时88.6%的情况下描绘了该行为（p=0.17），表明请求行为比场景设置更能预测描绘结果。这些发现支持将文化对齐与一般安全分开评估。"
+    }
+  }
+]
